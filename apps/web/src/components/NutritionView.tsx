@@ -234,7 +234,7 @@ export function NutritionView({ userId }: { userId: string }) {
                   type="button"
                   aria-pressed={category === c.name}
                   onClick={() => setCategory(category === c.name ? null : c.name)}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${category === c.name ? "border-brand-400 bg-brand-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-brand-400"}`}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-brand-400 bg-brand-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-brand-400"}`}
                 >
                   {c.name} <span className="text-white/50">{c.count}</span>
                 </button>
@@ -252,7 +252,7 @@ export function NutritionView({ userId }: { userId: string }) {
                   <li key={f.fdc_id}>
                     <button type="button" onClick={() => { setPicked(f); setServingsText(null); }} className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-left transition hover:border-brand-400 hover:bg-white/5">
                       <span className="line-clamp-2 text-sm font-medium">{f.description}</span>
-                      <span className="block text-[10px] uppercase tracking-wide text-white/50">INDB · {f.category ?? "Other"}</span>
+                      <span className="block text-[11px] uppercase tracking-wide text-white/50">INDB · {f.category ?? "Other"}</span>
                       <MacroChips kcal={f.kcal_100g} p={f.protein_100g} c={f.carbs_100g} f={f.fat_100g} />
                     </button>
                   </li>
@@ -264,10 +264,10 @@ export function NutritionView({ userId }: { userId: string }) {
             <form onSubmit={submitAdd} noValidate className="mt-3 space-y-3">
               <div className="rounded-xl border border-brand-500/30 bg-brand-500/[0.07] p-3">
                 <p className="text-sm font-medium">{picked.description}</p>
-                <p className="mt-1 text-[11px] text-white/65">per 100 g</p>
+                <p className="mt-1 text-xs text-white/65">per 100 g</p>
                 <MacroChips kcal={picked.kcal_100g} p={picked.protein_100g} c={picked.carbs_100g} f={picked.fat_100g} />
                 {details.data && (
-                  <p className="num mt-1.5 text-[11px] text-white/60">
+                  <p className="num mt-1.5 text-xs text-white/60">
                     {[
                       picked.fiber_100g != null && `Fibre ${n1(picked.fiber_100g)} g`,
                       details.data.extras.freeSugarG != null && `Free sugar ${n1(details.data.extras.freeSugarG)} g`,
@@ -281,16 +281,16 @@ export function NutritionView({ userId }: { userId: string }) {
               </div>
               {details.data?.serving && (
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Portion size">
-                  <span className="text-[11px] text-white/65">Portion ({details.data.serving.unit} ≈ {details.data.serving.grams} g):</span>
+                  <span className="text-xs text-white/65">Portion ({details.data.serving.unit} ≈ {details.data.serving.grams} g):</span>
                   {[0.5, 1, 2].map((q) => (
-                    <button key={q} type="button" className="btn-ghost !px-2.5 !py-1 text-xs" onClick={() => { setGrams(String(Math.round(details.data!.serving!.grams * q * 10) / 10)); setServingsText(null); setAddErr(null); }}>
+                    <button key={q} type="button" className="btn-ghost !px-2.5 !py-1.5 text-xs" onClick={() => { setGrams(String(Math.round(details.data!.serving!.grams * q * 10) / 10)); setServingsText(null); setAddErr(null); }}>
                       {q === 0.5 ? "½" : q} × {details.data!.serving!.unit}
                     </button>
                   ))}
-                  <label className="flex items-center gap-1.5 text-[11px] text-white/65">
+                  <label className="flex items-center gap-1.5 text-xs text-white/65">
                     or enter
                     <input
-                      className="input !w-20 !px-2 !py-1 text-xs"
+                      className="input !w-20 !px-2 !py-1.5 text-xs"
                       inputMode="decimal"
                       aria-label={`Number of ${details.data.serving.unit} servings`}
                       placeholder="e.g. 1.5"
