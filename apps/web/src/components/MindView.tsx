@@ -128,8 +128,11 @@ export function MindView({ userId }: { userId: string }) {
           ) : (
             <div className="flex h-32 items-end gap-1" aria-label="Average mood per day">
               {(byDay.data ?? []).map((d) => (
-                <div key={d.day} className="flex flex-1 flex-col items-center gap-1" title={`${d.day}: average ${d.avg} from ${d.n} check-in${d.n === 1 ? "" : "s"}`}>
-                  <div className={`w-full rounded-t ${MOOD_TONE[Math.round(d.avg)]}`} style={{ height: `${(d.avg / 5) * 100}%` }} />
+                <div key={d.day} className="flex h-full flex-1 flex-col items-center gap-1" title={`${d.day}: average ${d.avg} from ${d.n} check-in${d.n === 1 ? "" : "s"}`}>
+                  {/* The bar's % height needs a definite-height parent, so it sits in a flex-1 area of the fixed-height column. */}
+                  <div className="flex min-h-0 w-full flex-1 items-end">
+                    <div className={`w-full rounded-t ${MOOD_TONE[Math.round(d.avg)]}`} style={{ height: `${(d.avg / 5) * 100}%` }} />
+                  </div>
                   <span className="text-[10px] text-white/60">{d.day.slice(8)}</span>
                 </div>
               ))}
