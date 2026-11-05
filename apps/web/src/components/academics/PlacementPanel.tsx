@@ -111,7 +111,7 @@ export function PlacementPanel({ userId, today }: { userId: string; today: strin
               <ul className="space-y-1">
                 {list.map((t) => (
                   <li key={t.id} className="flex items-center gap-3 text-sm">
-                    <input type="checkbox" aria-label={`Mark ${t.title} ${t.done_at ? "not done" : "done"}`} checked={!!t.done_at} onChange={() => toggle.mutate({ id: t.id, done: !t.done_at })} />
+                    <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-400" aria-label={`Mark ${t.title} ${t.done_at ? "not done" : "done"}`} checked={!!t.done_at} onChange={() => toggle.mutate({ id: t.id, done: !t.done_at })} />
                     <span className={`flex-1 ${t.done_at ? "text-white/60 line-through" : ""}`}>{t.title}</span>
                     <button className="text-xs text-white/60 hover:text-red-300" onClick={() => removeTask.mutate(t.id)}>Remove</button>
                   </li>

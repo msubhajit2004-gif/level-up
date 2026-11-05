@@ -66,7 +66,7 @@ export function PlannerPanel({ userId, today }: { userId: string; today: string 
         <ul className="space-y-1">
           {list.map((t) => (
             <li key={t.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
-              <input type="checkbox" aria-label={`Mark ${t.title} ${t.done_at ? "not done" : "done"}`} checked={!!t.done_at} onChange={() => toggle.mutate({ id: t.id, done: !t.done_at })} />
+              <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-400" aria-label={`Mark ${t.title} ${t.done_at ? "not done" : "done"}`} checked={!!t.done_at} onChange={() => toggle.mutate({ id: t.id, done: !t.done_at })} />
               <span className={`min-w-0 flex-1 truncate ${t.done_at ? "text-white/60 line-through" : ""}`}>{t.title}</span>
               <span className="text-xs text-white/60">{[nameOf(t.subject_id), t.due_date, t.est_minutes ? `${t.est_minutes} min` : null].filter(Boolean).join(" · ")}</span>
               <button className="text-xs text-white/60 hover:text-red-300" onClick={() => remove.mutate(t.id)}>Delete</button>

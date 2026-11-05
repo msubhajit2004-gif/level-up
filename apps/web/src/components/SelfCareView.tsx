@@ -108,7 +108,7 @@ export function SelfCareView({ userId }: { userId: string }) {
                     const chip = st.state === "done_today" ? { t: "Done today", c: "text-emerald-300" } : st.state === "never" ? { t: "Not done yet", c: "text-sky-300" } : st.state === "due" ? { t: "Due", c: "text-amber-300" } : { t: `In ${st.dueInDays} day${st.dueInDays === 1 ? "" : "s"}`, c: "text-white/60" };
                     return (
                       <li key={i.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
-                        <input type="checkbox" aria-label={`${i.title}: ${done ? "undo" : "done today"}`} checked={done} onChange={(e) => toggle.mutate({ id: i.id, done: e.target.checked })} />
+                        <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-400" aria-label={`${i.title}: ${done ? "undo" : "done today"}`} checked={done} onChange={(e) => toggle.mutate({ id: i.id, done: e.target.checked })} />
                         <span className="min-w-0 flex-1">
                           <span className={done ? "text-white/60 line-through" : ""}>{i.title}</span>
                           <span className="block text-xs text-white/60">{CARE_INTERVALS.find((x) => x.days === i.every_days)?.label ?? `Every ${i.every_days} days`} · {TIME_LABEL[i.time_of_day]}{i.notes ? ` · ${i.notes}` : ""}</span>
