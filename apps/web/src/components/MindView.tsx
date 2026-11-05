@@ -113,9 +113,9 @@ export function MindView({ userId }: { userId: string }) {
           {todays.length > 0 && (
             <ul className="mt-3 space-y-1">
               {todays.map((m) => (
-                <li key={m.id} className="flex justify-between text-xs text-white/70">
+                <li key={m.id} className="flex items-center justify-between text-xs text-white/70">
                   <span>Mood {m.mood} ({MOOD_LABELS[m.mood]}){m.energy ? `, energy ${m.energy}` : ""}{m.note ? `: ${m.note}` : ""}</span>
-                  <button className="hover:text-red-300" onClick={() => removeMood.mutate(m.id)}>Delete</button>
+                  <button className="btn-text" onClick={() => removeMood.mutate(m.id)}>Delete</button>
                 </li>
               ))}
             </ul>
@@ -177,11 +177,11 @@ export function MindView({ userId }: { userId: string }) {
                   </form>
                 ) : (
                   <>
-                    <p className="flex justify-between text-xs text-white/60">
+                    <p className="flex items-center justify-between text-xs text-white/60">
                       <span>{j.day}{j.title ? ` · ${j.title}` : ""}</span>
                       <span>
-                        <button className="mr-3 hover:text-white" onClick={() => { setEditId(j.id); setEditBody(j.body); setEditTitle(j.title ?? ""); }}>Edit</button>
-                        <button className="hover:text-red-300" onClick={() => removeEntry.mutate(j.id)}>Delete</button>
+                        <button className="btn-text" onClick={() => { setEditId(j.id); setEditBody(j.body); setEditTitle(j.title ?? ""); }}>Edit</button>
+                        <button className="btn-text" onClick={() => removeEntry.mutate(j.id)}>Delete</button>
                       </span>
                     </p>
                     <p className="mt-1 whitespace-pre-wrap text-sm">{j.body}</p>
