@@ -1,0 +1,26 @@
+{
+  "name": "level-up",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "supabase"
+  ],
+  "scripts": {
+    "web": "npm run dev -w @levelup/web",
+    "mobile": "npm run start -w @levelup/mobile",
+    "test": "npm run test -w @levelup/shared",
+    "typecheck": "npm run typecheck -w @levelup/shared && npm run typecheck -w @levelup/web && npm run typecheck -w @levelup/mobile && npm run typecheck -w @levelup/db-tests",
+    "build:web": "npm run build -w @levelup/web",
+    "test:db": "npm run test -w @levelup/db-tests",
+    "test:live": "npm run test:live -w @levelup/db-tests",
+    "test:all": "npm test && npm run test:ui && npm run test:db",
+    "test:ui": "npm run test -w @levelup/web",
+    "preflight": "npm run preflight -w @levelup/db-tests"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

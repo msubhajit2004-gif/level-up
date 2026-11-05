@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --neon: #c6f432;
+  --glass-edge: rgba(255, 255, 255, 0.34);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* A deep, slightly olive black lit by lime (top left) and the LEVEL UP purple (top right): this is what the glass refracts. */
+body {
+  background: #06070a;
+  background-image:
+    radial-gradient(54rem 36rem at -6% -10%, rgba(198, 244, 50, 0.14), transparent 62%),
+    radial-gradient(48rem 34rem at 106% -2%, rgba(124, 58, 237, 0.24), transparent 62%),
+    radial-gradient(64rem 40rem at 50% 118%, rgba(84, 120, 22, 0.18), transparent 62%);
+  background-attachment: fixed;
+  color: #eef0f6;
+  min-height: 100vh;
+  font-feature-settings: "cv11", "ss01";
+  overflow-x: hidden;
+}
+
+/* Two soft orbs of light fixed behind the content, so translucent cards have something to blur. Purely decorative. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(20rem 20rem at 80% 24%, rgba(198, 244, 50, 0.1), transparent 70%),
+    radial-gradient(24rem 24rem at 10% 68%, rgba(139, 92, 246, 0.16), transparent 70%);
+}
+
+/* Numbers line up in columns and don't jitter when they change. */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  /*
+   * Liquid glass: a translucent gradient fill, strong blur + saturation so the background light shows through, a bright inner
+   * top edge, and a thin gradient border that catches light at the top-left and glows faintly lime at the bottom-right.
+   */
+  .glass {
+    position: relative;
+    isolation: isolate;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.035) 42%, rgba(255, 255, 255, 0.055) 100%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    backdrop-filter: blur(22px) saturate(165%);
+    @apply shadow-glass;
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, var(--glass-edge), rgba(255, 255, 255, 0) 38%, rgba(198, 244, 50, 0.2) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  /* The one bright card per screen (profile hero), like the lime assistant card in the reference. Dark text on lime. */
+  .glass-lime {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    color: #0b1204;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #e4fb8c 0%, #c6f432 48%, #8db81a 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 30px 60px -28px rgba(198, 244, 50, 0.5);
+  }
+  .glass-lime::after {
+    content: "";
+    position: absolute;
+    inset: -40% -10% auto auto;
+    width: 70%;
+    height: 120%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent 70%);
+    pointer-events: none;
+  }
+  /* Form controls: 16px text on touch screens (prevents the iOS zoom-on-focus), 44px tall touch targets. */
+  .input {
+    @apply min-h-11 w-full min-w-0 rounded-xl border border-white/10 bg-black/35 px-3.5 py-2.5 text-base text-white outline-none transition placeholder:text-white/45 focus:border-neon-400/70 focus:ring-2 focus:ring-neon-400/25 sm:min-h-10 sm:text-sm;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl bg-neon-400 px-4 py-2.5 text-sm font-semibold text-[#0b1204] shadow-neon transition hover:bg-neon-300 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none sm:min-h-10;
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2 text-sm text-white/85 backdrop-blur transition hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
+  }
+  /* Small inline text buttons (Delete, Undo, Remove, Archive): still a comfortable tap area. */
+  .btn-text {
+    @apply inline-flex min-h-9 items-center rounded-lg px-2 text-xs text-white/60 transition hover:bg-white/5 hover:text-red-300 disabled:opacity-50;
+  }
+  .link {
+    @apply text-neon-300 hover:text-neon-200 hover:underline;
+  }
+  .label {
+    @apply block text-xs font-medium text-white/65;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-0.5 text-xs text-white/75;
+  }
+  .chip-neon {
+    @apply inline-flex items-center rounded-full border border-neon-400/30 bg-neon-400/10 px-2.5 py-0.5 text-xs font-medium text-neon-300;
+  }
+  .row {
+    @apply flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2.5;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/*
+ * Contribution graph cells: five intensity levels in GitHub's dark-theme greens. These are built as cg-${level} at runtime, so
+ * they live outside @layer: Tailwind only keeps layered classes it can find as literal strings in the source.
+ */
+.cg-0 { background: rgba(255, 255, 255, 0.07); }
+.cg-1 { background: #0e4429; }
+.cg-2 { background: #006d32; }
+.cg-3 { background: #26a641; }
+.cg-4 { background: #39d353; box-shadow: 0 0 8px rgba(57, 211, 83, 0.35); }
+
+/*
+ * Per-element text effects (see lib/textFx.ts and components/FxText.tsx).
+ *
+ * Every rule below is keyed on attributes that exist ONLY on the one element a person styled: [data-fx][data-fx-glow], and so on.
+ * There are no shared effect classes and no element/class selectors, so an effect on one element cannot match any other.
+ * The rules sit outside @layer on purpose, so a deliberate per-element choice beats the design's default utility classes.
+ *
+ * Boundaries: an effect belongs to its element and the text inside it. A nested [data-fx] element starts from a clean slate
+ * (the first two rules), so an effect set on a parent never shows through on a child that has its own id.
+ */
+[data-fx] {
+  text-shadow: none;
+  filter: none;
+}
+[data-fx]:not([data-fx-gradient]) {
+  -webkit-text-fill-color: currentColor;
+}
+[data-fx][data-fx-glow] {
+  text-shadow: 0 0 calc(var(--fx-glow-size) * 1px) var(--fx-glow-color), 0 0 calc(var(--fx-glow-size) * 2.4px) var(--fx-glow-color);
+}
+/* Gradient text is transparent, so a text-shadow would show through it: glow becomes a drop-shadow of the painted letters. */
+[data-fx][data-fx-glow][data-fx-gradient] {
+  text-shadow: none;
+  filter: drop-shadow(0 0 calc(var(--fx-glow-size) * 0.6px) var(--fx-glow-color));
+}
+[data-fx][data-fx-gradient] {
+  background-image: linear-gradient(var(--fx-grad-angle), var(--fx-grad-from), var(--fx-grad-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+  max-width: 100%;
+}
+/* Children cannot carry their own filter inside gradient text: a filtered child gets its own layer and the gradient skips it. */
+[data-fx][data-fx-gradient] :where(*) {
+  filter: none;
+}
+[data-fx][data-fx-size] {
+  font-size: var(--fx-size);
+}
+[data-fx][data-fx-weight] {
+  font-weight: var(--fx-weight);
+}
+[data-fx][data-fx-spacing] {
+  letter-spacing: var(--fx-spacing);
+}
+@keyframes fx-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes fx-shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+[data-fx][data-fx-anim="pulse"] {
+  animation: fx-pulse 1.8s ease-in-out infinite;
+}
+[data-fx][data-fx-gradient][data-fx-anim="shimmer"] {
+  background-image: linear-gradient(var(--fx-grad-angle), var(--fx-grad-from), var(--fx-grad-to), var(--fx-grad-from));
+  background-size: 200% 100%;
+  animation: fx-shimmer 3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fx][data-fx-anim] {
+    animation: none;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  z-index: 100;
+  border-radius: 0.75rem;
+  background: #c6f432;
+  padding: 0.5rem 1rem;
+  color: #0b1204;
+  font-weight: 600;
+  transition: top 0.15s;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+:where(a, button, input, select, textarea, [role="checkbox"], [role="radio"], [role="tab"]):focus-visible {
+  outline: 2px solid #d6f65e;
+  outline-offset: 2px;
+}
+
+/* Slim scrollbars that match the glass (used by the horizontally scrolling graph and photo timeline). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+/* Keep the bottom navigation clear of the iPhone home indicator. */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

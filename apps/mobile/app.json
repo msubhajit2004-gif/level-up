@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "LEVEL UP",
+    "slug": "level-up",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#05050a",
+    "android": {
+      "package": "app.levelup.mobile",
+      "permissions": [
+        "android.permission.health.READ_STEPS"
+      ]
+    },
+    "plugins": [
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "LEVEL UP uses your photos so you can attach meal photos. They are stored privately and are not analyzed.",
+          "cameraPermission": "LEVEL UP uses the camera so you can take meal photos. They are stored privately and are not analyzed."
+        }
+      ],
+      "expo-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
+        }
+      ]
+    ]
+  }
+}

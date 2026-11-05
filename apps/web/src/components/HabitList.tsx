@@ -1,0 +1,51 @@
+"use client";
+
+import type { HabitStatus } from "@levelup/shared";
+import { useHabitToggle } from "@/lib/hooks";
+
+/** A streak of a week or more is highlighted so long runs stand out at a glance. */
+export function StreakChip({ streak }: { streak: number }) {
+  const strong = streak >= 7;
+  return (
+    <span className={`chip tabular shrink-0 ${strong ? "!border-amber-400/40 !bg-amber-400/10 !text-amber-200" : ""}`}>
+      {streak > 0 ? `${streak}-day streak` : "no streak"}
+    </span>
+  );
+}
+
+/** Today's habits with a completion toggle. Shared by the dashboard and the habits page. */
+export function HabitList({ habits, onArchive, columns = false }: { habits: HabitStatus[]; onArchive?: (id: string) => void; columns?: boolean }) {
+  const toggle = useHabitToggle();
+  return (
+    <ul className={columns ? "grid gap-2 md:grid-cols-2" : "space-y-2"}>
+      {habits.map(({ habit, doneToday, streak }) => (
+        <li key={habit.id} className={`row min-h-12 transition ${doneToday ? "!border-neon-400/25 !bg-neon-400/[0.06]" : ""}`}>
+          <button
+            type="button"
+            role="checkbox"
+            aria-checked={doneToday}
+            aria-label={`${doneToday ? "Undo" : "Complete"} ${habit.title}`}
+            disabled={toggle.isPending}
+            onClick={() => toggle.mutate({ habitId: habit.id, done: doneToday })}
+            className={`-m-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full p-1`}
+          >
+            <span
+              className={`flex h-6 w-6 items-center justify-center rounded-full border text-sm transition ${
+                doneToday ? "border-neon-400 bg-neon-400 text-[#0b1204]" : "border-white/40 hover:border-neon-400"
+              }`}
+            >
+              {doneToday && <span aria-hidden>✓</span>}
+            </span>
+          </button>
+          <span className={`min-w-0 flex-1 truncate text-sm ${doneToday ? "text-white/65 line-through decoration-white/30" : "font-medium"}`}>{habit.title}</span>
+          <StreakChip streak={streak} />
+          {onArchive && (
+            <button type="button" onClick={() => onArchive(habit.id)} className="btn-text">
+              Archive
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

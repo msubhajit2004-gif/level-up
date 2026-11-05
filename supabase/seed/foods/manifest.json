@@ -1,0 +1,29 @@
+{
+  "source": "USDA FoodData Central SR Legacy (2018-04)",
+  "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+  "nutrientIds": {
+    "kcal": "1008",
+    "protein": "1003",
+    "fat": "1004",
+    "carbs": "1005",
+    "fiber": "1079"
+  },
+  "foods": 7793,
+  "skippedMissingCoreNutrient": 0,
+  "atwaterDeviation": {
+    "within10pct": 0.871,
+    "p50": 0.021,
+    "p90": 0.12,
+    "p99": 0.61
+  },
+  "files": [
+    "001_foods.sql",
+    "002_foods.sql",
+    "003_foods.sql",
+    "004_foods.sql",
+    "005_foods.sql",
+    "006_foods.sql",
+    "007_foods.sql",
+    "008_foods.sql"
+  ]
+}
