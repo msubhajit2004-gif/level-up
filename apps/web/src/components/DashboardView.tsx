@@ -143,7 +143,7 @@ export function DashboardView({ userId }: { userId: string }) {
               {name.trim().charAt(0).toUpperCase() || "?"}
             </span>
             <div className="min-w-0">
-              <FxText as="h2" fx="dashboard.lifeLevel" label="LIFE LEVEL label" className="text-[11px] font-bold uppercase tracking-wider text-black/60">LIFE LEVEL</FxText>
+              <FxText as="h2" fx="dashboard.lifeLevel" label="LIFE LEVEL label" className="text-xs font-bold uppercase tracking-wider text-black/60">LIFE LEVEL</FxText>
               <p className="flex items-baseline gap-2">
                 <span className="num text-5xl font-extrabold leading-none">{life.level}</span>
                 <span className="num truncate text-sm font-semibold text-black/70">{life.totalXp.toLocaleString()} XP total</span>
@@ -367,7 +367,7 @@ export function DashboardView({ userId }: { userId: string }) {
             const pct = maxWeek ? Math.round((d.steps / maxWeek) * 100) : 0;
             return (
               <div key={d.day} className="flex min-w-0 flex-1 flex-col items-center gap-1.5" title={`${fmtDay(d.day, true)}: ${d.steps.toLocaleString()} steps`}>
-                <span className={`num rounded-full px-2 py-0.5 text-[11px] font-semibold ${isToday ? "bg-neon-400 text-[#0b1204] shadow-neon" : "text-white/70"}`}>
+                <span className={`num rounded-full px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-[#0b1204] shadow-neon" : "text-white/70"}`}>
                   {d.steps ? `${(d.steps / 1000).toFixed(1)}k` : "–"}
                 </span>
                 <div className="relative h-36 w-full max-w-[3.25rem] overflow-hidden rounded-full bg-black/30 ring-1 ring-inset ring-white/10 sm:h-44">
@@ -376,12 +376,12 @@ export function DashboardView({ userId }: { userId: string }) {
                     style={{ height: `${d.steps ? Math.max(pct, 8) : 0}%` }}
                   />
                 </div>
-                <span className={`text-[11px] ${isToday ? "font-semibold text-white" : "text-white/65"}`}>{isToday ? "Today" : weekday(d.day)}</span>
+                <span className={`text-xs ${isToday ? "font-semibold text-white" : "text-white/65"}`}>{isToday ? "Today" : weekday(d.day)}</span>
               </div>
             );
           })}
         </div>
-        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-white/65">
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/65">
           <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-neon-400" /> Goal reached ({stepGoal.toLocaleString()})</span>
           <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-400" /> Below goal</span>
         </p>

@@ -13,9 +13,9 @@ const plural = (n: number, one: string, many = one + "s") => `${fmtNum(n)} ${n =
 function Tile({ label, value, sub, accent = false }: { label: string; value: ReactNode; sub?: string; accent?: boolean }) {
   return (
     <div className={`min-w-0 rounded-xl border px-3 py-2.5 ${accent ? "border-neon-400/30 bg-neon-400/[0.07]" : "border-white/10 bg-black/20"}`}>
-      <p className="truncate text-[11px] font-medium uppercase tracking-wider text-white/65">{label}</p>
+      <p className="truncate text-xs font-medium uppercase tracking-wider text-white/65">{label}</p>
       <p className={`num mt-0.5 text-2xl font-bold leading-tight ${accent ? "text-neon-300" : ""}`}>{value}</p>
-      {sub && <p className="truncate text-[11px] text-white/60">{sub}</p>}
+      {sub && <p className="truncate text-xs text-white/60">{sub}</p>}
     </div>
   );
 }
@@ -96,12 +96,12 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
         <div className="min-w-[680px] pl-8">
           <div className="relative mb-1 h-4" aria-hidden="true">
             {grid.months.map((m) => (
-              <span key={m.col} className="absolute text-[10px] font-medium text-white/65" style={{ left: `${(m.col / cols) * 100}%` }}>{m.label}</span>
+              <span key={m.col} className="absolute text-[11px] font-medium text-white/65" style={{ left: `${(m.col / cols) * 100}%` }}>{m.label}</span>
             ))}
           </div>
           <div className="relative">
             {[0, 2, 4].map((r) => (
-              <span key={r} className="absolute -left-8 -translate-y-1/2 text-[10px] text-white/60" style={{ top: `${((r + 0.5) / 7) * 100}%` }} aria-hidden="true">
+              <span key={r} className="absolute -left-8 -translate-y-1/2 text-[11px] text-white/60" style={{ top: `${((r + 0.5) / 7) * 100}%` }} aria-hidden="true">
                 {["Mon", "", "Wed", "", "Fri"][r]}
               </span>
             ))}
@@ -166,7 +166,7 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
             <span className="text-white/65">{isLoading ? "Loading your activity…" : "Hover, tap or use the arrow keys to see what you did on any day."}</span>
           )}
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-white/65" aria-hidden="true">
+        <div className="flex items-center gap-1.5 text-xs text-white/65" aria-hidden="true">
           Less
           {[0, 1, 2, 3, 4].map((l) => (
             <span key={l} className={`cg-${l} h-3 w-3 rounded-[3px]`} />
@@ -174,7 +174,7 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
           More
         </div>
       </div>
-      <p className="mt-2 text-[11px] text-white/60">One contribution for each tracked area you logged in a day: habits, workouts, focus, meals, water, sleep or mood. Only what you actually recorded is counted.</p>
+      <p className="mt-2 text-xs text-white/60">One contribution for each tracked area you logged in a day: habits, workouts, focus, meals, water, sleep or mood. Only what you actually recorded is counted.</p>
     </Card>
   );
 }
