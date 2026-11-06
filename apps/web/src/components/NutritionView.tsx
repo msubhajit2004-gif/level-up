@@ -5,7 +5,6 @@ import {
   MEAL_LABELS,
   MEAL_TYPES,
   addMeal,
-  calorieProgress,
   deleteMeal,
   deleteMealPhoto,
   macroEnergyShare,
@@ -22,7 +21,7 @@ import {
   type MealType,
 } from "@levelup/shared";
 import { Card, Empty, PageTitle } from "@/components/ui";
-import { MacroBar, Ring } from "@/components/charts";
+import { MacroBar } from "@/components/charts";
 import { TodayRings } from "@/components/TodayRings";
 import { fmtDay } from "@/lib/format";
 import {
@@ -137,7 +136,6 @@ export function NutritionView({ userId }: { userId: string }) {
   const servingG = details.data?.serving?.grams;
   const servingsFromGrams = servingG && typed.value != null ? String(Math.round((typed.value / servingG) * 100) / 100) : "";
   const isToday = day === today;
-  const calPct = calGoal ? calorieProgress(totals.kcal, calGoal) : 0;
 
   function submitAdd(e: FormEvent) {
     e.preventDefault();
@@ -182,12 +180,6 @@ export function NutritionView({ userId }: { userId: string }) {
         </div>
         <Card title={isToday ? "Today" : fmtDay(day, true)}>
           <div className="flex items-center gap-4">
-            {calGoal ? (
-              <Ring value={calPct} size={104} stroke={10} label="Share of calorie goal" color={totals.kcal > calGoal ? "#fbbf24" : "#c6f432"}>
-                <span className="num text-xl font-semibold">{Math.round(calPct * 100)}%</span>
-                <span className="text-[11px] text-white/65">of goal</span>
-              </Ring>
-            ) : null}
             <div className="min-w-0">
               <p className="num text-4xl font-semibold leading-tight">{n1(totals.kcal)} <span className="text-lg font-medium text-white/65">kcal</span></p>
               {calGoal ? (
