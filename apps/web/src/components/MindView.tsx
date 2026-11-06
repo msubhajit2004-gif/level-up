@@ -133,7 +133,7 @@ export function MindView({ userId }: { userId: string }) {
                   <div className="flex min-h-0 w-full flex-1 items-end">
                     <div className={`w-full rounded-t ${MOOD_TONE[Math.round(d.avg)]}`} style={{ height: `${(d.avg / 5) * 100}%` }} />
                   </div>
-                  <span className="text-[10px] text-white/60">{d.day.slice(8)}</span>
+                  <span className="text-[11px] text-white/60">{d.day.slice(8)}</span>
                 </div>
               ))}
             </div>

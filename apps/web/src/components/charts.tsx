@@ -53,7 +53,7 @@ export function LineChart({
     <figure className="min-w-0">
       <div className="flex gap-2" style={{ height }}>
         {!compact && (
-          <div className="num flex w-9 shrink-0 flex-col justify-between py-0.5 text-right text-[10px] text-white/60" aria-hidden="true">
+          <div className="num flex w-9 shrink-0 flex-col justify-between py-0.5 text-right text-[11px] text-white/60" aria-hidden="true">
             <span>{fmt(hi)}</span>
             <span>{fmt(lo)}</span>
           </div>
@@ -92,7 +92,7 @@ export function LineChart({
             );
           })}
           {target != null && targetLabel && (
-            <span className="absolute right-0 -translate-y-full rounded bg-emerald-500/15 px-1.5 text-[10px] font-medium text-emerald-300" style={{ top: `${y(target)}%` }}>
+            <span className="absolute right-0 -translate-y-full rounded bg-emerald-500/15 px-1.5 text-[11px] font-medium text-emerald-300" style={{ top: `${y(target)}%` }}>
               {targetLabel}
             </span>
           )}

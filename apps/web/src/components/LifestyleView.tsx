@@ -182,7 +182,7 @@ export function LifestyleView({ userId }: { userId: string }) {
             {goal ? (
               <Ring value={waterProgress(total, goal)} size={96} stroke={10} color="#38bdf8" label="Share of water goal">
                 <span className="num text-xl font-semibold">{Math.round(waterProgress(total, goal) * 100)}%</span>
-                <span className="text-[10px] text-white/65">of goal</span>
+                <span className="text-[11px] text-white/65">of goal</span>
               </Ring>
             ) : null}
             <div className="min-w-0">

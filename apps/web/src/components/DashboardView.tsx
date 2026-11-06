@@ -165,11 +165,11 @@ export function DashboardView({ userId }: { userId: string }) {
             {data.totalXp === 0 && <p className="mt-2 text-xs font-medium text-black/70">No XP yet. Complete a habit or a goal to earn some.</p>}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Link href="/progress" className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#0b1204] px-4 text-sm font-semibold text-neon-300 transition hover:bg-black">
+            <Link href="/progress" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#0b1204] px-4 text-sm font-semibold text-neon-300 transition-colors hover:bg-black">
               View progress <span aria-hidden="true">→</span>
             </Link>
             {badgeTotal > 0 && (
-              <span className="num inline-flex min-h-10 items-center rounded-full bg-black/[0.12] px-4 text-sm font-semibold ring-1 ring-inset ring-black/10">
+              <span className="num inline-flex min-h-10 items-center rounded-lg bg-black/[0.12] px-4 text-sm font-semibold ring-1 ring-inset ring-black/10">
                 {unlocked}/{badgeTotal} achievements
               </span>
             )}
@@ -365,12 +365,12 @@ export function DashboardView({ userId }: { userId: string }) {
             const pct = maxWeek ? Math.round((d.steps / maxWeek) * 100) : 0;
             return (
               <div key={d.day} className="flex min-w-0 flex-1 flex-col items-center gap-1.5" title={`${fmtDay(d.day, true)}: ${d.steps.toLocaleString()} steps`}>
-                <span className={`num rounded-full px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-[#0b1204]" : "text-white/70"}`}>
+                <span className={`num rounded-md px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-[#0b1204]" : "text-white/70"}`}>
                   {d.steps ? `${(d.steps / 1000).toFixed(1)}k` : "–"}
                 </span>
-                <div className="relative h-36 w-full max-w-[3.25rem] overflow-hidden rounded-full bg-[#232325] sm:h-44">
+                <div className="relative h-36 w-full max-w-[3.25rem] overflow-hidden rounded-md bg-[#232325] sm:h-44">
                   <div
-                    className={`absolute inset-x-0 bottom-0 rounded-full transition-[height] duration-300 ease-out ${hit ? "bg-neon-400" : "bg-white/25"}`}
+                    className={`absolute inset-x-0 bottom-0 rounded-md transition-[height] duration-300 ease-out ${hit ? "bg-neon-400" : "bg-white/25"}`}
                     style={{ height: `${d.steps ? Math.max(pct, 8) : 0}%` }}
                   />
                 </div>

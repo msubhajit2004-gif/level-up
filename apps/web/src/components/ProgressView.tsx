@@ -132,7 +132,7 @@ export function ProgressView({ userId }: { userId: string }) {
         <Card title="Trends" className="md:col-span-3">
           <div className="mb-3 flex gap-2" role="group" aria-label="Range">
             {([14, 30, 90] as const).map((r) => (
-              <button key={r} onClick={() => setRange(r)} aria-pressed={range === r} className={`min-h-10 rounded-full border px-4 text-xs font-medium transition ${range === r ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}>{r} days</button>
+              <button key={r} onClick={() => setRange(r)} aria-pressed={range === r} className={`min-h-10 rounded-lg border px-4 text-xs font-medium transition ${range === r ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}>{r} days</button>
             ))}
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

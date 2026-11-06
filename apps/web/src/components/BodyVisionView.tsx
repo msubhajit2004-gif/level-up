@@ -232,7 +232,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
 
   return (
     <>
-      <PageTitle title="Body Vision" subtitle="Photos, goals and BODY LEVEL." />
+      <PageTitle title="Body Vision" subtitle="Photos, goals and body level" />
       <div className="grid gap-3 lg:grid-cols-2">
         <Card title="Body level">
           {level && g ? (
@@ -409,7 +409,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                   setFilter(p);
                   setPicked([]);
                 }}
-                className={`min-h-10 rounded-full border px-4 text-xs font-medium transition ${filter === p ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}
+                className={`min-h-10 rounded-lg border px-4 text-xs font-medium transition ${filter === p ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}
               >
                 {p ? cap(p) : "All"}
               </button>

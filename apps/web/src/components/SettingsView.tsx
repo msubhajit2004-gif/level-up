@@ -114,7 +114,7 @@ export function SettingsView({ userId }: { userId: string }) {
           <Card title="Demo data" className="lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="min-w-0 text-sm text-white/75">
-                Demo mode: sample data stored only in this browser. There is no sign-in, so if this site is put on the public internet, anyone can open it and use its AI features with your server&apos;s API key, and data kept in a browser is not private. Keep it on your own computer or network, or add sign-in first.
+                Demo mode: sample data stored only in this browser. There is no sign-in, so if this site is put on the public internet, anyone can open it, and data kept in a browser is not private. Keep it on your own computer or network, or add sign-in first.
               </p>
               <button type="button" onClick={resetDemo} className="btn-ghost shrink-0">Reset demo data</button>
             </div>

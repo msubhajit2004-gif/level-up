@@ -32,7 +32,7 @@ export type FxMap = Record<string, FxSettings>;
 /** Targets that always appear in Settings. Other elements (like each card heading) join the list once they have been shown. */
 export const FX_KNOWN_TARGETS: { id: string; label: string }[] = [
   { id: "dashboard.headline", label: "Dashboard headline" },
-  { id: "dashboard.lifeLevel", label: "LIFE LEVEL label" },
+  { id: "dashboard.lifeLevel", label: "Life level label" },
   { id: "habits.noGoonCounter", label: "NO GOON streak counter" },
   { id: "nav.sidebar", label: "Navigation: sidebar links" },
   { id: "nav.mobile", label: "Navigation: phone tab bar and menu" },

@@ -162,9 +162,9 @@ export function AppShell({ userId, children }: { userId: string; children: React
               key={n.href}
               href={n.href}
               aria-current={active(n.href) ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-sm font-medium transition ${
+              className={`relative flex items-center gap-3 rounded-lg border px-3 py-2 text-sm font-medium transition-colors ${
                 active(n.href)
-                  ? "border-white/10 bg-[#232325] text-white shadow-hi"
+                  ? "border-white/10 bg-[#232325] text-white shadow-hi before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-neon-400"
                   : "border-transparent text-white/70 hover:bg-white/[0.07] hover:text-white"
               }`}
             >

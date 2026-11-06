@@ -181,7 +181,7 @@ export function NutritionView({ userId }: { userId: string }) {
             {calGoal ? (
               <Ring value={calPct} size={104} stroke={10} label="Share of calorie goal" color={totals.kcal > calGoal ? "#fbbf24" : "#c6f432"}>
                 <span className="num text-xl font-semibold">{Math.round(calPct * 100)}%</span>
-                <span className="text-[10px] text-white/65">of goal</span>
+                <span className="text-[11px] text-white/65">of goal</span>
               </Ring>
             ) : null}
             <div className="min-w-0">
@@ -234,7 +234,7 @@ export function NutritionView({ userId }: { userId: string }) {
                   type="button"
                   aria-pressed={category === c.name}
                   onClick={() => setCategory(category === c.name ? null : c.name)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-neon-400"}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-neon-400"}`}
                 >
                   {c.name} <span className="text-white/50">{c.count}</span>
                 </button>

@@ -221,7 +221,7 @@ export function FitnessView({ userId }: { userId: string }) {
                       role="tab"
                       aria-selected={measureKey === k}
                       onClick={() => setMeasureKey(k)}
-                      className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                         measureKey === k ? "border-neon-400/50 bg-neon-400/15 text-neon-200" : "border-white/10 bg-white/[0.04] text-white/70 hover:bg-white/10"
                       }`}
                     >
