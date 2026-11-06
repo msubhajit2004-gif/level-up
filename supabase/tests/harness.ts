@@ -8,7 +8,7 @@ import { join } from "node:path";
  * actual migration files. This is an emulation: it proves our SQL/RLS logic, not Supabase's
  * hosted auth/storage services.
  */
-const SUPABASE_STUB = `
+export const SUPABASE_STUB = `
 create role anon nologin;
 create role authenticated nologin;
 create role service_role nologin bypassrls;

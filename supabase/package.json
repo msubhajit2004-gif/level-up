@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "vitest run rls.test.ts audit.test.ts phase2.test.ts phase3.test.ts phase4.test.ts phase5.test.ts phase6.test.ts phase7.test.ts indb.test.ts keycheck.test.ts preflight.test.ts",
+    "test:concurrency": "vitest run concurrency.test.ts proposed.test.ts",
+    "test": "vitest run rls.test.ts audit.test.ts integrity.test.ts dashboard.test.ts phase2.test.ts phase3.test.ts phase4.test.ts phase5.test.ts phase6.test.ts phase7.test.ts indb.test.ts keycheck.test.ts preflight.test.ts",
     "test:live": "vitest run live.test.ts",
     "typecheck": "tsc --noEmit",
     "preflight": "node tests/preflight.ts"
@@ -15,8 +16,11 @@
   "devDependencies": {
     "@electric-sql/pglite": "^0.3.0",
     "@types/node": "^22.20.5",
+    "@types/pg": "^8.23.1",
     "csv-parse": "^7.0.3",
+    "embedded-postgres": "^18.6.0-beta.19",
     "fflate": "^0.8.3",
+    "pg": "^8.23.1",
     "vitest": "^5.1.0"
   }
 }
