@@ -121,7 +121,10 @@ async function main() {
   if (bad.length) {
     console.log(`\n${bad.length} problem(s). Fix them before running the live tests:`);
     for (const r of bad) console.log(`  - ${r.what}: ${r.detail}`);
-    process.exit(1);
+    // Set the exit code and let the event loop drain. Calling process.exit() while fetch connections are still closing can
+    // abort Node on Windows (exit code 0xC0000409) instead of returning 1, and it did so intermittently under CPU load.
+    process.exitCode = 1;
+    return;
   }
   console.log("\nPreflight passed. You can run: npm run test:live");
 }

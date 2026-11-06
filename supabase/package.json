@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "vitest run rls.test.ts phase2.test.ts phase3.test.ts phase4.test.ts phase5.test.ts phase6.test.ts phase7.test.ts indb.test.ts keycheck.test.ts preflight.test.ts",
+    "test": "vitest run rls.test.ts audit.test.ts phase2.test.ts phase3.test.ts phase4.test.ts phase5.test.ts phase6.test.ts phase7.test.ts indb.test.ts keycheck.test.ts preflight.test.ts",
     "test:live": "vitest run live.test.ts",
     "typecheck": "tsc --noEmit",
     "preflight": "node tests/preflight.ts"

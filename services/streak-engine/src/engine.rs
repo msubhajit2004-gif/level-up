@@ -28,6 +28,9 @@ pub const RECOVERY_PER_ACTIVE_DAY: u32 = 1;
 pub const AT_RISK_AT: u32 = 28;
 pub const LEVEL_DOWN_AT: u32 = 40;
 
+pub const MIN_YEAR: i64 = 2000;
+pub const MAX_YEAR: i64 = 2100;
+pub const MAX_TEXT_BYTES: usize = 200;
 pub const MAX_HABITS: usize = 200;
 pub const MAX_GOALS: usize = 500;
 pub const MAX_COMPLETIONS: usize = 20_000;
@@ -80,6 +83,8 @@ pub struct Output {
     pub at_risk_at: u32,
     pub level_down_at: u32,
     pub window_days: i64,
+    /// Completions and goals ignored because their date could not be read.
+    pub skipped_records: u32,
     pub events: Vec<Event>,
 }
 
@@ -87,15 +92,18 @@ pub struct Output {
 
 /// Parses `YYYY-MM-DD` (extra text after the first 10 characters, like a time, is ignored). Returns days since 1970-01-01.
 pub fn parse_day(s: &str) -> Result<i64, String> {
-    let head = s.get(..10).ok_or_else(|| format!("bad date: {s:?}"))?;
-    let b = head.as_bytes();
+    let bad = || "bad date: expected YYYY-MM-DD".to_string();
+    // Work on bytes: the first 10 must be ASCII digits and dashes, so no later slicing can land inside a multi-byte character.
+    let b = s.as_bytes().get(..10).ok_or_else(bad)?;
+    let digits = |r: std::ops::Range<usize>| -> Option<i64> {
+        b[r].iter().try_fold(0i64, |acc, c| if c.is_ascii_digit() { Some(acc * 10 + i64::from(c - b'0')) } else { None })
+    };
     if b[4] != b'-' || b[7] != b'-' {
-        return Err(format!("bad date: {s:?}"));
+        return Err(bad());
     }
-    let num = |r: std::ops::Range<usize>| head[r].parse::<i64>().map_err(|_| format!("bad date: {s:?}"));
-    let (y, m, d) = (num(0..4)?, num(5..7)?, num(8..10)?);
-    if !(1..=12).contains(&m) || d < 1 || d > days_in_month(y, m) {
-        return Err(format!("bad date: {s:?}"));
+    let (y, m, d) = (digits(0..4).ok_or_else(bad)?, digits(5..7).ok_or_else(bad)?, digits(8..10).ok_or_else(bad)?);
+    if !(MIN_YEAR..=MAX_YEAR).contains(&y) || !(1..=12).contains(&m) || d < 1 || d > days_in_month(y, m) {
+        return Err(bad());
     }
     Ok(days_from_civil(y, m, d))
 }
@@ -137,26 +145,57 @@ pub fn format_day(z: i64) -> String {
 
 // ---------------------------------------------------------------- engine
 
+fn check_text(what: &str, v: &str) -> Result<(), String> {
+    if v.is_empty() || v.len() > MAX_TEXT_BYTES {
+        return Err(format!("{what} must be 1 to {MAX_TEXT_BYTES} bytes"));
+    }
+    Ok(())
+}
+
 pub fn evaluate(input: &Input) -> Result<Output, String> {
     if input.habits.len() > MAX_HABITS || input.goals.len() > MAX_GOALS || input.completions.len() > MAX_COMPLETIONS {
         return Err("too much data in one request".into());
+    }
+    for h in &input.habits {
+        check_text("habit id", &h.id)?;
+        check_text("habit title", &h.title)?;
+    }
+    for g in &input.goals {
+        check_text("goal id", &g.id)?;
+        check_text("goal title", &g.title)?;
+    }
+    for c in &input.completions {
+        check_text("completion habit_id", &c.habit_id)?;
     }
     let today = parse_day(&input.today)?;
     let first = today - WINDOW_DAYS;
     let last = today - 1; // today is not finished yet
 
+    // The same habit or goal sent twice is one habit or goal: it must not be penalised twice.
+    let mut seen_habits: HashSet<&str> = HashSet::new();
+    let habits: Vec<&Habit> = input.habits.iter().filter(|h| seen_habits.insert(h.id.as_str())).collect();
+    let mut seen_goals: HashSet<&str> = HashSet::new();
+    let goals: Vec<&Goal> = input.goals.iter().filter(|g| seen_goals.insert(g.id.as_str())).collect();
+
     let mut done: HashMap<&str, HashSet<i64>> = HashMap::new();
     let mut any_done: HashSet<i64> = HashSet::new();
+    // Only `today` must be valid. A completion or goal whose date cannot be read (the database accepts any `date`, this engine
+    // accepts 2000-2100) is skipped and counted instead of failing the whole request and silencing every other penalty.
+    let mut skipped: u32 = 0;
     for c in &input.completions {
-        let d = parse_day(&c.day)?;
+        let Ok(d) = parse_day(&c.day) else {
+            skipped += 1;
+            continue;
+        };
         done.entry(c.habit_id.as_str()).or_default().insert(d);
-        if (first..=last).contains(&d) {
+        // Recovery only counts habits that were sent (active ones), never an archived or unknown habit.
+        if (first..=last).contains(&d) && seen_habits.contains(c.habit_id.as_str()) {
             any_done.insert(d);
         }
     }
 
     let mut events = Vec::new();
-    for h in &input.habits {
+    for h in &habits {
         let Some(days) = done.get(h.id.as_str()) else { continue };
         for d in first..=last {
             if days.contains(&d) || !days.contains(&(d - 1)) {
@@ -180,12 +219,15 @@ pub fn evaluate(input: &Input) -> Result<Output, String> {
             });
         }
     }
-    for g in &input.goals {
+    for g in &goals {
         if g.completed_at.is_some() {
             continue;
         }
         let Some(t) = &g.target_date else { continue };
-        let td = parse_day(t)?;
+        let Ok(td) = parse_day(t) else {
+            skipped += 1;
+            continue;
+        };
         if (first..=last).contains(&td) {
             events.push(Event {
                 kind: "goal",
@@ -212,6 +254,7 @@ pub fn evaluate(input: &Input) -> Result<Output, String> {
         at_risk_at: AT_RISK_AT,
         level_down_at: LEVEL_DOWN_AT,
         window_days: WINDOW_DAYS,
+        skipped_records: skipped,
         events,
     })
 }
@@ -232,7 +275,8 @@ mod tests {
 
     #[test]
     fn dates_round_trip_and_reject_garbage() {
-        assert_eq!(parse_day("1970-01-01").unwrap(), 0);
+        assert_eq!(days_from_civil(1970, 1, 1), 0);
+        assert_eq!(format_day(0), "1970-01-01");
         assert_eq!(format_day(parse_day("2026-11-06").unwrap()), "2026-11-06");
         assert_eq!(parse_day("2026-11-07").unwrap() - parse_day("2026-11-06").unwrap(), 1);
         assert_eq!(format_day(parse_day("2024-02-29").unwrap() + 1), "2024-03-01");
@@ -362,7 +406,9 @@ mod tests {
     #[test]
     fn bad_dates_and_oversized_requests_are_errors() {
         assert!(evaluate(&input("bad", vec![], vec![], vec![])).is_err());
-        assert!(evaluate(&input("2026-11-06", vec![habit("a")], comps("a", &["xx"]), vec![])).is_err());
+        // An unreadable completion date is skipped and counted, not fatal.
+        let o = evaluate(&input("2026-11-06", vec![habit("a")], comps("a", &["xx"]), vec![])).unwrap();
+        assert_eq!(o.skipped_records, 1);
         let many: Vec<Completion> = (0..=MAX_COMPLETIONS).map(|_| Completion { habit_id: "a".into(), day: "2026-11-01".into() }).collect();
         assert!(evaluate(&input("2026-11-06", vec![], many, vec![])).is_err());
     }
