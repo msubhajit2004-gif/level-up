@@ -9,6 +9,7 @@ import { ContributionGraph } from "@/components/ContributionGraph";
 import { FxText } from "@/components/FxText";
 import { HabitList } from "@/components/HabitList";
 import { isNoGoon, NoGoonCard } from "@/components/NoGoonCard";
+import { TodayRings } from "@/components/TodayRings";
 import { TodayStrip } from "@/components/TodayStrip";
 import { Card, CardLink, Empty, ProgressBar } from "@/components/ui";
 import { fmtDay, fmtDelta, fmtNum } from "@/lib/format";
@@ -298,6 +299,9 @@ export function DashboardView({ userId }: { userId: string }) {
       </div>
 
       <div className="mt-3 grid gap-3 md:grid-cols-2">
+        <div className="md:col-span-2">
+          <TodayRings userId={userId} today={data.today} kcal={n.kcal} kcalGoal={kcalGoal} proteinG={n.protein_g} />
+        </div>
         <Card title="Today's nutrition" action={<CardLink href="/nutrition">Open</CardLink>}>
           {n.entries === 0 ? (
             <p className="text-sm text-white/65">
