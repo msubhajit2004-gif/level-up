@@ -31,7 +31,7 @@ export function HabitList({ habits, onArchive, columns = false }: { habits: Habi
           >
             <span
               className={`flex h-6 w-6 items-center justify-center rounded-full border text-sm transition ${
-                doneToday ? "border-neon-400 bg-neon-400 text-[#0b1204]" : "border-white/40 hover:border-neon-400"
+                doneToday ? "border-neon-400 bg-neon-400 text-on-neon" : "border-white/40 hover:border-neon-400"
               }`}
             >
               {doneToday && <span aria-hidden>✓</span>}

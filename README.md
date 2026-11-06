@@ -463,3 +463,20 @@
 Indian food data: **Anuvaad Indian Nutrient Database (INDB 2024.11)**, bundled from the workbook supplied by the project owner; see `apps/web/scripts/build-indian-foods.py` for exactly how it was converted.
 
 Food data: **USDA FoodData Central, SR Legacy (April 2018)**, public domain (CC0), <https://fdc.nal.usda.gov/download-datasets>. This repository does not currently include a software license file.
+
+## Streak engine (Rust) and Level Down
+
+`services/streak-engine` is a small Rust service that decides when a missed streak or goal costs penalty points. Enough points
+switch the web app to **Level Down** (red palette, `LEVEL DOWN` logo). The up and down arrow buttons under the logo let you look
+at either version at any time, and `Auto` hands control back to the engine.
+
+- Run it: `npm run streak` (listens on `http://127.0.0.1:8787`, set `PORT` to change it). Test it: `npm run test:streak`.
+- The web app finds it at `http://127.0.0.1:8787`, or at `NEXT_PUBLIC_STREAK_SERVICE_URL` if you set that.
+- It holds no keys and no data and never talks to Supabase. The web app sends the signed-in user's own habits, completions and
+  goals, and the engine derives the points on every call over the last 14 days. Nothing is stored, so there is no migration.
+- Penalty points never change XP, levels or logs. Level Down is a display mode.
+- If the engine is not running, the Dashboard says so and the mode stays as it was. The service only accepts requests from
+  `localhost` pages. It is a local companion and is not deployed with the Vercel web app.
+- The rules (a streak of 3+ days that is not continued costs 2 + its length up to 5; a goal past its target date costs 10; each
+  active day earns 1 back; 28 points is "at risk", 40 is Level Down) are written at the top of `src/engine.rs` and covered by tests.
+- The Android app does not show Level Down.

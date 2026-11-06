@@ -9,6 +9,7 @@ import { ContributionGraph } from "@/components/ContributionGraph";
 import { FxText } from "@/components/FxText";
 import { HabitList } from "@/components/HabitList";
 import { isNoGoon, NoGoonCard } from "@/components/NoGoonCard";
+import { PenaltyCard } from "@/components/PenaltyCard";
 import { TodayRings } from "@/components/TodayRings";
 import { TodayStrip } from "@/components/TodayStrip";
 import { Card, CardLink, Empty, ProgressBar } from "@/components/ui";
@@ -138,7 +139,7 @@ export function DashboardView({ userId }: { userId: string }) {
         {/* Profile hero: LIFE LEVEL, XP, streak and achievements on the one bright card. */}
         <section className="glass-lime animate-fade-up p-5 sm:p-6 lg:col-span-2" aria-label="Profile and life level">
           <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0b1204] text-2xl font-semibold text-neon-300" aria-hidden="true">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-on-neon text-2xl font-semibold text-neon-300" aria-hidden="true">
               {name.trim().charAt(0).toUpperCase() || "?"}
             </span>
             <div className="min-w-0">
@@ -158,7 +159,7 @@ export function DashboardView({ userId }: { userId: string }) {
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <div className="h-full rounded-full bg-[#0b1204] transition-[width] duration-300 ease-out" style={{ width: `${Math.round(life.progress * 100)}%` }} />
+              <div className="h-full rounded-full bg-on-neon transition-[width] duration-300 ease-out" style={{ width: `${Math.round(life.progress * 100)}%` }} />
             </div>
             <p className="num mt-2 text-xs font-semibold text-black/70">
               {life.xpIntoLevel.toLocaleString()} / {life.xpForNextLevel.toLocaleString()} XP to level {life.level + 1}
@@ -166,7 +167,7 @@ export function DashboardView({ userId }: { userId: string }) {
             {data.totalXp === 0 && <p className="mt-2 text-xs font-medium text-black/70">No XP yet. Complete a habit or a goal to earn some.</p>}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Link href="/progress" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[#0b1204] px-4 text-sm font-semibold text-neon-300 transition-colors hover:bg-black">
+            <Link href="/progress" className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-on-neon px-4 text-sm font-semibold text-neon-300 transition-colors hover:bg-black">
               View progress <span aria-hidden="true">→</span>
             </Link>
             {badgeTotal > 0 && (
@@ -302,6 +303,9 @@ export function DashboardView({ userId }: { userId: string }) {
         <div className="md:col-span-2">
           <TodayRings userId={userId} today={data.today} kcal={n.kcal} kcalGoal={kcalGoal} proteinG={n.protein_g} />
         </div>
+        <div className="md:col-span-2">
+          <PenaltyCard userId={userId} />
+        </div>
         <Card title="Today's nutrition" action={<CardLink href="/nutrition">Open</CardLink>}>
           {n.entries === 0 ? (
             <p className="text-sm text-white/65">
@@ -369,7 +373,7 @@ export function DashboardView({ userId }: { userId: string }) {
             const pct = maxWeek ? Math.round((d.steps / maxWeek) * 100) : 0;
             return (
               <div key={d.day} className="flex min-w-0 flex-1 flex-col items-center gap-1.5" title={`${fmtDay(d.day, true)}: ${d.steps.toLocaleString()} steps`}>
-                <span className={`num rounded-md px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-[#0b1204]" : "text-white/70"}`}>
+                <span className={`num rounded-md px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-on-neon" : "text-white/70"}`}>
                   {d.steps ? `${(d.steps / 1000).toFixed(1)}k` : "–"}
                 </span>
                 <div className="relative h-36 w-full max-w-[3.25rem] overflow-hidden rounded-md bg-[#232325] sm:h-44">

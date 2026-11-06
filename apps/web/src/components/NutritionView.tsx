@@ -385,7 +385,7 @@ export function NutritionView({ userId }: { userId: string }) {
                 key={fileKey}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/heic"
-                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neon-400 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#0b1204] hover:file:bg-neon-300"
+                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neon-400 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-on-neon hover:file:bg-neon-300"
                 disabled={upload.isPending}
                 onChange={(e) => {
                   const file = e.target.files?.[0];

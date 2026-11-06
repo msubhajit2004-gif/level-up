@@ -17,7 +17,7 @@ export function LineChart({
   height = 150,
   decimals = 1,
   compact = false,
-  color = "#c6f432",
+  color = "rgb(var(--neon-400))",
 }: {
   points: Point[];
   unit: string;
@@ -109,7 +109,7 @@ export function LineChart({
 }
 
 /** A circular completion meter with a centred label. */
-export function Ring({ value, size = 88, stroke = 9, color = "#c6f432", children, label }: { value: number; size?: number; stroke?: number; color?: string; children?: ReactNode; label: string }) {
+export function Ring({ value, size = 88, stroke = 9, color = "rgb(var(--neon-400))", children, label }: { value: number; size?: number; stroke?: number; color?: string; children?: ReactNode; label: string }) {
   const v = Math.min(1, Math.max(0, value));
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;

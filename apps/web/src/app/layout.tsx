@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { LEVEL_BOOT_SCRIPT } from "@/components/LevelMode";
 import { Providers } from "@/components/Providers";
 import "./globals.css";
 
@@ -16,7 +17,10 @@ export const viewport: Viewport = { themeColor: "#05050a", width: "device-width"
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} data-level="up" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LEVEL_BOOT_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased">
         <a href="#main" className="skip-link">Skip to content</a>
         <Providers>{children}</Providers>

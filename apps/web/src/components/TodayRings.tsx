@@ -57,7 +57,7 @@ export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "T
   }
 
   const rings = [
-    { label: "Calories", color: "#c6f432", size: 190, current: kcal, target: kcalGoal, unit: "kcal" },
+    { label: "Calories", color: "rgb(var(--neon-400))", size: 190, current: kcal, target: kcalGoal, unit: "kcal" },
     { label: "Protein", color: "#f472b6", size: 148, current: proteinG, target: proteinGoal, unit: "g" },
     { label: "Water", color: "#38bdf8", size: 106, current: ml, target: waterGoal.data ?? 0, unit: "ml" },
   ];

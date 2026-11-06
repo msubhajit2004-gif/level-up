@@ -12,6 +12,8 @@ import { DEMO_PENDING_ID } from "@/demo/cookie";
 import { getSessionUserId } from "@/demo/db";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { useSupabase } from "@/lib/hooks";
+import { LevelSwitch, useLevelMode } from "@/components/LevelMode";
+import { PenaltySync } from "@/components/PenaltySync";
 
 /** Inline 24px stroke icons: no icon dependency, inherit the text colour. */
 const ICONS: Record<string, ReactNode> = {
@@ -41,9 +43,10 @@ function Icon({ name, className = "h-5 w-5" }: { name: string; className?: strin
 }
 
 function Logo({ className = "text-xl" }: { className?: string }) {
+  const { mode } = useLevelMode();
   return (
     <Link href="/dashboard" className={`${className} font-semibold tracking-tight`}>
-      LEVEL <span className="text-neon-400">UP</span>
+      LEVEL <span className="text-neon-400">{mode === "down" ? "DOWN" : "UP"}</span>
     </Link>
   );
 }
@@ -155,6 +158,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
       <aside className="sticky top-0 hidden h-screen flex-col border-r border-white/[0.08] bg-[#0f0f10] px-3 py-5 lg:flex">
         <div className="px-2 pb-5">
           <Logo className="text-2xl" />
+          <LevelSwitch className="mt-3" />
         </div>
         <nav className="flex-1 space-y-1 overflow-y-auto" aria-label="Main">
           {NAV.map((n) => (
@@ -181,11 +185,13 @@ export function AppShell({ userId, children }: { userId: string; children: React
         )}
       </aside>
 
+      {demoReady && <PenaltySync userId={userId} />}
       <div className="min-w-0">
         {/* Tablet / mobile: a slim glass top bar. */}
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/[0.08] bg-[#0f0f10] px-4 lg:hidden">
           <Logo />
-          <span className="truncate pl-3 text-sm font-medium text-white/70">{current?.label}</span>
+          <LevelSwitch className="ml-3" />
+          <span className="ml-auto truncate pl-3 text-sm font-medium text-white/70">{current?.label}</span>
         </header>
 
         <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-4 sm:px-6 lg:px-8 lg:pb-10 lg:pt-6">
@@ -214,7 +220,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
                 className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
-                  active(n.href) ? "bg-neon-400 text-[#0b1204]" : "text-white/70 hover:text-white"
+                  active(n.href) ? "bg-neon-400 text-on-neon" : "text-white/70 hover:text-white"
                 }`}
               >
                 <Icon name={n.icon} className="h-[18px] w-[18px]" />
@@ -229,7 +235,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
               aria-haspopup="dialog"
               aria-expanded={moreOpen}
               className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
-                onMoreRoute ? "bg-neon-400 text-[#0b1204]" : "text-white/70 hover:text-white"
+                onMoreRoute ? "bg-neon-400 text-on-neon" : "text-white/70 hover:text-white"
               }`}
             >
               <Icon name="more" className="h-[18px] w-[18px]" />

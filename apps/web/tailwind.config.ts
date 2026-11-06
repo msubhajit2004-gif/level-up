@@ -10,7 +10,9 @@ const config: Config = {
       },
       colors: {
         // Neon lime: the primary accent, blended with the existing purple "brand" colour.
-        neon: { 100: "#f0ffc2", 200: "#e4fb8c", 300: "#d6f65e", 400: "#c6f432", 500: "#a9d81a", 600: "#7fa40f", 700: "#566f0a" },
+        neon: { 100: "rgb(var(--neon-100) / <alpha-value>)", 200: "rgb(var(--neon-200) / <alpha-value>)", 300: "rgb(var(--neon-300) / <alpha-value>)", 400: "rgb(var(--neon-400) / <alpha-value>)", 500: "rgb(var(--neon-500) / <alpha-value>)", 600: "rgb(var(--neon-600) / <alpha-value>)", 700: "rgb(var(--neon-700) / <alpha-value>)", },
+        // Text and fills that sit ON the accent: near-black ink in both modes (contrast checked per mode in globals.css).
+        "on-neon": "rgb(var(--on-neon) / <alpha-value>)",
         brand: {
           100: "#ede9fe",
           200: "#ddd6fe",

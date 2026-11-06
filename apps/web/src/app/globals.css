@@ -4,8 +4,36 @@
 
 :root {
   color-scheme: dark;
-  --neon: #c6f432;
+  /* The accent as space-separated RGB channels so Tailwind opacity modifiers (bg-neon-400/10) keep working. */
+  --neon-100: 240 255 194;
+  --neon-200: 228 251 140;
+  --neon-300: 214 246 94;
+  --neon-400: 198 244 50;
+  --neon-500: 169 216 26;
+  --neon-600: 127 164 15;
+  --neon-700: 86 111 10;
+  --on-neon: 11 18 4;
+  --cg-1: #0e4429;
+  --cg-2: #006d32;
+  --cg-3: #26a641;
+  --cg-4: #39d353;
   --glass-edge: rgba(255, 255, 255, 0.34);
+}
+
+/* Level Down: the same system with a red accent. Set by the mode switch (data-level on <html>). */
+:root[data-level="down"] {
+  --neon-100: 255 227 227;
+  --neon-200: 255 189 189;
+  --neon-300: 255 143 143;
+  --neon-400: 255 77 77;
+  --neon-500: 224 49 49;
+  --neon-600: 176 37 37;
+  --neon-700: 122 26 26;
+  --on-neon: 26 5 5;
+  --cg-1: #4a1414;
+  --cg-2: #7f1d1d;
+  --cg-3: #b91c1c;
+  --cg-4: #ef4444;
 }
 
 html {
@@ -40,16 +68,16 @@ body {
     position: relative;
     overflow: hidden;
     border-radius: 1rem;
-    color: #0b1204;
+    color: rgb(var(--on-neon));
     border: 1px solid rgba(255, 255, 255, 0.25);
-    background: #c6f432;
+    background: rgb(var(--neon-400));
   }
   /* Form controls: 16px text on touch screens (prevents the iOS zoom-on-focus), 44px tall touch targets. */
   .input {
     @apply min-h-11 w-full min-w-0 rounded-lg border border-white/10 bg-[#0f0f10] px-3.5 py-2.5 text-base text-[#ededed] outline-none transition-colors placeholder:text-white/45 focus:border-neon-400/70 focus:ring-2 focus:ring-neon-400/25 sm:min-h-10 sm:text-sm;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-neon-400 px-4 py-2.5 text-sm font-semibold text-[#0b1204] shadow-hi transition-colors hover:bg-neon-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-neon-400 px-4 py-2.5 text-sm font-semibold text-on-neon shadow-hi transition-colors hover:bg-neon-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
   }
   .btn-ghost {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-white/10 bg-[#232325] px-3.5 py-2 text-sm text-[#ededed] transition-colors hover:bg-[#2a2a2d] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
@@ -83,10 +111,10 @@ body {
  * they live outside @layer: Tailwind only keeps layered classes it can find as literal strings in the source.
  */
 .cg-0 { background: rgba(255, 255, 255, 0.07); }
-.cg-1 { background: #0e4429; }
-.cg-2 { background: #006d32; }
-.cg-3 { background: #26a641; }
-.cg-4 { background: #39d353; }
+.cg-1 { background: var(--cg-1); }
+.cg-2 { background: var(--cg-2); }
+.cg-3 { background: var(--cg-3); }
+.cg-4 { background: var(--cg-4); }
 
 /*
  * Per-element text effects (see lib/textFx.ts and components/FxText.tsx).
@@ -162,9 +190,9 @@ body {
   top: -3rem;
   z-index: 100;
   border-radius: 0.75rem;
-  background: #c6f432;
+  background: rgb(var(--neon-400));
   padding: 0.5rem 1rem;
-  color: #0b1204;
+  color: rgb(var(--on-neon));
   font-weight: 600;
   transition: top 0.15s;
 }
@@ -173,7 +201,7 @@ body {
 }
 
 :where(a, button, input, select, textarea, [role="checkbox"], [role="radio"], [role="tab"]):focus-visible {
-  outline: 2px solid #d6f65e;
+  outline: 2px solid rgb(var(--neon-300));
   outline-offset: 2px;
 }
 
