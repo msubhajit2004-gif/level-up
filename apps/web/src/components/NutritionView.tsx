@@ -45,7 +45,7 @@ function MacroChips({ kcal, p, c, f }: { kcal: number; p: number; c: number; f: 
   return (
     <span className="num flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px]">
       <span className="font-semibold text-white">{n1(kcal)} kcal</span>
-      <span className="text-brand-300">P {n1(p)}</span>
+      <span className="text-neon-300">P {n1(p)}</span>
       <span className="text-sky-300">C {n1(c)}</span>
       <span className="text-amber-300">F {n1(f)}</span>
     </span>
@@ -179,13 +179,13 @@ export function NutritionView({ userId }: { userId: string }) {
         <Card title={isToday ? "Today" : fmtDay(day, true)}>
           <div className="flex items-center gap-4">
             {calGoal ? (
-              <Ring value={calPct} size={104} stroke={10} label="Share of calorie goal" color={totals.kcal > calGoal ? "#fbbf24" : "#a78bfa"}>
-                <span className="num text-xl font-bold">{Math.round(calPct * 100)}%</span>
+              <Ring value={calPct} size={104} stroke={10} label="Share of calorie goal" color={totals.kcal > calGoal ? "#fbbf24" : "#c6f432"}>
+                <span className="num text-xl font-semibold">{Math.round(calPct * 100)}%</span>
                 <span className="text-[10px] text-white/65">of goal</span>
               </Ring>
             ) : null}
             <div className="min-w-0">
-              <p className="num text-4xl font-bold leading-tight">{n1(totals.kcal)} <span className="text-lg font-medium text-white/65">kcal</span></p>
+              <p className="num text-4xl font-semibold leading-tight">{n1(totals.kcal)} <span className="text-lg font-medium text-white/65">kcal</span></p>
               {calGoal ? (
                 <p className="num mt-0.5 text-sm text-white/75">
                   goal {calGoal.toLocaleString()} · {totals.kcal <= calGoal ? `${n1(calGoal - totals.kcal)} kcal left` : `${n1(totals.kcal - calGoal)} kcal over`}
@@ -196,7 +196,7 @@ export function NutritionView({ userId }: { userId: string }) {
             </div>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <MacroBar label="Protein" grams={totals.protein_g} color="bg-brand-400" share={share?.protein} />
+            <MacroBar label="Protein" grams={totals.protein_g} color="bg-neon-400" share={share?.protein} />
             <MacroBar label="Carbs" grams={totals.carbs_g} color="bg-sky-400" share={share?.carbs} />
             <MacroBar label="Fat" grams={totals.fat_g} color="bg-amber-400" share={share?.fat} />
           </div>
@@ -234,7 +234,7 @@ export function NutritionView({ userId }: { userId: string }) {
                   type="button"
                   aria-pressed={category === c.name}
                   onClick={() => setCategory(category === c.name ? null : c.name)}
-                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-brand-400 bg-brand-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-brand-400"}`}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-neon-400"}`}
                 >
                   {c.name} <span className="text-white/50">{c.count}</span>
                 </button>
@@ -250,9 +250,9 @@ export function NutritionView({ userId }: { userId: string }) {
                 {search.data?.length === 0 && <li className="text-xs text-white/65" role="status">Food not available in INDB</li>}
                 {search.data?.map((f) => (
                   <li key={f.fdc_id}>
-                    <button type="button" onClick={() => { setPicked(f); setServingsText(null); }} className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-left transition hover:border-brand-400 hover:bg-white/5">
+                    <button type="button" onClick={() => { setPicked(f); setServingsText(null); }} className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-left transition hover:border-neon-400 hover:bg-white/5">
                       <span className="line-clamp-2 text-sm font-medium">{f.description}</span>
-                      <span className="block text-[11px] uppercase tracking-wide text-white/50">INDB · {f.category ?? "Other"}</span>
+                      <span className="block text-[11px]  text-white/50">INDB · {f.category ?? "Other"}</span>
                       <MacroChips kcal={f.kcal_100g} p={f.protein_100g} c={f.carbs_100g} f={f.fat_100g} />
                     </button>
                   </li>
@@ -262,7 +262,7 @@ export function NutritionView({ userId }: { userId: string }) {
           )}
           {picked && (
             <form onSubmit={submitAdd} noValidate className="mt-3 space-y-3">
-              <div className="rounded-xl border border-brand-500/30 bg-brand-500/[0.07] p-3">
+              <div className="rounded-xl border border-neon-500/30 bg-neon-500/[0.07] p-3">
                 <p className="text-sm font-medium">{picked.description}</p>
                 <p className="mt-1 text-xs text-white/65">per 100 g</p>
                 <MacroChips kcal={picked.kcal_100g} p={picked.protein_100g} c={picked.carbs_100g} f={picked.fat_100g} />
@@ -344,10 +344,10 @@ export function NutritionView({ userId }: { userId: string }) {
               return (
                 <section key={m} aria-label={MEAL_LABELS[m]} className="min-w-0 rounded-xl border border-white/10 bg-white/[0.02] p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-white/75">{MEAL_LABELS[m]}</h3>
+                    <h3 className="text-xs font-semibold  text-white/75">{MEAL_LABELS[m]}</h3>
                     <div className="flex items-center gap-2">
                       <span className="num text-xs text-white/75">{list.length ? `${n1(sub.kcal)} kcal` : ""}</span>
-                      <button type="button" className="btn-text !min-h-9 !text-brand-300 hover:!text-brand-200" onClick={() => addTo(m)} aria-label={`Add food to ${MEAL_LABELS[m]}`}>
+                      <button type="button" className="btn-text !min-h-9 !text-neon-300 hover:!text-neon-200" onClick={() => addTo(m)} aria-label={`Add food to ${MEAL_LABELS[m]}`}>
                         + Add
                       </button>
                     </div>
@@ -414,7 +414,7 @@ export function NutritionView({ userId }: { userId: string }) {
                 key={fileKey}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/heic"
-                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-600 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-500"
+                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neon-400 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#0b1204] hover:file:bg-neon-300"
                 disabled={upload.isPending}
                 onChange={(e) => {
                   const file = e.target.files?.[0];

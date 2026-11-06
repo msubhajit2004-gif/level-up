@@ -42,7 +42,7 @@ function Icon({ name, className = "h-5 w-5" }: { name: string; className?: strin
 
 function Logo({ className = "text-xl" }: { className?: string }) {
   return (
-    <Link href="/dashboard" className={`${className} font-extrabold tracking-tight`}>
+    <Link href="/dashboard" className={`${className} font-semibold tracking-tight`}>
       LEVEL <span className="text-neon-400">UP</span>
     </Link>
   );
@@ -152,7 +152,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       {/* Desktop: a compact glass sidebar with every page (and sign-out when there is a real account). */}
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-white/10 bg-black/30 px-3 py-5 backdrop-blur-2xl lg:flex">
+      <aside className="sticky top-0 hidden h-screen flex-col border-r border-white/[0.08] bg-[#0f0f10] px-3 py-5 lg:flex">
         <div className="px-2 pb-5">
           <Logo className="text-2xl" />
         </div>
@@ -164,7 +164,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
               aria-current={active(n.href) ? "page" : undefined}
               className={`flex items-center gap-3 rounded-xl border px-3 py-2 text-sm font-medium transition ${
                 active(n.href)
-                  ? "border-neon-400/30 bg-neon-400/10 text-neon-200 shadow-[0_0_24px_-10px_rgba(198,244,50,0.6)]"
+                  ? "border-white/10 bg-[#232325] text-white shadow-hi"
                   : "border-transparent text-white/70 hover:bg-white/[0.07] hover:text-white"
               }`}
             >
@@ -183,7 +183,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
 
       <div className="min-w-0">
         {/* Tablet / mobile: a slim glass top bar. */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/10 bg-black/35 px-4 backdrop-blur-2xl lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/[0.08] bg-[#0f0f10] px-4 lg:hidden">
           <Logo />
           <span className="truncate pl-3 text-sm font-medium text-white/70">{current?.label}</span>
         </header>
@@ -207,14 +207,14 @@ export function AppShell({ userId, children }: { userId: string; children: React
         style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
         aria-label="Primary"
       >
-        <ul className="glass grid grid-cols-5 gap-1 !rounded-full p-1.5 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.8)]">
+        <ul className="glass grid grid-cols-5 gap-1 !rounded-full p-1.5">
           {NAV.filter((n) => PRIMARY.has(n.href)).map((n) => (
             <li key={n.href}>
               <Link
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
                 className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
-                  active(n.href) ? "bg-neon-400 text-[#0b1204] shadow-neon" : "text-white/70 hover:text-white"
+                  active(n.href) ? "bg-neon-400 text-[#0b1204]" : "text-white/70 hover:text-white"
                 }`}
               >
                 <Icon name={n.icon} className="h-[18px] w-[18px]" />
@@ -229,7 +229,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
               aria-haspopup="dialog"
               aria-expanded={moreOpen}
               className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-full text-[10px] font-semibold transition ${
-                onMoreRoute ? "bg-neon-400 text-[#0b1204] shadow-neon" : "text-white/70 hover:text-white"
+                onMoreRoute ? "bg-neon-400 text-[#0b1204]" : "text-white/70 hover:text-white"
               }`}
             >
               <Icon name="more" className="h-[18px] w-[18px]" />
@@ -241,7 +241,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
 
       {moreOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="All pages">
-          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMoreOpen(false)} />
+          <button type="button" aria-label="Close menu" className="absolute inset-0 bg-black/60" onClick={() => setMoreOpen(false)} />
           <div className="glass safe-bottom absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto !rounded-b-none !rounded-t-3xl !bg-[#0a0c10]/90 p-4">
             <div className="mb-3 flex items-center justify-between">
               <p className="text-sm font-semibold text-white/80">All pages</p>

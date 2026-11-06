@@ -88,7 +88,7 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
           <>
             <div className="flex justify-center py-2">
               <Ring value={focusProgress(a.started_at, a.planned_minutes, now)} size={220} stroke={12} label="Focus session progress">
-                <span className="num text-5xl font-bold">{formatClock(remaining)}</span>
+                <span className="num text-5xl font-semibold">{formatClock(remaining)}</span>
                 <span className="mt-1 text-xs text-white/65">{a.planned_minutes} minute session</span>
               </Ring>
             </div>
@@ -146,14 +146,14 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
       </Card>
 
       <Card title="Study time">
-        <p className="num text-4xl font-bold leading-tight">{todayMin} <span className="text-lg font-medium text-white/65">min today</span></p>
+        <p className="num text-4xl font-semibold leading-tight">{todayMin} <span className="text-lg font-medium text-white/65">min today</span></p>
         <div className="mt-3 grid grid-cols-3 gap-2">
           <MiniStat label="Last 7 days" value={hm(weekMin)} />
           <MiniStat label="Daily average" value={hm(avgMin)} hint="on study days" />
           <MiniStat label="Best day" value={hm(bestMin)} />
         </div>
         <div className="mt-4">
-          {days.length > 0 && <BarChart title="Last 14 days" unit="min" points={days.map((d) => ({ label: d.day, value: d.minutes }))} color="bg-brand-500/70" height={120} />}
+          {days.length > 0 && <BarChart title="Last 14 days" unit="min" points={days.map((d) => ({ label: d.day, value: d.minutes }))} color="bg-neon-500/70" height={120} />}
         </div>
         {minutes.data?.length === 0 && <Empty>No completed sessions yet.</Empty>}
         {minutes.error && <p className="text-sm text-red-300">Could not load study time.</p>}

@@ -62,7 +62,7 @@ export function HabitsView({ userId }: { userId: string }) {
             <Card title="Today">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Ring value={done / habits.length} size={96} label="Habits done today">
-                  <span className="num text-2xl font-bold">{done}/{habits.length}</span>
+                  <span className="num text-2xl font-semibold">{done}/{habits.length}</span>
                 </Ring>
                 <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:max-w-sm">
                   <MiniStat label="Best" value={`${best} days`} hint="longest streak" />

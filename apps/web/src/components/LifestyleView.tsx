@@ -181,12 +181,12 @@ export function LifestyleView({ userId }: { userId: string }) {
           <div className="flex items-center gap-4">
             {goal ? (
               <Ring value={waterProgress(total, goal)} size={96} stroke={10} color="#38bdf8" label="Share of water goal">
-                <span className="num text-xl font-bold">{Math.round(waterProgress(total, goal) * 100)}%</span>
+                <span className="num text-xl font-semibold">{Math.round(waterProgress(total, goal) * 100)}%</span>
                 <span className="text-[10px] text-white/65">of goal</span>
               </Ring>
             ) : null}
             <div className="min-w-0">
-              <p className="num text-4xl font-bold leading-tight">{total.toLocaleString()} <span className="text-lg font-medium text-white/65">ml</span></p>
+              <p className="num text-4xl font-semibold leading-tight">{total.toLocaleString()} <span className="text-lg font-medium text-white/65">ml</span></p>
               {goal ? (
                 <p className="num text-sm text-white/75">goal {goal.toLocaleString()} · {total >= goal ? "reached" : `${(goal - total).toLocaleString()} ml to go`}</p>
               ) : (
@@ -229,7 +229,7 @@ export function LifestyleView({ userId }: { userId: string }) {
             <button className="btn-ghost whitespace-nowrap">Set goal</button>
           </form>
           {waterErr && <p className="mt-1 text-xs text-red-300">{waterErr}</p>}
-          <p className="mt-5 text-[11px] font-semibold uppercase tracking-wider text-white/65">
+          <p className="mt-5 text-[11px] font-semibold  text-white/65">
             Last 7 days{goal ? ` · goal met ${(waterWeek.data ?? []).filter((d) => d.ml >= goal).length} of ${(waterWeek.data ?? []).length}` : ""}
           </p>
           <div className="relative mt-2" role="img" aria-label="Water over the last 7 days">
@@ -289,7 +289,7 @@ export function LifestyleView({ userId }: { userId: string }) {
                   <ul className="space-y-1">
                     {r.steps.map((s) => (
                       <li key={s.id} className="flex min-h-11 items-center gap-3 text-sm">
-                        <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-brand-500" aria-label={s.title} checked={routines.data!.checked.has(s.id)} onChange={(e) => check.mutate({ stepId: s.id, checked: e.target.checked })} />
+                        <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-500" aria-label={s.title} checked={routines.data!.checked.has(s.id)} onChange={(e) => check.mutate({ stepId: s.id, checked: e.target.checked })} />
                         <span className={`min-w-0 flex-1 ${routines.data!.checked.has(s.id) ? "text-white/65 line-through decoration-white/30" : ""}`}>{s.title}</span>
                         <button className="btn-text" onClick={() => removeStep.mutate(s.id)}>Remove</button>
                       </li>

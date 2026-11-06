@@ -20,7 +20,7 @@ export function NoGoonCard({ habits, manageLink = true }: { habits: HabitStatus[
   return (
     <Card title="NO GOON challenge" action={manageLink ? <CardLink href="/habits">Habits</CardLink> : undefined} className="!border-amber-400/25">
       <div className="flex items-end gap-3">
-        <FxText as="p" fx="habits.noGoonCounter" label="NO GOON streak counter" className="num text-5xl font-bold leading-none text-amber-300">{streak}</FxText>
+        <FxText as="p" fx="habits.noGoonCounter" label="NO GOON streak counter" className="num text-5xl font-semibold leading-none text-amber-300">{streak}</FxText>
         <p className="pb-0.5 text-sm font-medium text-white/80">day streak</p>
       </div>
       <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-white/65">

@@ -107,7 +107,7 @@ export function PlacementPanel({ userId, today }: { userId: string; today: strin
           if (list.length === 0) return null;
           return (
             <div key={c} className="mb-3">
-              <h3 className="mb-1 text-xs font-semibold uppercase tracking-widest text-white/65">{label(c)}</h3>
+              <h3 className="mb-1 text-xs font-semibold  text-white/65">{label(c)}</h3>
               <ul className="space-y-1">
                 {list.map((t) => (
                   <li key={t.id} className="flex items-center gap-3 text-sm">

@@ -22,9 +22,11 @@ const config: Config = {
         },
       },
       boxShadow: {
-        glow: "0 0 40px -12px rgba(139, 92, 246, 0.45)",
-        neon: "0 0 28px -6px rgba(198, 244, 50, 0.55)",
-        glass: "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(255,255,255,0.04), 0 24px 48px -28px rgba(0,0,0,0.75)",
+        // Depth on dark comes from surface steps and hairlines. These keep the old class names but carry no glow or colour.
+        glow: "none",
+        neon: "none",
+        glass: "none",
+        hi: "inset 0 1px 0 rgba(255,255,255,0.12)",
       },
       keyframes: {
         "fade-up": {
@@ -32,7 +34,7 @@ const config: Config = {
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
-      animation: { "fade-up": "fade-up 0.3s ease-out both" },
+      animation: { "fade-up": "fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both" },
     },
   },
   plugins: [],

@@ -86,7 +86,7 @@ export function LineChart({
               <span
                 key={p.label}
                 title={`${fmtDay(p.label, true)}: ${fmt(p.value)} ${unit}`}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${isLast ? "h-3 w-3 border-2 border-[#0c0c14] bg-neon-300 shadow-neon" : "h-2 w-2 bg-neon-300/80"}`}
+                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${isLast ? "h-3 w-3 border-2 border-[#141415] bg-neon-300" : "h-2 w-2 bg-neon-300/80"}`}
                 style={{ left: `${x(i)}%`, top: `${y(p.value)}%` }}
               />
             );
@@ -173,7 +173,7 @@ export function BarChart({
   const avg = logged ? Math.round(total / logged) : 0;
   return (
     <figure className="min-w-0">
-      <figcaption className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/65">{title}</figcaption>
+      <figcaption className="mb-1.5 text-[11px] font-semibold  text-white/65">{title}</figcaption>
       <div className="relative">
         <div className="flex items-end gap-px" style={{ height }} role="img" aria-label={`${title}: ${total.toLocaleString()} ${unit} in total over ${points.length} days`}>
           {points.map((p) => (

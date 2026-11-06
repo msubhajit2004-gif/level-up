@@ -337,7 +337,7 @@ export function FitnessView({ userId }: { userId: string }) {
               <p className="num mb-3 text-sm text-white/75">
                 Average <strong className="font-semibold text-white">{avgSteps?.toLocaleString()}</strong> steps across {stepRows.length} logged days.
               </p>
-              <BarChart title="Daily steps" unit="steps" points={stepRows.map((s) => ({ label: s.day, value: s.steps }))} color="bg-brand-500/70" height={110} />
+              <BarChart title="Daily steps" unit="steps" points={stepRows.map((s) => ({ label: s.day, value: s.steps }))} color="bg-neon-500/70" height={110} />
             </>
           )}
         </Card>

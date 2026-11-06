@@ -81,14 +81,14 @@ export function AuthForm({ mode, notice }: { mode: "login" | "signup"; notice?: 
     <main id="main" className="flex min-h-screen items-center justify-center px-4">
       <form onSubmit={onSubmit} noValidate className="glass animate-fade-up w-full max-w-md space-y-5 p-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">
-            LEVEL <span className="text-brand-400">UP</span>
+          <h1 className="text-3xl font-semibold tracking-tight">
+            LEVEL <span className="text-neon-400">UP</span>
           </h1>
           <p className="mt-1 text-sm text-white/65">{isSignup ? "Create your account" : "Welcome back"}</p>
         </div>
 
         {!isSupabaseConfigured && (
-          <div className="rounded-xl border border-brand-500/40 bg-brand-500/10 p-3 text-sm text-brand-100" data-testid="demo-notice">
+          <div className="rounded-xl border border-neon-500/40 bg-neon-500/10 p-3 text-sm text-neon-100" data-testid="demo-notice">
             <p className="font-semibold">Demo mode: preview without a backend</p>
             <p className="mt-1 text-white/80">
               This sign-in is <strong>demo authentication, not real security</strong>. Accounts and data are stored only in this browser and
@@ -136,7 +136,7 @@ export function AuthForm({ mode, notice }: { mode: "login" | "signup"; notice?: 
         </label>
 
         {formError && <p className="text-sm text-red-300" role="alert">{formError}</p>}
-        {info && <p className="text-sm text-brand-300">{info}</p>}
+        {info && <p className="text-sm text-neon-300">{info}</p>}
 
         <button className="btn w-full" disabled={busy}>
           {busy ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
@@ -144,7 +144,7 @@ export function AuthForm({ mode, notice }: { mode: "login" | "signup"; notice?: 
 
         <p className="text-center text-sm text-white/65">
           {isSignup ? "Already have an account?" : "New here?"}{" "}
-          <Link className="text-brand-400 hover:underline" href={isSignup ? "/login" : "/signup"}>
+          <Link className="text-neon-400 hover:underline" href={isSignup ? "/login" : "/signup"}>
             {isSignup ? "Sign in" : "Create an account"}
           </Link>
         </p>

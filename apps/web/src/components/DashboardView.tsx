@@ -122,15 +122,13 @@ export function DashboardView({ userId }: { userId: string }) {
       <header className="mb-5 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="num text-xs font-medium text-white/65 sm:text-sm">
-            Welcome back, {name} · {dateLine}
+            {dateLine}
           </p>
-          <FxText as="h1" fx="dashboard.headline" label="Dashboard headline" className="mt-1.5 text-[2rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
-            Let&apos;s build
-            <br />
-            <span className="text-neon-400 drop-shadow-[0_0_22px_rgba(198,244,50,0.35)]">momentum</span> today
+          <FxText as="h1" fx="dashboard.headline" label="Dashboard headline" className="mt-1.5 text-[2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl">
+            Today for <span className="text-neon-400">{name}</span>
           </FxText>
         </div>
-        <Link href="/settings" aria-label="Profile and settings" className="glass mt-1 flex h-12 w-12 shrink-0 items-center justify-center !rounded-full text-lg font-extrabold text-neon-300 transition hover:scale-105">
+        <Link href="/settings" aria-label="Profile and settings" className="glass mt-1 flex h-12 w-12 shrink-0 items-center justify-center !rounded-full text-lg font-semibold text-neon-300 transition-colors hover:bg-[#232325]">
           {name.trim().charAt(0).toUpperCase() || "?"}
         </Link>
       </header>
@@ -139,13 +137,13 @@ export function DashboardView({ userId }: { userId: string }) {
         {/* Profile hero: LIFE LEVEL, XP, streak and achievements on the one bright card. */}
         <section className="glass-lime animate-fade-up p-5 sm:p-6 lg:col-span-2" aria-label="Profile and life level">
           <div className="flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0b1204] text-2xl font-extrabold text-neon-300 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)]" aria-hidden="true">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#0b1204] text-2xl font-semibold text-neon-300" aria-hidden="true">
               {name.trim().charAt(0).toUpperCase() || "?"}
             </span>
             <div className="min-w-0">
-              <FxText as="h2" fx="dashboard.lifeLevel" label="LIFE LEVEL label" className="text-xs font-bold uppercase tracking-wider text-black/60">LIFE LEVEL</FxText>
+              <FxText as="h2" fx="dashboard.lifeLevel" label="Life level label" className="text-xs font-semibold  text-black/60">Life level</FxText>
               <p className="flex items-baseline gap-2">
-                <span className="num text-5xl font-extrabold leading-none">{life.level}</span>
+                <span className="num text-5xl font-semibold leading-none">{life.level}</span>
                 <span className="num truncate text-sm font-semibold text-black/70">{life.totalXp.toLocaleString()} XP total</span>
               </p>
             </div>
@@ -159,7 +157,7 @@ export function DashboardView({ userId }: { userId: string }) {
               aria-valuemin={0}
               aria-valuemax={100}
             >
-              <div className="relative h-full rounded-full bg-[#0b1204] transition-all duration-500 before:absolute before:inset-x-1.5 before:top-[2px] before:h-[32%] before:rounded-full before:bg-white/25" style={{ width: `${Math.round(life.progress * 100)}%` }} />
+              <div className="h-full rounded-full bg-[#0b1204] transition-[width] duration-300 ease-out" style={{ width: `${Math.round(life.progress * 100)}%` }} />
             </div>
             <p className="num mt-2 text-xs font-semibold text-black/70">
               {life.xpIntoLevel.toLocaleString()} / {life.xpForNextLevel.toLocaleString()} XP to level {life.level + 1}
@@ -181,9 +179,9 @@ export function DashboardView({ userId }: { userId: string }) {
         {/* Today's progress, after the glossy bar in the reference. */}
         <Card title="Today's progress" action={<CardLink href="/habits">Habits</CardLink>}>
           <div className="flex items-end justify-between gap-3">
-            <p className="num text-5xl font-extrabold leading-none">
+            <p className="num text-5xl font-semibold leading-none">
               {Math.round(habitPct * 100)}
-              <span className="text-2xl font-bold text-white/65">%</span>
+              <span className="text-2xl font-semibold text-white/65">%</span>
             </p>
             <p className="num pb-1 text-sm text-white/70">
               {doneCount}/{data.habits.length} habits
@@ -203,11 +201,11 @@ export function DashboardView({ userId }: { userId: string }) {
       </div>
 
       <div className={`mt-3 grid gap-3 sm:grid-cols-2 ${hasNoGoon ? "lg:grid-cols-3" : ""}`}>
-        <Card title="BODY LEVEL" action={<CardLink href="/body-vision">Body Vision</CardLink>}>
+        <Card title="Body level" action={<CardLink href="/body-vision">Body Vision</CardLink>}>
           {body ? (
             <>
               <div className="flex items-end justify-between gap-3">
-                <p className="num text-5xl font-extrabold leading-none text-sky-300">{body.level}</p>
+                <p className="num text-5xl font-semibold leading-none text-sky-300">{body.level}</p>
                 <p className="num text-sm text-white/70">
                   {fmtNum(Number(body.goal.start_weight_kg), 1)} → {fmtNum(Number(body.goal.target_weight_kg), 1)} kg
                 </p>
@@ -231,7 +229,7 @@ export function DashboardView({ userId }: { userId: string }) {
 
         <Card title="Today's steps" className={hasNoGoon ? "sm:col-span-2 lg:col-span-1" : ""}>
           <div className="flex items-baseline justify-between gap-2">
-            <p className="num text-4xl font-bold leading-tight">{data.todaySteps?.toLocaleString() ?? "—"}</p>
+            <p className="num text-4xl font-semibold leading-tight">{data.todaySteps?.toLocaleString() ?? "—"}</p>
             <p className="num text-xs text-white/65">
               {data.todaySteps == null ? "Nothing logged today" : `${Math.round(prog * 100)}% of`} {stepGoal.toLocaleString()} goal
             </p>
@@ -267,11 +265,11 @@ export function DashboardView({ userId }: { userId: string }) {
         <Card title="Goals" action={<CardLink href="/goals">Manage</CardLink>}>
           <div className="flex gap-6">
             <div>
-              <p className="num text-3xl font-bold">{data.activeGoals.length}</p>
+              <p className="num text-3xl font-semibold">{data.activeGoals.length}</p>
               <p className="text-xs text-white/65">active</p>
             </div>
             <div>
-              <p className="num text-3xl font-bold">{data.completedGoalsCount}</p>
+              <p className="num text-3xl font-semibold">{data.completedGoalsCount}</p>
               <p className="text-xs text-white/65">completed</p>
             </div>
           </div>
@@ -307,7 +305,7 @@ export function DashboardView({ userId }: { userId: string }) {
             </p>
           ) : (
             <>
-              <p className="num text-3xl font-bold leading-tight">
+              <p className="num text-3xl font-semibold leading-tight">
                 {n.kcal.toLocaleString(undefined, { maximumFractionDigits: 0 })} <span className="text-base font-medium text-white/65">kcal</span>
               </p>
               {kcalGoal ? (
@@ -317,7 +315,7 @@ export function DashboardView({ userId }: { userId: string }) {
                 </div>
               ) : null}
               <div className="mt-4 grid grid-cols-3 gap-3">
-                <MacroBar label="Protein" grams={n.protein_g} color="bg-brand-400" share={share(n.protein_g * 4)} />
+                <MacroBar label="Protein" grams={n.protein_g} color="bg-neon-400" share={share(n.protein_g * 4)} />
                 <MacroBar label="Carbs" grams={n.carbs_g} color="bg-sky-400" share={share(n.carbs_g * 4)} />
                 <MacroBar label="Fat" grams={n.fat_g} color="bg-amber-400" share={share(n.fat_g * 9)} />
               </div>
@@ -329,7 +327,7 @@ export function DashboardView({ userId }: { userId: string }) {
           {data.latestWeight ? (
             <>
               <div className="flex items-end justify-between gap-3">
-                <p className="num text-3xl font-bold leading-tight">
+                <p className="num text-3xl font-semibold leading-tight">
                   {fmtNum(Number(data.latestWeight.weight_kg), 1)} <span className="text-base font-medium text-white/65">kg</span>
                 </p>
                 <p className="num text-right text-xs text-white/65">
@@ -367,12 +365,12 @@ export function DashboardView({ userId }: { userId: string }) {
             const pct = maxWeek ? Math.round((d.steps / maxWeek) * 100) : 0;
             return (
               <div key={d.day} className="flex min-w-0 flex-1 flex-col items-center gap-1.5" title={`${fmtDay(d.day, true)}: ${d.steps.toLocaleString()} steps`}>
-                <span className={`num rounded-full px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-[#0b1204] shadow-neon" : "text-white/70"}`}>
+                <span className={`num rounded-full px-2 py-0.5 text-xs font-semibold ${isToday ? "bg-neon-400 text-[#0b1204]" : "text-white/70"}`}>
                   {d.steps ? `${(d.steps / 1000).toFixed(1)}k` : "–"}
                 </span>
-                <div className="relative h-36 w-full max-w-[3.25rem] overflow-hidden rounded-full bg-black/30 ring-1 ring-inset ring-white/10 sm:h-44">
+                <div className="relative h-36 w-full max-w-[3.25rem] overflow-hidden rounded-full bg-[#232325] sm:h-44">
                   <div
-                    className={`absolute inset-x-0 bottom-0 rounded-full transition-all duration-500 ${hit ? "bg-gradient-to-t from-neon-600 via-neon-400 to-neon-300 shadow-[0_0_18px_rgba(198,244,50,0.4)]" : "bg-gradient-to-t from-brand-700 to-brand-400"}`}
+                    className={`absolute inset-x-0 bottom-0 rounded-full transition-[height] duration-300 ease-out ${hit ? "bg-neon-400" : "bg-white/25"}`}
                     style={{ height: `${d.steps ? Math.max(pct, 8) : 0}%` }}
                   />
                 </div>
@@ -383,7 +381,7 @@ export function DashboardView({ userId }: { userId: string }) {
         </div>
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-white/65">
           <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-neon-400" /> Goal reached ({stepGoal.toLocaleString()})</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-400" /> Below goal</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-neon-400" /> Below goal</span>
         </p>
         {data.weekSteps.every((d) => d.steps === 0) && <Empty>No steps logged this week.</Empty>}
       </Card>

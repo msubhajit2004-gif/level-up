@@ -234,11 +234,11 @@ export function BodyVisionView({ userId }: { userId: string }) {
     <>
       <PageTitle title="Body Vision" subtitle="Photos, goals and BODY LEVEL." />
       <div className="grid gap-3 lg:grid-cols-2">
-        <Card title="BODY LEVEL">
+        <Card title="Body level">
           {level && g ? (
             <>
               <div className="flex items-end justify-between gap-3">
-                <p className="num text-5xl font-bold leading-none text-sky-300">{level.level}</p>
+                <p className="num text-5xl font-semibold leading-none text-sky-300">{level.level}</p>
                 <p className="num text-right text-sm text-white/75">
                   {g.direction === "loss" ? "Lose" : "Gain"} {kg(Math.abs(g.target_weight_kg - g.start_weight_kg), 1)} kg
                   <br />
@@ -308,7 +308,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                       <div className="flex aspect-[3/4] max-h-[26rem] items-center justify-center rounded-xl border border-white/10 text-xs text-white/65">Unavailable</div>
                     )}
                     <figcaption className="mt-2">
-                      <span className={`chip ${i === 0 ? "" : "!border-brand-400/40 !bg-brand-500/15 !text-brand-200"}`}>{i === 0 ? "Before" : "After"}</span>
+                      <span className={`chip ${i === 0 ? "" : "!border-neon-400/40 !bg-neon-500/15 !text-neon-200"}`}>{i === 0 ? "Before" : "After"}</span>
                       <p className="num mt-1 text-sm font-medium">{fmtDay(p.day, true)}</p>
                       <p className="num text-xs text-white/65">{wAt(p.day) ? `${kg(wAt(p.day)!.weight_kg, 1)} kg` : "no weigh-in on or before this date"} · {p.pose}</p>
                     </figcaption>
@@ -331,7 +331,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                   <div className="mt-3 overflow-hidden rounded-xl border border-white/10">
                     <table className="w-full text-sm">
                       <caption className="sr-only">Measurement changes between the two photos</caption>
-                      <thead className="bg-white/[0.04] text-left text-[11px] uppercase tracking-wider text-white/65">
+                      <thead className="bg-white/[0.04] text-left text-[11px]  text-white/65">
                         <tr>
                           <th scope="col" className="px-3 py-1.5 font-semibold">Site</th>
                           <th scope="col" className="px-3 py-1.5 font-semibold">Before → after</th>
@@ -391,7 +391,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                 key={fileKey}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/heic"
-                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-brand-600 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-500"
+                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neon-400 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-[#0b1204] hover:file:bg-neon-300"
                 disabled={upload.isPending}
                 onChange={(e) => onFile(e.target.files?.[0])}
               />
@@ -427,7 +427,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                     return (
                       <div key={d} className="w-40 shrink-0 snap-start sm:w-44">
                         <div className="mb-2 flex items-center gap-2">
-                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-400" />
+                          <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-neon-400" />
                           <div className="min-w-0">
                             <p className="num truncate text-xs font-semibold">{fmtDay(d, true)}</p>
                             <p className="num text-[11px] text-white/65">{wl ? `${kg(wl.weight_kg, 1)} kg` : "no weigh-in"}</p>
@@ -437,7 +437,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                           {byDay.get(d)!.map((p) => {
                             const on = picked.includes(p.id);
                             return (
-                              <figure key={p.id} className={`overflow-hidden rounded-xl border bg-black/20 transition ${on ? "border-brand-400 ring-2 ring-brand-400/50" : "border-white/10"}`}>
+                              <figure key={p.id} className={`overflow-hidden rounded-xl border bg-black/20 transition ${on ? "border-neon-400 ring-2 ring-neon-400/50" : "border-white/10"}`}>
                                 <button type="button" className="relative block w-full" aria-pressed={on} onClick={() => togglePick(p.id)}>
                                   {p.url ? (
                                     // eslint-disable-next-line @next/next/no-img-element
@@ -445,7 +445,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                                   ) : (
                                     <div className="flex aspect-[3/4] items-center justify-center text-xs text-white/65">Unavailable</div>
                                   )}
-                                  {on && <span className="absolute right-1.5 top-1.5 rounded-full bg-brand-500 px-2 py-0.5 text-[11px] font-semibold">Selected</span>}
+                                  {on && <span className="absolute right-1.5 top-1.5 rounded-full bg-neon-500 px-2 py-0.5 text-[11px] font-semibold">Selected</span>}
                                 </button>
                                 <figcaption className="flex items-center justify-between gap-1 px-2 py-0.5 text-xs text-white/75">
                                   <span className="capitalize">{p.pose}</span>
@@ -494,7 +494,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                   return (
                     <div key={k} className="min-w-0 rounded-xl border border-white/10 bg-black/20 p-3">
                       <div className="flex items-baseline justify-between gap-2">
-                        <p className="text-[11px] font-semibold uppercase tracking-wider text-white/65">{label}</p>
+                        <p className="text-[11px] font-semibold  text-white/65">{label}</p>
                         <p className={`num text-xs font-medium ${change == null || change === 0 ? "text-white/65" : change < 0 ? "text-emerald-300" : "text-amber-300"}`}>
                           {change == null ? "first entry" : fmtDelta(change, "cm")}
                         </p>
@@ -529,7 +529,7 @@ export function BodyVisionView({ userId }: { userId: string }) {
                 );
               })}
             </ul>
-            <h3 className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/65">Recent weigh-ins for this goal</h3>
+            <h3 className="mb-1.5 text-[11px] font-semibold  text-white/65">Recent weigh-ins for this goal</h3>
             {status.data?.length === 0 && <p className="text-sm text-white/65">No weigh-ins since the goal started. Log one on the Fitness page.</p>}
             <ul className="space-y-1.5">
               {(status.data ?? []).slice(0, 8).map((s) => {

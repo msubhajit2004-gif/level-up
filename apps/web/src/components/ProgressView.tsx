@@ -75,7 +75,7 @@ export function ProgressView({ userId }: { userId: string }) {
         <Card title="Activity streak">
           {activity.isLoading ? <p className="text-sm text-white/60">Loading…</p> : activity.error ? <p className="text-sm text-red-300">Could not load activity.</p> : (
             <>
-              <p className="num text-5xl font-bold leading-none text-brand-300">{streak}</p>
+              <p className="num text-5xl font-semibold leading-none text-neon-300">{streak}</p>
               <p className="mt-2 text-xs text-white/65">{streak === 1 ? "day" : "days"} in a row with something logged{days.length > 0 && streak >= days.length ? ` (the last ${days.length} days)` : ""}</p>
             </>
           )}
@@ -89,7 +89,7 @@ export function ProgressView({ userId }: { userId: string }) {
               ["Focus min", w.current.focus_minutes, w.previous.focus_minutes],
             ] as const).map(([label, cur, prev]) => (
               <div key={label}>
-                <p className="num text-3xl font-bold leading-tight">{cur.toLocaleString()}</p>
+                <p className="num text-3xl font-semibold leading-tight">{cur.toLocaleString()}</p>
                 <p className="text-xs font-medium text-white/75">{label}</p>
                 <Delta cur={cur} prev={prev} hasPrev={w.hasPrevious} />
               </div>
@@ -113,7 +113,7 @@ export function ProgressView({ userId }: { userId: string }) {
                   <h3 className="text-sm font-semibold">{c.title}</h3>
                   <p className="mb-3 text-xs text-white/70">{c.description}</p>
                   <div className="mt-auto">
-                  <p className="num mb-1.5 flex items-baseline justify-between text-xs text-white/70"><span><strong className="text-lg font-bold text-white">{Math.min(c.progress, c.target)}</strong> / {c.target}</span><span className="chip">+{c.xp} XP</span></p>
+                  <p className="num mb-1.5 flex items-baseline justify-between text-xs text-white/70"><span><strong className="text-lg font-semibold text-white">{Math.min(c.progress, c.target)}</strong> / {c.target}</span><span className="chip">+{c.xp} XP</span></p>
                   <ProgressBar tone={done ? "emerald" : "brand"} value={Math.min(1, c.progress / c.target)} label={`${c.title} progress`} />
                   <button className="btn mt-3 w-full" disabled={!done || c.claimed || claim.isPending} onClick={() => claim.mutate(c.key)}>
                     {c.claimed ? "Claimed" : done ? `Claim ${c.xp} XP` : "In progress"}
@@ -136,8 +136,8 @@ export function ProgressView({ userId }: { userId: string }) {
             ))}
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <BarChart title="XP earned" unit="XP" points={series((d) => d.xp)} color="bg-brand-500/70" />
-            <BarChart title="Focus minutes" unit="min" points={series((d) => d.focus_minutes)} color="bg-brand-400/70" />
+            <BarChart title="XP earned" unit="XP" points={series((d) => d.xp)} color="bg-neon-500/70" />
+            <BarChart title="Focus minutes" unit="min" points={series((d) => d.focus_minutes)} color="bg-neon-400/70" />
             <BarChart title="Water" unit="ml" points={series((d) => d.water_ml)} color="bg-sky-400/60" />
             <BarChart title={`Sleep${sleepAvg ? ` (avg ${formatDuration(Math.round(sleepAvg))})` : ""}`} unit="min" points={series((d) => d.sleep_min)} color="bg-indigo-400/60" />
             <BarChart title="Calories logged" unit="kcal" points={series((d) => d.meals_kcal)} color="bg-amber-400/60" />
@@ -149,14 +149,14 @@ export function ProgressView({ userId }: { userId: string }) {
           {badges.error && <p className="text-sm text-red-300">Could not load achievements.</p>}
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {[...(badges.data ?? [])].sort((a, b) => (a.unlocked_at && b.unlocked_at ? b.unlocked_at.localeCompare(a.unlocked_at) : a.unlocked_at ? -1 : b.unlocked_at ? 1 : b.value / b.threshold - a.value / a.threshold)).map((b) => (
-              <li key={b.key} className={`rounded-xl border p-3 ${b.unlocked_at ? "border-brand-400/50 bg-brand-600/10" : "border-white/10 bg-black/20"}`}>
+              <li key={b.key} className={`rounded-xl border p-3 ${b.unlocked_at ? "border-neon-400/50 bg-neon-600/10" : "border-white/10 bg-black/20"}`}>
                 <p className="flex items-center justify-between text-sm font-semibold">
                   <span className={b.unlocked_at ? "" : "text-white/70"}>{b.title}</span>
                   <span aria-label={b.unlocked_at ? "Unlocked" : "Locked"} className={b.unlocked_at ? "text-amber-300" : "text-white/60"}>{b.unlocked_at ? "★" : "🔒"}</span>
                 </p>
                 <p className="text-xs text-white/65">{b.description}</p>
                 {b.unlocked_at ? (
-                  <p className="mt-1 text-[11px] text-brand-300">Unlocked {fmtStamp(b.unlocked_at)}</p>
+                  <p className="mt-1 text-[11px] text-neon-300">Unlocked {fmtStamp(b.unlocked_at)}</p>
                 ) : (
                   <div className="mt-2"><ProgressBar value={Math.min(1, b.value / b.threshold)} /><p className="mt-1 text-[11px] text-white/60">{Math.min(b.value, b.threshold).toLocaleString()} / {b.threshold.toLocaleString()}</p></div>
                 )}

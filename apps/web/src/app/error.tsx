@@ -10,7 +10,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
       <div className="glass w-full max-w-md space-y-4 p-8 text-center" role="alert">
-        <h1 className="text-2xl font-bold">Something went wrong</h1>
+        <h1 className="text-2xl font-semibold">Something went wrong</h1>
         <p className="text-sm text-white/70">An unexpected error stopped this page from loading. Your data is safe. Try again, and if it keeps happening, sign out and back in.</p>
         <button className="btn" onClick={reset}>Try again</button>
       </div>

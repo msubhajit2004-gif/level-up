@@ -71,13 +71,13 @@ export function DsaPanel({ userId, today }: { userId: string; today: string }) {
           <p className="text-sm text-red-300">Could not load your summary.</p>
         ) : (
           <>
-            <p className="text-4xl font-bold">{totals.solved.toLocaleString()} <span className="text-lg text-white/65">solved</span></p>
+            <p className="text-4xl font-semibold">{totals.solved.toLocaleString()} <span className="text-lg text-white/65">solved</span></p>
             <p className="mt-1 text-xs text-white/65">
               Easy {totals.byDifficulty.easy} · Medium {totals.byDifficulty.medium} · Hard {totals.byDifficulty.hard} · {totals.review} to review · {totals.attempted} attempted
             </p>
             {totals.solved > 0 && (
               <>
-                <h3 className="mb-1 mt-4 text-xs font-semibold uppercase tracking-widest text-white/65">Least practised topics</h3>
+                <h3 className="mb-1 mt-4 text-xs font-semibold  text-white/65">Least practised topics</h3>
                 <p className="text-sm text-white/80">{totals.topicsByCoverage.slice(0, 4).map((t) => `${label(t.topic)} (${t.solved})`).join(", ")}</p>
               </>
             )}
@@ -158,7 +158,7 @@ export function DsaPanel({ userId, today }: { userId: string; today: string }) {
         <ul className="space-y-1">
           {(list.data?.rows ?? []).map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
-              {p.url ? <a className="min-w-0 flex-1 truncate text-brand-300 hover:underline" href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a> : <span className="min-w-0 flex-1 truncate">{p.title}</span>}
+              {p.url ? <a className="min-w-0 flex-1 truncate text-neon-300 hover:underline" href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a> : <span className="min-w-0 flex-1 truncate">{p.title}</span>}
               <span className="text-xs text-white/60">{label(p.topic)} · {label(p.difficulty)} · {label(p.platform)} · {p.day}</span>
               <select className="input !w-auto !py-1 text-xs" aria-label={`Status of ${p.title}`} value={p.status} onChange={(e) => setStatus.mutate({ id: p.id, status: e.target.value as DsaStatus })}>
                 {(["solved", "attempted", "review"] as const).map((s) => <option key={s} value={s}>{label(s)}</option>)}

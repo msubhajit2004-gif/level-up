@@ -17,7 +17,7 @@ function Toasts() {
               ? "border-red-500/40 text-red-200"
               : t.kind === "info"
                 ? "border-white/20 text-white/80"
-                : "border-brand-500/40 text-white"
+                : "border-neon-500/40 text-white"
           }`}
         >
           {t.message}

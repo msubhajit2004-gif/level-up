@@ -62,7 +62,7 @@ export function PlannerPanel({ userId, today }: { userId: string; today: string 
   const group = (label: string, list: StudyTask[], tone = "") =>
     list.length > 0 && (
       <div className="mb-4">
-        <h3 className={`mb-1 text-xs font-semibold uppercase tracking-widest ${tone || "text-white/65"}`}>{label} ({list.length})</h3>
+        <h3 className={`mb-1 text-xs font-semibold  ${tone || "text-white/65"}`}>{label} ({list.length})</h3>
         <ul className="space-y-1">
           {list.map((t) => (
             <li key={t.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
@@ -136,7 +136,7 @@ export function PlannerPanel({ userId, today }: { userId: string; today: string 
         {tasks.isLoading && <p className="text-sm text-white/65">Loading…</p>}
         {tasks.data?.length === 0 && <p className="text-sm text-white/60">No tasks yet.</p>}
         {group("Overdue", b.overdue, "text-red-300")}
-        {group("Today", b.today, "text-brand-300")}
+        {group("Today", b.today, "text-neon-300")}
         {group("Upcoming", b.upcoming)}
         {group("No date", b.someday)}
         {group("Recently finished", b.done)}

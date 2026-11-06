@@ -13,8 +13,8 @@ const plural = (n: number, one: string, many = one + "s") => `${fmtNum(n)} ${n =
 function Tile({ label, value, sub, accent = false }: { label: string; value: ReactNode; sub?: string; accent?: boolean }) {
   return (
     <div className={`min-w-0 rounded-xl border px-3 py-2.5 ${accent ? "border-neon-400/30 bg-neon-400/[0.07]" : "border-white/10 bg-black/20"}`}>
-      <p className="truncate text-xs font-medium uppercase tracking-wider text-white/65">{label}</p>
-      <p className={`num mt-0.5 text-2xl font-bold leading-tight ${accent ? "text-neon-300" : ""}`}>{value}</p>
+      <p className="truncate text-xs font-medium  text-white/65">{label}</p>
+      <p className={`num mt-0.5 text-2xl font-semibold leading-tight ${accent ? "text-neon-300" : ""}`}>{value}</p>
       {sub && <p className="truncate text-xs text-white/60">{sub}</p>}
     </div>
   );
@@ -135,7 +135,7 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
                         onFocus={() => setHover(cell.day)}
                         onBlur={() => setHover(null)}
                         onClick={() => setSelected(isSel ? null : cell.day)}
-                        className={`cg-${contribLevel(n)} aspect-square w-full rounded-[3px] transition-[transform,box-shadow] hover:scale-125 hover:ring-2 hover:ring-white/70 ${
+                        className={`cg-${contribLevel(n)} aspect-square w-full rounded-[3px] transition-shadow hover:ring-2 hover:ring-white/70 ${
                           isSel ? "ring-2 ring-white" : cell.day === today ? "outline outline-1 outline-offset-1 outline-neon-400/80" : ""
                         } ${isLoading ? "animate-pulse" : ""}`}
                       />
