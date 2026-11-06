@@ -35,6 +35,8 @@ import {
   useSupabase,
   useToday,
 } from "@/lib/hooks";
+import type { MouseEvent as ReactMouseEvent } from "react";
+import ParticleButton from "@/components/ParticleButton";
 
 const n1 = (n: number) => Number(n).toLocaleString(undefined, { maximumFractionDigits: 1 });
 
@@ -84,12 +86,11 @@ export function NutritionView({ userId }: { userId: string }) {
 
   const add = useAction(
     (v: { day: string; mealType: MealType; foodId: number; grams: number }) => addMeal(supabase, userId, v),
-    () => {
-      setPicked(null);
-      setTerm("");
-      return "Added to your log";
-    },
+    () => "Added to your log",
   );
+  // The picked food is cleared after the success animation has played (and only if it is still the one that was added).
+  const pickedRef = useRef(picked);
+  pickedRef.current = picked;
   const edit = useAction(
     (v: { id: string; grams: number }) => updateMeal(supabase, v.id, { grams: v.grams }),
     () => {
@@ -134,11 +135,24 @@ export function NutritionView({ userId }: { userId: string }) {
   const servingsFromGrams = servingG && typed.value != null ? String(Math.round((typed.value / servingG) * 100) / 100) : "";
   const isToday = day === today;
 
-  function submitAdd(e: FormEvent) {
-    e.preventDefault();
+  /** Validates exactly as before; a failed validation cancels the click (the form already shows its message). */
+  function runAdd(e: ReactMouseEvent<HTMLButtonElement>) {
     const g = validateGrams(grams);
     setAddErr(g.error);
-    if (picked && g.value != null) add.mutate({ day: day!, mealType, foodId: picked.fdc_id, grams: g.value });
+    if (!(picked && g.value != null)) {
+      e.preventDefault();
+      return;
+    }
+    const foodId = picked.fdc_id;
+    return add.mutateAsync({ day: day!, mealType, foodId, grams: g.value }).then((r) => {
+      setTimeout(() => {
+        if (pickedRef.current?.fdc_id === foodId) {
+          setPicked(null);
+          setTerm("");
+        }
+      }, 1500);
+      return r;
+    });
   }
   function submitGoal(e: FormEvent) {
     e.preventDefault();
@@ -232,7 +246,7 @@ export function NutritionView({ userId }: { userId: string }) {
             </>
           )}
           {picked && (
-            <form onSubmit={submitAdd} noValidate className="mt-3 space-y-3">
+            <form onSubmit={(e) => e.preventDefault()} noValidate className="mt-3 space-y-3">
               <div className="rounded-xl border border-neon-500/30 bg-neon-500/[0.07] p-3">
                 <p className="text-sm font-medium">{picked.description}</p>
                 <p className="mt-1 text-xs text-white/65">per 100 g</p>
@@ -298,7 +312,9 @@ export function NutritionView({ userId }: { userId: string }) {
               )}
               {addErr && <p className="text-xs text-red-300">{addErr}</p>}
               <div className="flex gap-2">
-                <button className="btn flex-1" disabled={add.isPending}>Add to {isToday ? "today" : fmtDay(day)}</button>
+                <ParticleButton type="submit" className="flex-1" animateWidth={false} pendingLabel="Adding" successLabel="Added" onClick={runAdd}>
+                  Add to {isToday ? "today" : fmtDay(day)}
+                </ParticleButton>
                 <button type="button" className="btn-ghost" onClick={() => setPicked(null)}>Cancel</button>
               </div>
             </form>

@@ -18,6 +18,8 @@ import {
 } from "@levelup/shared";
 import { Card, PageTitle } from "@/components/ui";
 import { useAction, useDebounced, useSupabase, useToday } from "@/lib/hooks";
+import type { MouseEvent as ReactMouseEvent } from "react";
+import ParticleButton from "@/components/ParticleButton";
 
 const MOOD_TONE = ["", "bg-red-400/70", "bg-orange-400/70", "bg-yellow-300/70", "bg-lime-400/70", "bg-emerald-400/70"];
 
@@ -65,19 +67,26 @@ export function MindView({ userId }: { userId: string }) {
 
   if (!today) return <p className="text-white/65">Loading…</p>;
 
-  function submitMood(e: FormEvent) {
-    e.preventDefault();
+  // Validation is unchanged; a failed validation cancels the click (the inline message is the feedback).
+  function runMood(e: ReactMouseEvent<HTMLButtonElement>) {
     const n = validateOptionalText("Note", note, 280);
     const err = mood === 0 ? "Pick how you feel" : n;
     setMoodErr(err);
-    if (!err) saveMood.mutate({ mood, energy: energy || null, note });
+    if (err) {
+      e.preventDefault();
+      return;
+    }
+    return saveMood.mutateAsync({ mood, energy: energy || null, note });
   }
-  function submitEntry(e: FormEvent) {
-    e.preventDefault();
+  function runEntry(e: ReactMouseEvent<HTMLButtonElement>) {
     const b = validateRequiredText("Entry", body, 10000);
     const t = validateOptionalText("Title", title, 100);
     setJErr(b ?? t);
-    if (!b && !t) addEntry.mutate({ title, body });
+    if (b || t) {
+      e.preventDefault();
+      return;
+    }
+    return addEntry.mutateAsync({ title, body });
   }
 
   const todays = (recent.data ?? []).filter((m) => m.day === today);
@@ -87,7 +96,7 @@ export function MindView({ userId }: { userId: string }) {
       <PageTitle title="Mind" subtitle="Mood check-ins and a private journal." />
       <div className="grid gap-4 md:grid-cols-2">
         <Card title="How are you feeling?">
-          <form onSubmit={submitMood} noValidate className="space-y-3">
+          <form onSubmit={(e) => e.preventDefault()} noValidate className="space-y-3">
             <div className="flex gap-2" role="radiogroup" aria-label="Mood">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button type="button" key={n} role="radio" aria-checked={mood === n} onClick={() => setMood(n)} className={`flex-1 rounded-xl border px-1 py-2 text-xs ${mood === n ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/15"}`}>
@@ -108,7 +117,9 @@ export function MindView({ userId }: { userId: string }) {
               <input className="input mt-1" value={note} onChange={(e) => setNote(e.target.value)} />
             </label>
             {moodErr && <p className="text-xs text-red-300">{moodErr}</p>}
-            <button className="btn w-full" disabled={saveMood.isPending}>Save check-in</button>
+            <ParticleButton type="submit" className="w-full" animateWidth={false} pendingLabel="Saving" successLabel="Check-in saved" onClick={runMood}>
+              Save check-in
+            </ParticleButton>
           </form>
           {todays.length > 0 && (
             <ul className="mt-3 space-y-1">
@@ -143,12 +154,14 @@ export function MindView({ userId }: { userId: string }) {
         </Card>
 
         <Card title="Journal" className="md:col-span-2">
-          <form onSubmit={submitEntry} noValidate className="space-y-2">
+          <form onSubmit={(e) => e.preventDefault()} noValidate className="space-y-2">
             <input className="input" placeholder="Title (optional)" aria-label="Entry title" value={title} onChange={(e) => setTitle(e.target.value)} />
             <textarea className="input min-h-32" placeholder={prompt} aria-label="Journal entry" value={body} onChange={(e) => setBody(e.target.value)} />
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="btn-ghost" onClick={() => setPrompt(JOURNAL_PROMPTS[(JOURNAL_PROMPTS.indexOf(prompt as (typeof JOURNAL_PROMPTS)[number]) + 1) % JOURNAL_PROMPTS.length])}>New prompt</button>
-              <button className="btn" disabled={addEntry.isPending}>Save entry</button>
+              <ParticleButton type="submit" pendingLabel="Saving" successLabel="Entry saved" onClick={runEntry}>
+                Save entry
+              </ParticleButton>
               <span className="text-xs text-white/55">{body.length.toLocaleString()} / 10,000</span>
             </div>
             {jErr && <p className="text-xs text-red-300">{jErr}</p>}

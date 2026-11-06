@@ -16,6 +16,9 @@ import { Card, CardLink, Empty, ProgressBar } from "@/components/ui";
 import { fmtDay, fmtDelta, fmtNum } from "@/lib/format";
 import { useDashboard, useGoalComplete, useRefreshAll, useSupabase, useWeightLogs } from "@/lib/hooks";
 import { useToastStore } from "@/store/toast";
+import ParticleButton from "@/components/ParticleButton";
+import { useHold } from "@/lib/useHold";
+import type { Goal } from "@levelup/shared";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 /** Weekday name of a "YYYY-MM-DD" day, built from its parts so no timezone shift can move it. */
@@ -73,6 +76,7 @@ export function DashboardView({ userId }: { userId: string }) {
   const { data, isLoading, error } = useDashboard(userId);
   const weights = useWeightLogs(userId, data?.today);
   const completeGoal = useGoalComplete();
+  const goalHold = useHold<Goal>();
   const badges = useQuery({ queryKey: ["achievements", userId], queryFn: () => fetchAchievements(supabase) });
 
   const stepsMut = useMutation({
@@ -281,12 +285,22 @@ export function DashboardView({ userId }: { userId: string }) {
             </p>
           ) : (
             <ul className="mt-3 divide-y divide-white/10">
-              {data.activeGoals.slice(0, 3).map((g) => (
+              {goalHold.merge(data.activeGoals).slice(0, 3).map((g) => (
                 <li key={g.id} className="flex items-center justify-between gap-3 py-1.5 text-sm">
                   <span className="min-w-0 truncate text-white/85">{g.title}</span>
-                  <button className="btn-ghost shrink-0 !min-h-9 !px-3 !py-1 text-xs" disabled={completeGoal.isPending} onClick={() => completeGoal.mutate(g.id)}>
+                  <ParticleButton
+                    variant="ghost"
+                    className="shrink-0 !min-h-9 !px-3 !py-1 text-xs"
+                    successLabel="Done"
+                    onClick={() => {
+                      goalHold.hold(g);
+                      return completeGoal.mutateAsync(g.id);
+                    }}
+                    onSuccess={() => goalHold.releaseSoon(g.id)}
+                    onError={() => goalHold.release(g.id)}
+                  >
                     Complete
-                  </button>
+                  </ParticleButton>
                 </li>
               ))}
             </ul>

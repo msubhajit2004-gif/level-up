@@ -7,6 +7,9 @@ import { Card, Empty, PageTitle } from "@/components/ui";
 import { fmtDay } from "@/lib/format";
 import { useGoalComplete, useGoals, useRefreshAll, useSupabase, useToday, useXpRules } from "@/lib/hooks";
 import { useToastStore } from "@/store/toast";
+import ParticleButton from "@/components/ParticleButton";
+import { useHold } from "@/lib/useHold";
+import type { Goal } from "@levelup/shared";
 
 /** "in 12 days" / "today" / "3 days overdue" for a goal's target date. */
 function dueText(today: string, target: string): { text: string; late: boolean } {
@@ -54,7 +57,8 @@ export function GoalsView({ userId }: { userId: string }) {
     if (!next.title && !next.target) add.mutate();
   }
 
-  const active = (goals ?? []).filter((g) => !g.completed_at);
+  const hold = useHold<Goal>();
+  const active = (goals ?? []).filter((g) => !g.completed_at || hold.ids.has(g.id));
   const done = (goals ?? []).filter((g) => g.completed_at);
   const rule = rules.data?.find((r) => r.source === "goal");
 
@@ -83,9 +87,19 @@ export function GoalsView({ userId }: { userId: string }) {
                       </p>
                     )}
                   </div>
-                  <button className="btn-ghost shrink-0" disabled={complete.isPending} onClick={() => complete.mutate(g.id)}>
+                  <ParticleButton
+                    variant="ghost"
+                    className="shrink-0"
+                    successLabel="Done"
+                    onClick={() => {
+                      hold.hold(g);
+                      return complete.mutateAsync(g.id);
+                    }}
+                    onSuccess={() => hold.releaseSoon(g.id)}
+                    onError={() => hold.release(g.id)}
+                  >
                     Complete
-                  </button>
+                  </ParticleButton>
                   <button className="btn-text" disabled={remove.isPending} onClick={() => remove.mutate(g.id)}>
                     Delete
                   </button>

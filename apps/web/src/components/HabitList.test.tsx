@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { HabitStatus } from "@levelup/shared";
 
-const mutate = vi.fn();
-vi.mock("@/lib/hooks", () => ({ useHabitToggle: () => ({ mutate, isPending: false }) }));
+const mutate = vi.fn().mockResolvedValue(null);
+vi.mock("@/lib/hooks", () => ({ useHabitToggle: () => ({ mutateAsync: mutate, isPending: false }) }));
 
 import { HabitList } from "./HabitList";
 

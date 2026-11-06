@@ -19,6 +19,7 @@ import {
 } from "@levelup/shared";
 import { Card, PageTitle } from "@/components/ui";
 import { useAction, useSupabase, useToday } from "@/lib/hooks";
+import ParticleButton from "@/components/ParticleButton";
 
 const TIME_LABEL = { am: "Morning", pm: "Evening", any: "Any time" } as const;
 
@@ -108,7 +109,23 @@ export function SelfCareView({ userId }: { userId: string }) {
                     const chip = st.state === "done_today" ? { t: "Done today", c: "text-emerald-300" } : st.state === "never" ? { t: "Not done yet", c: "text-sky-300" } : st.state === "due" ? { t: "Due", c: "text-amber-300" } : { t: `In ${st.dueInDays} day${st.dueInDays === 1 ? "" : "s"}`, c: "text-white/60" };
                     return (
                       <li key={i.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
-                        <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-400" aria-label={`${i.title}: ${done ? "undo" : "done today"}`} checked={done} onChange={(e) => toggle.mutate({ id: i.id, done: e.target.checked })} />
+                        <ParticleButton
+                          variant="icon"
+                          role="checkbox"
+                          aria-checked={done}
+                          aria-label={`${i.title}: ${done ? "undo" : "done today"}`}
+                          particles={!done}
+                          pendingLabel={null}
+                          successLabel={null}
+                          errorLabel={null}
+                          announce={{ pending: "Saving", success: done ? "Undone" : "Marked done today", error: "Could not save, try again" }}
+                          className="h-6 w-6 shrink-0"
+                          onClick={() => toggle.mutateAsync({ id: i.id, done: !done })}
+                        >
+                          <span className={`flex h-5 w-5 items-center justify-center rounded border text-xs ${done ? "border-neon-400 bg-neon-400 text-on-neon" : "border-white/40"}`}>
+                            {done && <span aria-hidden>✓</span>}
+                          </span>
+                        </ParticleButton>
                         <span className="min-w-0 flex-1">
                           <span className={done ? "text-white/60 line-through" : ""}>{i.title}</span>
                           <span className="block text-xs text-white/60">{CARE_INTERVALS.find((x) => x.days === i.every_days)?.label ?? `Every ${i.every_days} days`} · {TIME_LABEL[i.time_of_day]}{i.notes ? ` · ${i.notes}` : ""}</span>

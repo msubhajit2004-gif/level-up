@@ -21,6 +21,8 @@ import { Card, Empty, MiniStat, PageTitle, Stat } from "@/components/ui";
 import { BarChart, LineChart } from "@/components/charts";
 import { fmtDay, fmtDelta, fmtNum } from "@/lib/format";
 import { useAction, useActiveBodyGoal, useMeasurements, useRecentSteps, useSupabase, useToday, useWeightLogs, useWorkouts, useXpRules } from "@/lib/hooks";
+import type { MouseEvent as ReactMouseEvent } from "react";
+import ParticleButton from "@/components/ParticleButton";
 
 const MEASURE_FIELDS = [
   ["waist", "Waist"],
@@ -123,11 +125,15 @@ export function FitnessView({ userId }: { userId: string }) {
     setMErr(err);
     if (!err) saveMeasures.mutate({ day: effM, v: parsed });
   }
-  function submitWorkout(e: FormEvent) {
-    e.preventDefault();
+  /** Validates exactly as before; a failed validation cancels the click (the form already shows its messages). */
+  function runWorkout(e: ReactMouseEvent<HTMLButtonElement>) {
     const r = validateWorkout({ title, duration, notes });
     setWkErrors(Object.fromEntries(r.errors.map((x) => [x.field, x.message])));
-    if (r.value) saveWorkout.mutate({ kind, ...r.value, day: effWk === today ? null : effWk });
+    if (!r.value) {
+      e.preventDefault();
+      return;
+    }
+    return saveWorkout.mutateAsync({ kind, ...r.value, day: effWk === today ? null : effWk });
   }
 
   // ---- derived (weights and measurements arrive newest first)
@@ -288,7 +294,7 @@ export function FitnessView({ userId }: { userId: string }) {
               ? `+${workoutRule.amount} XP per workout of 10+ minutes logged for today, up to ${workoutRule.daily_cap} XP per 24 hours. Back-dated workouts are recorded without XP.`
               : ""}
           </p>
-          <form onSubmit={submitWorkout} noValidate className="grid gap-2 sm:grid-cols-2 md:grid-cols-4">
+          <form onSubmit={(e) => e.preventDefault()} noValidate className="grid gap-2 sm:grid-cols-2 md:grid-cols-4">
             <label className="label">
               Type
               <select className="input mt-1" value={kind} onChange={(e) => setKind(e.target.value as WorkoutKind)}>
@@ -313,7 +319,9 @@ export function FitnessView({ userId }: { userId: string }) {
               {wkErrors.notes && <span className="text-red-300">{wkErrors.notes}</span>}
             </label>
             <DateField label="Date" value={effWk} onChange={setWkDay} max={today} />
-            <button className="btn sm:col-span-2 md:col-span-4" disabled={saveWorkout.isPending}>Log workout</button>
+            <ParticleButton type="submit" className="sm:col-span-2 md:col-span-4" animateWidth={false} pendingLabel="Saving" successLabel="Workout saved" onClick={runWorkout}>
+              Log workout
+            </ParticleButton>
           </form>
 
           <ul className="mt-4 space-y-2">

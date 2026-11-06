@@ -23,6 +23,7 @@ import {
 import { BarChart, Ring } from "@/components/charts";
 import { Card, Empty, MiniStat } from "@/components/ui";
 import { useAction, useNow, useSupabase, useXpRules } from "@/lib/hooks";
+import ParticleButton from "@/components/ParticleButton";
 
 export function FocusPanel({ userId, today }: { userId: string; today: string }) {
   const supabase = useSupabase();
@@ -67,7 +68,8 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
     if (m.value != null) start.mutate({ m: m.value, s: subject || null, t: task || null });
   }
 
-  const a = active.data;
+  const [finishing, setFinishing] = useState<typeof active.data>(undefined);
+  const a = active.data ?? finishing;
   const remaining = a ? focusRemainingSeconds(a.started_at, a.planned_minutes, now) : 0;
   const breakLeft = breakEnds ? Math.max(0, Math.ceil((breakEnds - now.getTime()) / 1000)) : 0;
   const xp = rules.data?.find((r) => r.source === "study");
@@ -96,9 +98,21 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
               {a.planned_minutes} minute session. You can finish once 95% of the time has passed on the server.
             </p>
             <div className="flex gap-2">
-              <button className="btn flex-1" disabled={!focusCanComplete(a.started_at, a.planned_minutes, now) || complete.isPending} onClick={() => complete.mutate(a.id)}>
+              <ParticleButton
+                className="flex-1"
+                animateWidth={false}
+                disabled={!focusCanComplete(a.started_at, a.planned_minutes, now)}
+                pendingLabel="Completing"
+                successLabel="Session complete"
+                onClick={() => {
+                  setFinishing(a);
+                  return complete.mutateAsync(a.id);
+                }}
+                onSuccess={() => setTimeout(() => setFinishing(undefined), 1500)}
+                onError={() => setFinishing(undefined)}
+              >
                 Complete session
-              </button>
+              </ParticleButton>
               <button className="btn-ghost" onClick={() => abandon.mutate(a.id)}>Abandon</button>
             </div>
           </>

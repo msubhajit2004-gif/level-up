@@ -4,6 +4,7 @@ import type { HabitStatus } from "@levelup/shared";
 import { FxText } from "@/components/FxText";
 import { Card, CardLink } from "@/components/ui";
 import { useHabitToggle } from "@/lib/hooks";
+import ParticleButton from "@/components/ParticleButton";
 
 /** The permanent NO GOON challenge is an ordinary habit titled "No goon challenge"; this finds it by that title. */
 export const isNoGoon = (title: string) => /\bno[\s-]*goon\b/i.test(title);
@@ -27,14 +28,17 @@ export function NoGoonCard({ habits, manageLink = true }: { habits: HabitStatus[
         <span className={`chip whitespace-nowrap ${doneToday ? "!border-emerald-400/40 !bg-emerald-400/10 !text-emerald-200" : ""}`}>{doneToday ? "Checked in today" : "Not checked in today"}</span>
         <span>Permanent challenge</span>
       </p>
-      <button
-        type="button"
-        disabled={toggle.isPending}
-        onClick={() => toggle.mutate({ habitId: habit.id, done: doneToday })}
-        className={`mt-4 w-full ${doneToday ? "btn-ghost" : "btn"}`}
+      <ParticleButton
+        variant={doneToday ? "ghost" : "primary"}
+        animateWidth={false}
+        particles={!doneToday}
+        pendingLabel="Saving"
+        successLabel={doneToday ? "Done" : "Checked in"}
+        onClick={() => toggle.mutateAsync({ habitId: habit.id, done: doneToday })}
+        className="mt-4 w-full"
       >
         {doneToday ? "Undo today's check-in" : "Check in for today"}
-      </button>
+      </ParticleButton>
     </Card>
   );
 }

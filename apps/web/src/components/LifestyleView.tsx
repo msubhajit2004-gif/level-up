@@ -30,6 +30,8 @@ import { Card, Empty, MiniStat, PageTitle, ProgressBar } from "@/components/ui";
 import { Ring } from "@/components/charts";
 import { fmtDay } from "@/lib/format";
 import { useAction, useSupabase, useToday } from "@/lib/hooks";
+import type { MouseEvent as ReactMouseEvent } from "react";
+import ParticleButton from "@/components/ParticleButton";
 
 const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const wd = (day: string) => {
@@ -88,8 +90,7 @@ export function LifestyleView({ userId }: { userId: string }) {
 
   if (!today) return <p className="text-white/65">Loading…</p>;
 
-  function submitSleep(e: FormEvent) {
-    e.preventDefault();
+  function runSleep(e: ReactMouseEvent<HTMLButtonElement>) {
     const b = bed ? new Date(bed) : null;
     const w = wake ? new Date(wake) : null;
     let err: string | null = null;
@@ -99,7 +100,11 @@ export function LifestyleView({ userId }: { userId: string }) {
     else if (w.getTime() > Date.now() + 10 * 60_000) err = "Wake-up time cannot be in the future";
     else if (w.getTime() < Date.now() - 30 * 86_400_000) err = "Sleep can only be logged for the last 30 days";
     setSleepErr(err);
-    if (!err && b && w) saveSleep.mutate({ bed: b.toISOString(), wake: w.toISOString(), q: quality ? Number(quality) : null });
+    if (err || !b || !w) {
+      e.preventDefault();
+      return;
+    }
+    return saveSleep.mutateAsync({ bed: b.toISOString(), wake: w.toISOString(), q: quality ? Number(quality) : null });
   }
 
   const nights = sleep.data ?? [];
@@ -147,7 +152,7 @@ export function LifestyleView({ userId }: { userId: string }) {
           ) : (
             <div className="mb-3"><Empty>No sleep logged yet.</Empty></div>
           )}
-          <form onSubmit={submitSleep} noValidate className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <form onSubmit={(e) => e.preventDefault()} noValidate className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <label className="label">
               Went to bed
               <input type="datetime-local" className="input mt-1" value={bed} onChange={(e) => setBed(e.target.value)} />
@@ -163,7 +168,9 @@ export function LifestyleView({ userId }: { userId: string }) {
                 {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
-            <button className="btn self-end" disabled={saveSleep.isPending}>Save sleep</button>
+            <ParticleButton type="submit" className="self-end" pendingLabel="Saving" successLabel="Sleep saved" onClick={runSleep}>
+              Save sleep
+            </ParticleButton>
             {sleepErr && <p className="text-xs text-red-300 sm:col-span-2">{sleepErr}</p>}
             <p className="text-xs text-white/60 sm:col-span-2">The night is filed under the day you woke up. One entry per day; saving again replaces it.</p>
           </form>
@@ -202,18 +209,28 @@ export function LifestyleView({ userId }: { userId: string }) {
           <form
             noValidate
             className="mt-3 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const v = validateWaterMl(ml);
-              setWaterErr(v.error);
-              if (v.value != null) {
-                drink.mutate(v.value);
-                setMl("");
-              }
-            }}
+            onSubmit={(e) => e.preventDefault()}
           >
             <input className="input" inputMode="numeric" placeholder="Custom amount (ml)" aria-label="Custom amount in ml" value={ml} onChange={(e) => setMl(e.target.value)} />
-            <button className="btn whitespace-nowrap">Add</button>
+            <ParticleButton
+              type="submit"
+              className="whitespace-nowrap"
+              pendingLabel="Adding"
+              successLabel="Added"
+              onClick={(e) => {
+                const v = validateWaterMl(ml);
+                setWaterErr(v.error);
+                if (v.value == null) {
+                  e.preventDefault();
+                  return;
+                }
+                const done = drink.mutateAsync(v.value);
+                setMl("");
+                return done;
+              }}
+            >
+              Add
+            </ParticleButton>
           </form>
           <form
             noValidate
