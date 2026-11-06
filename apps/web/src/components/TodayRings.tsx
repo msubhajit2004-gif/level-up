@@ -33,8 +33,8 @@ function useProteinGoal(userId: string) {
   return [goal, save] as const;
 }
 
-/** Calories, protein and water against today's goals, as three rings. */
-export function TodayRings({ userId, today, kcal, kcalGoal, proteinG }: { userId: string; today: string; kcal: number; kcalGoal: number; proteinG: number }) {
+/** Calories, protein and water for one day (`today` is the day shown) against the daily goals, as three rings. */
+export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "Today's targets" }: { userId: string; today: string; kcal: number; kcalGoal: number; proteinG: number; title?: string }) {
   const supabase = useSupabase();
   const water = useQuery({ queryKey: ["waterDay", userId, today], queryFn: () => fetchWaterDay(supabase, userId, today) });
   const waterGoal = useQuery({ queryKey: ["waterGoal", userId], queryFn: () => fetchWaterGoal(supabase, userId) });
@@ -89,7 +89,7 @@ export function TodayRings({ userId, today, kcal, kcalGoal, proteinG }: { userId
   };
 
   return (
-    <Card title="Today's targets" action={<span className="text-xs text-white/60">Goals for today</span>}>
+    <Card title={title} action={<span className="text-xs text-white/60">Goals for the day</span>}>
       <ActivityRings footer={hint} rings={rings} />
       <p className="mt-4 text-xs text-white/55">Protein goal is saved in this browser only. Calories and water goals come from your account.</p>
     </Card>

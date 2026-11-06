@@ -23,6 +23,7 @@ import {
 } from "@levelup/shared";
 import { Card, Empty, PageTitle } from "@/components/ui";
 import { MacroBar, Ring } from "@/components/charts";
+import { TodayRings } from "@/components/TodayRings";
 import { fmtDay } from "@/lib/format";
 import {
   useAction,
@@ -176,6 +177,9 @@ export function NutritionView({ userId }: { userId: string }) {
       </div>
 
       <div className="grid gap-3 lg:grid-cols-2">
+        <div className="lg:col-span-2">
+          <TodayRings userId={userId} today={day} kcal={totals.kcal} kcalGoal={calGoal ?? 0} proteinG={totals.protein_g} title={isToday ? "Today's targets" : `Targets for ${fmtDay(day, true)}`} />
+        </div>
         <Card title={isToday ? "Today" : fmtDay(day, true)}>
           <div className="flex items-center gap-4">
             {calGoal ? (
