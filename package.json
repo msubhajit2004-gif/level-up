@@ -9,6 +9,8 @@
   ],
   "scripts": {
     "web": "npm run dev -w @levelup/web",
+    "streak": "cargo run --release --manifest-path services/streak-engine/Cargo.toml",
+    "test:streak": "cargo test --manifest-path services/streak-engine/Cargo.toml",
     "mobile": "npm run start -w @levelup/mobile",
     "test": "npm run test -w @levelup/shared",
     "typecheck": "npm run typecheck -w @levelup/shared && npm run typecheck -w @levelup/web && npm run typecheck -w @levelup/mobile && npm run typecheck -w @levelup/db-tests",
