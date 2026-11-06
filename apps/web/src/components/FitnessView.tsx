@@ -161,7 +161,7 @@ export function FitnessView({ userId }: { userId: string }) {
   return (
     <>
       <PageTitle title="Fitness" subtitle="Weight, body measurements, workouts and steps." />
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid items-start gap-3 lg:grid-cols-2">
         <Card title="Weight">
           <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
             {latest ? (

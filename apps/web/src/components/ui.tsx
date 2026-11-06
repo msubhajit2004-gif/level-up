@@ -84,9 +84,9 @@ export function Stat({ value, unit, caption, tone = "default" }: { value: ReactN
 export function MiniStat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
     <div className="min-w-0 rounded-xl border border-white/10 bg-black/20 px-3 py-2">
-      <p className="truncate text-[11px] font-medium  text-white/60">{label}</p>
+      <p className="text-[11px] font-medium  text-white/60">{label}</p>
       <p className="num mt-0.5 text-lg font-semibold leading-tight">{value}</p>
-      {hint && <p className="truncate text-[11px] text-white/60">{hint}</p>}
+      {hint && <p className="text-[11px] leading-snug text-white/60">{hint}</p>}
     </div>
   );
 }

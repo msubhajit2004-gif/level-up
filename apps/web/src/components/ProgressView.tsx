@@ -135,13 +135,16 @@ export function ProgressView({ userId }: { userId: string }) {
               <button key={r} onClick={() => setRange(r)} aria-pressed={range === r} className={`min-h-10 rounded-lg border px-4 text-xs font-medium transition ${range === r ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}>{r} days</button>
             ))}
           </div>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            <BarChart title="XP earned" unit="XP" points={series((d) => d.xp)} color="bg-neon-500/70" />
-            <BarChart title="Focus minutes" unit="min" points={series((d) => d.focus_minutes)} color="bg-neon-400/70" />
-            <BarChart title="Water" unit="ml" points={series((d) => d.water_ml)} color="bg-sky-400/60" />
-            <BarChart title={`Sleep${sleepAvg ? ` (avg ${formatDuration(Math.round(sleepAvg))})` : ""}`} unit="min" points={series((d) => d.sleep_min)} color="bg-indigo-400/60" />
-            <BarChart title="Calories logged" unit="kcal" points={series((d) => d.meals_kcal)} color="bg-amber-400/60" />
-            <BarChart title="Steps" unit="steps" points={series((d) => d.steps)} color="bg-emerald-400/60" />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+            {/* One lead chart (XP, the number the whole app is about) in the accent; every other series is a quiet neutral. */}
+            <div className="md:col-span-2 lg:col-span-6">
+              <BarChart title="XP earned" unit="XP" points={series((d) => d.xp)} color="bg-neon-400" height={144} />
+            </div>
+            <div className="lg:col-span-2"><BarChart title="Focus minutes" unit="min" points={series((d) => d.focus_minutes)} color="bg-white/35" /></div>
+            <div className="lg:col-span-2"><BarChart title="Water" unit="ml" points={series((d) => d.water_ml)} color="bg-white/35" /></div>
+            <div className="lg:col-span-2"><BarChart title={`Sleep${sleepAvg ? ` (avg ${formatDuration(Math.round(sleepAvg))})` : ""}`} unit="min" points={series((d) => d.sleep_min)} color="bg-white/35" /></div>
+            <div className="lg:col-span-3"><BarChart title="Calories logged" unit="kcal" points={series((d) => d.meals_kcal)} color="bg-white/35" /></div>
+            <div className="lg:col-span-3"><BarChart title="Steps" unit="steps" points={series((d) => d.steps)} color="bg-white/35" /></div>
           </div>
         </Card>
 
@@ -152,11 +155,11 @@ export function ProgressView({ userId }: { userId: string }) {
               <li key={b.key} className={`rounded-xl border p-3 ${b.unlocked_at ? "border-neon-400/50 bg-neon-600/10" : "border-white/10 bg-black/20"}`}>
                 <p className="flex items-center justify-between text-sm font-semibold">
                   <span className={b.unlocked_at ? "" : "text-white/70"}>{b.title}</span>
-                  <span aria-label={b.unlocked_at ? "Unlocked" : "Locked"} className={b.unlocked_at ? "text-amber-300" : "text-white/60"}>{b.unlocked_at ? "★" : "🔒"}</span>
+                  <span aria-label={b.unlocked_at ? undefined : "Locked"} className={`text-[11px] font-normal ${b.unlocked_at ? "text-neon-300" : "text-white/60"}`}>{b.unlocked_at ? "Unlocked" : "Locked"}</span>
                 </p>
                 <p className="text-xs text-white/65">{b.description}</p>
                 {b.unlocked_at ? (
-                  <p className="mt-1 text-[11px] text-neon-300">Unlocked {fmtStamp(b.unlocked_at)}</p>
+                  <p className="mt-1 text-[11px] text-white/60">{fmtStamp(b.unlocked_at)}</p>
                 ) : (
                   <div className="mt-2"><ProgressBar value={Math.min(1, b.value / b.threshold)} /><p className="mt-1 text-[11px] text-white/60">{Math.min(b.value, b.threshold).toLocaleString()} / {b.threshold.toLocaleString()}</p></div>
                 )}
