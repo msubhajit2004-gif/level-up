@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { fetchWaterDay, fetchWaterGoal } from "@levelup/shared";
 import { ActivityRings } from "@/components/ActivityRings";
 import { Card } from "@/components/ui";
@@ -34,7 +34,7 @@ function useProteinGoal(userId: string) {
 }
 
 /** Calories, protein and water for one day (`today` is the day shown) against the daily goals, as three rings. */
-export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "Today's targets" }: { userId: string; today: string; kcal: number; kcalGoal: number; proteinG: number; title?: string }) {
+export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "Today's targets", calorieControl }: { userId: string; today: string; kcal: number; kcalGoal: number; proteinG: number; title?: string; /** Replaces the "set a goal" link under Calories (Nutrition passes its goal form). */ calorieControl?: ReactNode }) {
   const supabase = useSupabase();
   const water = useQuery({ queryKey: ["waterDay", userId, today], queryFn: () => fetchWaterDay(supabase, userId, today) });
   const waterGoal = useQuery({ queryKey: ["waterGoal", userId], queryFn: () => fetchWaterGoal(supabase, userId) });
@@ -63,6 +63,7 @@ export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "T
   ];
 
   const hint = (i: number) => {
+    if (i === 0 && calorieControl) return calorieControl;
     if (i === 0 && !kcalGoal)
       return (
         <Link className="link text-xs" href="/nutrition">

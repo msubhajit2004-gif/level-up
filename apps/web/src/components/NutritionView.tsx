@@ -7,7 +7,6 @@ import {
   addMeal,
   deleteMeal,
   deleteMealPhoto,
-  macroEnergyShare,
   scaleNutrition,
   setCalorieGoal,
   sumNutrition,
@@ -21,7 +20,6 @@ import {
   type MealType,
 } from "@levelup/shared";
 import { Card, Empty, PageTitle } from "@/components/ui";
-import { MacroBar } from "@/components/charts";
 import { TodayRings } from "@/components/TodayRings";
 import { fmtDay } from "@/lib/format";
 import {
@@ -122,7 +120,6 @@ export function NutritionView({ userId }: { userId: string }) {
   const rows = meals.data ?? [];
   const totals = sumNutrition(rows);
   const calGoal = dash.data?.profile?.daily_calorie_goal ?? null;
-  const share = macroEnergyShare(totals);
   const preview = picked && validateGrams(grams).value ? scaleNutrition(picked, Number(validateGrams(grams).value)) : null;
   // Live feedback on the amount: an invalid value is explained as you type, and a value with more than one decimal is shown as it will be stored (0.1 g).
   const typed = validateGrams(grams);
@@ -176,40 +173,18 @@ export function NutritionView({ userId }: { userId: string }) {
 
       <div className="grid gap-3 lg:grid-cols-2">
         <div className="lg:col-span-2">
-          <TodayRings userId={userId} today={day} kcal={totals.kcal} kcalGoal={calGoal ?? 0} proteinG={totals.protein_g} title={isToday ? "Today's targets" : `Targets for ${fmtDay(day, true)}`} />
+          <TodayRings userId={userId} today={day} kcal={totals.kcal} kcalGoal={calGoal ?? 0} proteinG={totals.protein_g} calorieControl={
+            <>
+              <form onSubmit={submitGoal} noValidate className="mt-1 flex items-center gap-2">
+                <input className="input !min-h-9 !w-40 !py-1.5" inputMode="numeric" placeholder={calGoal ? `Goal: ${calGoal} kcal` : "Goal (kcal)"} aria-label="Daily calorie goal" value={goalInput} onChange={(e) => setGoalInput(e.target.value)} />
+                <button className="btn-text !text-neon-300" disabled={goal.isPending}>{calGoal ? "Change" : "Set goal"}</button>
+                {calGoal && <button type="button" className="btn-text" onClick={() => goal.mutate(null)}>Clear</button>}
+              </form>
+              {goalErr && <p className="mt-1 text-xs text-red-300">{goalErr}</p>}
+            </>
+          } title={isToday ? "Today's targets" : `Targets for ${fmtDay(day, true)}`} />
         </div>
-        <Card title={isToday ? "Today" : fmtDay(day, true)}>
-          <div className="flex items-center gap-4">
-            <div className="min-w-0">
-              <p className="num text-4xl font-semibold leading-tight">{n1(totals.kcal)} <span className="text-lg font-medium text-white/65">kcal</span></p>
-              {calGoal ? (
-                <p className="num mt-0.5 text-sm text-white/75">
-                  goal {calGoal.toLocaleString()} · {totals.kcal <= calGoal ? `${n1(calGoal - totals.kcal)} kcal left` : `${n1(totals.kcal - calGoal)} kcal over`}
-                </p>
-              ) : (
-                <p className="mt-1 text-xs text-white/65">Set a daily calorie goal below to track progress.</p>
-              )}
-            </div>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <MacroBar label="Protein" grams={totals.protein_g} color="bg-neon-400" share={share?.protein} />
-            <MacroBar label="Carbs" grams={totals.carbs_g} color="bg-sky-400" share={share?.carbs} />
-            <MacroBar label="Fat" grams={totals.fat_g} color="bg-amber-400" share={share?.fat} />
-          </div>
-          {share && (
-            <p className="mt-3 text-[11px] text-white/65">
-              Energy from protein {Math.round(share.protein * 100)}% · carbs {Math.round(share.carbs * 100)}% · fat {Math.round(share.fat * 100)}%
-            </p>
-          )}
-          <form onSubmit={submitGoal} noValidate className="mt-4 flex gap-2">
-            <input className="input" inputMode="numeric" placeholder={calGoal ? `Goal: ${calGoal} kcal` : "Daily calorie goal"} aria-label="Daily calorie goal" value={goalInput} onChange={(e) => setGoalInput(e.target.value)} />
-            <button className="btn shrink-0 whitespace-nowrap" disabled={goal.isPending}>Set goal</button>
-            {calGoal && <button type="button" className="btn-ghost shrink-0" onClick={() => goal.mutate(null)}>Clear</button>}
-          </form>
-          {goalErr && <p className="mt-1 text-xs text-red-300">{goalErr}</p>}
-        </Card>
-
-        <Card title="Add food">
+        <Card title="Add food" className="lg:col-span-2">
           <input
             ref={searchRef}
             className="input"
