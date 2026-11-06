@@ -7,9 +7,10 @@
 //! The rules (each one has a test below):
 //! 1. `today` is the caller's local date. Today is never judged, only finished days before it.
 //! 2. Window: the `WINDOW_DAYS` finished days before today.
-//! 3. A habit "streak miss" on day D: the habit was done on D-1 (a streak was alive), was not done on D, and D is a finished
-//!    day inside the window. It costs `HABIT_BASE + min(streak length before the miss, HABIT_STREAK_CAP)` points.
-//!    A habit that was never done costs nothing, because there was no streak to break. Archived habits are not sent.
+//! 3. A habit "streak miss" on day D: the habit had run for at least `HABIT_MIN_STREAK` days ending D-1, was not done on D,
+//!    and D is a finished day inside the window. It costs `HABIT_BASE + min(streak length before the miss, HABIT_STREAK_CAP)`.
+//!    Breaking a 1 or 2 day run is normal habit-building noise and costs nothing, and a habit that was never done has no
+//!    streak to break. Archived habits are not sent.
 //! 4. A goal "miss": it has a target date inside the window, that date has passed, and it is not completed.
 //!    It costs `GOAL_PENALTY` once. A goal with no target date can never be missed.
 //! 5. Recovery: every finished day in the window with at least one completion earns back `RECOVERY_PER_ACTIVE_DAY`.
@@ -19,12 +20,13 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
 pub const WINDOW_DAYS: i64 = 14;
-pub const HABIT_BASE: u32 = 3;
-pub const HABIT_STREAK_CAP: u32 = 7;
+pub const HABIT_MIN_STREAK: u32 = 3;
+pub const HABIT_BASE: u32 = 2;
+pub const HABIT_STREAK_CAP: u32 = 5;
 pub const GOAL_PENALTY: u32 = 10;
 pub const RECOVERY_PER_ACTIVE_DAY: u32 = 1;
-pub const AT_RISK_AT: u32 = 18;
-pub const LEVEL_DOWN_AT: u32 = 30;
+pub const AT_RISK_AT: u32 = 28;
+pub const LEVEL_DOWN_AT: u32 = 40;
 
 pub const MAX_HABITS: usize = 200;
 pub const MAX_GOALS: usize = 500;
@@ -165,6 +167,9 @@ pub fn evaluate(input: &Input) -> Result<Output, String> {
             while len < 400 && days.contains(&(d - 1 - len as i64)) {
                 len += 1;
             }
+            if len < HABIT_MIN_STREAK {
+                continue;
+            }
             events.push(Event {
                 kind: "habit",
                 ref_id: h.id.clone(),
@@ -253,9 +258,16 @@ mod tests {
         assert_eq!(o.events.len(), 1);
         assert_eq!(o.events[0].day, "2026-11-04");
         assert_eq!(o.events[0].points, HABIT_BASE + 3);
-        assert_eq!(o.gross_penalties, 6);
+        assert_eq!(o.gross_penalties, HABIT_BASE + 3);
         assert_eq!(o.recovery, 3); // three active days
-        assert_eq!(o.penalty_points, 3);
+        assert_eq!(o.penalty_points, 2);
+    }
+
+    #[test]
+    fn short_runs_are_noise_and_cost_nothing() {
+        // A 2-day run that stops is below HABIT_MIN_STREAK.
+        let o = evaluate(&input("2026-11-06", vec![habit("a")], comps("a", &["2026-11-01", "2026-11-02"]), vec![])).unwrap();
+        assert!(o.events.is_empty());
     }
 
     #[test]
@@ -290,10 +302,10 @@ mod tests {
 
     #[test]
     fn one_missed_day_after_a_streak_is_one_event_not_many() {
-        // done 11-01, 11-02; then nothing. Only 11-03 is a miss; later empty days have no live streak.
-        let o = evaluate(&input("2026-11-06", vec![habit("a")], comps("a", &["2026-11-01", "2026-11-02"]), vec![])).unwrap();
+        // done 11-01..11-03; then nothing. Only 11-04 is a miss; later empty days have no live streak.
+        let o = evaluate(&input("2026-11-06", vec![habit("a")], comps("a", &["2026-11-01", "2026-11-02", "2026-11-03"]), vec![])).unwrap();
         assert_eq!(o.events.len(), 1);
-        assert_eq!(o.events[0].day, "2026-11-03");
+        assert_eq!(o.events[0].day, "2026-11-04");
     }
 
     #[test]
@@ -321,21 +333,21 @@ mod tests {
 
     #[test]
     fn enough_penalties_trigger_level_down_and_recovery_lowers_them() {
-        let goals: Vec<Goal> = (0..3)
+        let goals: Vec<Goal> = (0..4)
             .map(|i| Goal { id: format!("g{i}"), title: format!("G{i}"), target_date: Some("2026-11-03".into()), completed_at: None })
             .collect();
         let o = evaluate(&input("2026-11-06", vec![], vec![], goals)).unwrap();
-        assert_eq!(o.penalty_points, 30);
+        assert_eq!(o.penalty_points, 40);
         assert!(o.level_down);
 
         // The same goals plus two active days earn two points back and drop below the line.
-        let goals: Vec<Goal> = (0..3)
+        let goals: Vec<Goal> = (0..4)
             .map(|i| Goal { id: format!("g{i}"), title: format!("G{i}"), target_date: Some("2026-11-03".into()), completed_at: None })
             .collect();
         let c = comps("a", &["2026-11-04", "2026-11-05"]);
         let o = evaluate(&input("2026-11-06", vec![habit("a")], c, goals)).unwrap();
         assert_eq!(o.recovery, 2);
-        assert_eq!(o.penalty_points, 28);
+        assert_eq!(o.penalty_points, 38);
         assert!(!o.level_down);
         assert!(o.at_risk);
     }
