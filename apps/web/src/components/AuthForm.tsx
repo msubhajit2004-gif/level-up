@@ -79,18 +79,18 @@ export function AuthForm({ mode, notice }: { mode: "login" | "signup"; notice?: 
 
   return (
     <main id="main" className="flex min-h-screen items-center justify-center px-4">
-      <form onSubmit={onSubmit} noValidate className="glass animate-fade-up w-full max-w-md space-y-5 p-8">
+      <form onSubmit={onSubmit} noValidate className="glass-solid animate-fade-up w-full max-w-md space-y-5 p-8">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="text-3xl font-medium tracking-tight">
             LEVEL <span className="text-neon-400">UP</span>
           </h1>
-          <p className="mt-1 text-sm text-white/65">{isSignup ? "Create your account" : "Welcome back"}</p>
+          <p className="mt-1 text-sm text-ink-2">{isSignup ? "Create your account" : "Welcome back"}</p>
         </div>
 
         {!isSupabaseConfigured && (
           <div className="rounded-xl border border-neon-500/40 bg-neon-500/10 p-3 text-sm text-neon-100" data-testid="demo-notice">
-            <p className="font-semibold">Demo mode: preview without a backend</p>
-            <p className="mt-1 text-white/80">
+            <p className="font-medium">Demo mode: preview without a backend</p>
+            <p className="mt-1 text-ink">
               This sign-in is <strong>demo authentication, not real security</strong>. Accounts and data are stored only in this browser and
               nothing is sent anywhere. Use the sample account (<code>{DEMO_EMAIL}</code> / <code>{DEMO_PASSWORD}</code>) or create your own.
             </p>
@@ -113,18 +113,18 @@ export function AuthForm({ mode, notice }: { mode: "login" | "signup"; notice?: 
 
         {isSignup && (
           <label className="block space-y-1">
-            <span className="text-xs text-white/70">Display name</span>
+            <span className="text-xs text-ink-2">Display name</span>
             <input className="input" value={displayName} onChange={(e) => setDisplayName(e.target.value)} autoComplete="nickname" />
             {fieldError("displayName") && <span className="text-xs text-red-300">{fieldError("displayName")}</span>}
           </label>
         )}
         <label className="block space-y-1">
-          <span className="text-xs text-white/70">Email</span>
+          <span className="text-xs text-ink-2">Email</span>
           <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
           {fieldError("email") && <span className="text-xs text-red-300">{fieldError("email")}</span>}
         </label>
         <label className="block space-y-1">
-          <span className="text-xs text-white/70">Password</span>
+          <span className="text-xs text-ink-2">Password</span>
           <input
             className="input"
             type="password"
@@ -142,7 +142,7 @@ export function AuthForm({ mode, notice }: { mode: "login" | "signup"; notice?: 
           {busy ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
         </button>
 
-        <p className="text-center text-sm text-white/65">
+        <p className="text-center text-sm text-ink-2">
           {isSignup ? "Already have an account?" : "New here?"}{" "}
           <Link className="text-neon-400 hover:underline" href={isSignup ? "/login" : "/signup"}>
             {isSignup ? "Sign in" : "Create an account"}

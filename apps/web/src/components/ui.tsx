@@ -8,7 +8,7 @@ export function Card({ title, children, className = "", action }: { title: strin
   return (
     <section className={`glass animate-fade-up min-w-0 p-4 sm:p-5 ${className}`}>
       <div className="mb-3 flex min-h-6 items-center justify-between gap-3">
-        <FxText as="h2" fx={`card.${fxSlug(title)}`} label={`Card heading: ${title}`} perPage className="text-[11px] font-semibold  text-white/65">
+        <FxText as="h2" fx={`card.${fxSlug(title)}`} label={`Card heading: ${title}`} perPage className="text-xs font-medium text-ink-2">
           {title}
         </FxText>
         {action}
@@ -27,29 +27,23 @@ export function CardLink({ href, children }: { href: string; children: ReactNode
   );
 }
 
-/** A flat capsule bar: lime by default (the primary accent); other tones for body (sky), steps (emerald) and warnings (amber). */
+/**
+ * The progress bar: square lit segments like a scoreboard, one cell per 5%. The accent carries the fill; the other tones
+ * keep their old names but resolve to the same accent, except "amber" which stays a quiet warning hue.
+ */
 export function ProgressBar({ value, tone = "neon", label, size = "md" }: { value: number; tone?: "neon" | "brand" | "sky" | "emerald" | "amber"; label?: string; size?: "md" | "lg" }) {
   const pct = Math.round(Math.min(1, Math.max(0, value)) * 100);
-  const fill = {
-    neon: "bg-neon-400",
-    brand: "bg-neon-400",
-    sky: "bg-sky-400",
-    emerald: "bg-emerald-400",
-    amber: "bg-amber-400",
-  }[tone];
+  const fill = tone === "amber" ? "bg-amber-400" : "bg-neon-400";
   return (
     <div
-      className={`w-full overflow-hidden rounded-full bg-[#232325] ${size === "lg" ? "h-4" : "h-2.5"}`}
+      className={`segments relative w-full overflow-hidden bg-[#2a2d2e] ${size === "lg" ? "h-3" : "h-2"}`}
       role="progressbar"
       aria-label={label}
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div
-        className={`h-full rounded-full ${fill} transition-[width] duration-300 ease-out`}
-        style={{ width: `${pct}%` }}
-      />
+      <div className={`h-full ${fill} transition-[width] duration-300 ease-out`} style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -58,8 +52,8 @@ export function PageTitle({ title, subtitle, action }: { title: string; subtitle
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
       <div className="min-w-0">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">{title}</h1>
-        {subtitle && <p className="mt-1 max-w-2xl text-sm text-white/65">{subtitle}</p>}
+        <h1 className="display text-4xl sm:text-5xl">{title}</h1>
+        {subtitle && <p className="mt-1 max-w-2xl text-sm text-ink-2">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -68,14 +62,15 @@ export function PageTitle({ title, subtitle, action }: { title: string; subtitle
 
 /** A big number with its unit and a caption: the standard way to show a single figure. */
 export function Stat({ value, unit, caption, tone = "default" }: { value: ReactNode; unit?: string; caption?: ReactNode; tone?: "default" | "brand" | "sky" }) {
-  const color = tone === "brand" ? "text-neon-300" : tone === "sky" ? "text-sky-300" : "text-white";
+  // The accent marks the one figure that matters; every other tone reads as primary text.
+  const color = tone === "brand" ? "text-neon-400" : "text-ink";
   return (
     <div className="min-w-0">
-      <p className={`num text-3xl font-semibold leading-tight ${color}`}>
+      <p className={`num text-3xl font-medium leading-none tracking-[-0.02em] ${color}`}>
         {value}
-        {unit && <span className="ml-1 text-base font-medium text-white/65">{unit}</span>}
+        {unit && <span className="meta ml-1.5 tracking-normal text-ink-2">{unit}</span>}
       </p>
-      {caption && <p className="mt-0.5 text-xs text-white/65">{caption}</p>}
+      {caption && <p className="mt-2 text-xs text-ink-2">{caption}</p>}
     </div>
   );
 }
@@ -83,14 +78,14 @@ export function Stat({ value, unit, caption, tone = "default" }: { value: ReactN
 /** A small label + value tile used for secondary figures inside a card. */
 export function MiniStat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   return (
-    <div className="min-w-0 rounded-xl border border-white/10 bg-black/20 px-3 py-2">
-      <p className="text-[11px] font-medium  text-white/60">{label}</p>
-      <p className="num mt-0.5 text-lg font-semibold leading-tight">{value}</p>
-      {hint && <p className="text-[11px] leading-snug text-white/60">{hint}</p>}
+    <div className="min-w-0 rounded-lg border border-white/[0.08] bg-[#0b0c0d] px-3 py-2.5">
+      <p className="text-xs text-ink-3">{label}</p>
+      <p className="num mt-1 text-lg font-medium leading-tight">{value}</p>
+      {hint && <p className="mt-0.5 text-xs leading-snug text-ink-3">{hint}</p>}
     </div>
   );
 }
 
 export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-xl border border-dashed border-white/10 px-3 py-4 text-center text-sm text-white/65">{children}</p>;
+  return <p className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-center text-sm text-ink-2">{children}</p>;
 }

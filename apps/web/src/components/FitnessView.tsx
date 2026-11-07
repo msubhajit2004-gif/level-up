@@ -99,7 +99,7 @@ export function FitnessView({ userId }: { userId: string }) {
   );
   const delWorkout = useAction((id: string) => deleteWorkout(supabase, id), () => ({ kind: "info" as const, message: "Workout deleted (its XP was removed)" }));
 
-  if (!today) return <p className="text-white/65">Loading…</p>;
+  if (!today) return <p className="text-ink-2">Loading…</p>;
   const effW = wDay || today;
   const effM = mDay || today;
   const effWk = wkDay || today;
@@ -177,7 +177,7 @@ export function FitnessView({ userId }: { userId: string }) {
                 caption={prev ? `${fmtDelta(Number(latest.weight_kg) - Number(prev.weight_kg), "kg")} since ${fmtDay(prev.day)}` : `Logged ${fmtDay(latest.day)}`}
               />
             ) : (
-              <p className="text-sm text-white/65">No weight logged yet.</p>
+              <p className="text-sm text-ink-2">No weight logged yet.</p>
             )}
             {latest && (
               <div className="grid grid-cols-3 gap-2">
@@ -200,13 +200,13 @@ export function FitnessView({ userId }: { userId: string }) {
             </div>
             {wErr && <p className="text-xs text-red-300">{wErr}</p>}
             <button className="btn w-full" disabled={saveWeight.isPending}>Save weight</button>
-            <p className="text-xs text-white/60">One entry per day; saving the same day again replaces it.</p>
+            <p className="text-xs text-ink-3">One entry per day; saving the same day again replaces it.</p>
           </form>
           <ul className="mt-3 divide-y divide-white/10">
             {weightList.slice(0, 5).map((w) => (
               <li key={w.id} className="flex items-center justify-between gap-3 py-0.5 text-sm">
-                <span className="num text-white/80">
-                  {fmtDay(w.day, true)}: <strong className="font-semibold text-white">{fmt(Number(w.weight_kg), 1)} kg</strong>
+                <span className="num text-ink">
+                  {fmtDay(w.day, true)}: <strong className="font-medium text-white">{fmt(Number(w.weight_kg), 1)} kg</strong>
                 </span>
                 <button className="btn-text" onClick={() => delWeight.mutate(w.id)}>Delete</button>
               </li>
@@ -227,12 +227,12 @@ export function FitnessView({ userId }: { userId: string }) {
                       role="tab"
                       aria-selected={measureKey === k}
                       onClick={() => setMeasureKey(k)}
-                      className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
-                        measureKey === k ? "border-neon-400/50 bg-neon-400/15 text-neon-200" : "border-white/10 bg-white/[0.04] text-white/70 hover:bg-white/10"
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+                        measureKey === k ? "border-neon-400/50 bg-neon-400/15 text-neon-200" : "border-white/10 bg-white/[0.04] text-ink-2 hover:bg-white/10"
                       }`}
                     >
                       {l}
-                      <span className="num ml-1.5 text-white/55">{latestVal == null ? "—" : fmt(latestVal, 1)}</span>
+                      <span className="num ml-1.5 text-ink-3">{latestVal == null ? "—" : fmt(latestVal, 1)}</span>
                     </button>
                   );
                 })}
@@ -246,7 +246,7 @@ export function FitnessView({ userId }: { userId: string }) {
                   <>
                     <div className="mb-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
                       <Stat value={fmt(last.value, 1)} unit="cm" caption={`${label} · ${fmtDay(last.label, true)}`} />
-                      <p className={`num text-sm font-medium ${change == null || change === 0 ? "text-white/65" : change < 0 ? "text-emerald-300" : "text-amber-300"}`}>
+                      <p className={`num text-sm font-medium ${change == null || change === 0 ? "text-ink-2" : change < 0 ? "text-emerald-300" : "text-amber-300"}`}>
                         {change == null ? "First entry" : `${fmtDelta(change, "cm")} since ${fmtDay(series[0].label)}`}
                       </p>
                     </div>
@@ -272,11 +272,11 @@ export function FitnessView({ userId }: { userId: string }) {
             </div>
             {mErr && <p className="text-xs text-red-300">{mErr}</p>}
             <button className="btn w-full" disabled={saveMeasures.isPending}>Save measurements</button>
-            <p className="text-xs text-white/60">Leave a field empty to skip it. Saving a day replaces that day&apos;s set.</p>
+            <p className="text-xs text-ink-3">Leave a field empty to skip it. Saving a day replaces that day&apos;s set.</p>
           </form>
           <ul className="mt-3 divide-y divide-white/10">
             {measureList.slice(0, 4).map((m) => (
-              <li key={m.id} className="flex items-center justify-between gap-3 py-0.5 text-sm text-white/80">
+              <li key={m.id} className="flex items-center justify-between gap-3 py-0.5 text-sm text-ink">
                 <span>{fmtDay(m.day, true)}</span>
                 <button className="btn-text" onClick={() => delMeasure.mutate(m.id)}>Delete</button>
               </li>
@@ -289,7 +289,7 @@ export function FitnessView({ userId }: { userId: string }) {
             <MiniStat label="Last 7 days" value={`${weekWorkouts.length} workouts`} />
             <MiniStat label="Time trained" value={`${weekMinutes} min`} />
           </div>
-          <p className="mb-3 text-xs text-white/65">
+          <p className="mb-3 text-xs text-ink-2">
             {workoutRule
               ? `+${workoutRule.amount} XP per workout of 10+ minutes logged for today, up to ${workoutRule.daily_cap} XP per 24 hours. Back-dated workouts are recorded without XP.`
               : ""}
@@ -329,7 +329,7 @@ export function FitnessView({ userId }: { userId: string }) {
               <li key={w.id} className="row flex-wrap sm:flex-nowrap">
                 <span className="chip capitalize">{w.kind}</span>
                 <span className="min-w-0 flex-1 truncate text-sm">{w.title}</span>
-                <span className="num text-xs text-white/65">{w.duration_min} min · {fmtDay(w.day)}</span>
+                <span className="num text-xs text-ink-2">{w.duration_min} min · {fmtDay(w.day)}</span>
                 <button className="btn-text" onClick={() => delWorkout.mutate(w.id)}>Delete</button>
               </li>
             ))}
@@ -342,8 +342,8 @@ export function FitnessView({ userId }: { userId: string }) {
             <Empty>No steps logged yet. Log today&apos;s steps on the dashboard.</Empty>
           ) : (
             <>
-              <p className="num mb-3 text-sm text-white/75">
-                Average <strong className="font-semibold text-white">{avgSteps?.toLocaleString()}</strong> steps across {stepRows.length} logged days.
+              <p className="num mb-3 text-sm text-ink-2">
+                Average <strong className="font-medium text-white">{avgSteps?.toLocaleString()}</strong> steps across {stepRows.length} logged days.
               </p>
               <BarChart title="Daily steps" unit="steps" points={stepRows.map((s) => ({ label: s.day, value: s.steps }))} color="bg-neon-500/70" height={110} />
             </>

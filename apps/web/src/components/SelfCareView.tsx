@@ -44,7 +44,7 @@ export function SelfCareView({ userId }: { userId: string }) {
   const toggle = useAction((v: { id: string; done: boolean }) => setCareDone(supabase, userId, v.id, today!, v.done), () => undefined);
   const remove = useAction((id: string) => deleteCareItem(supabase, id), () => ({ kind: "info" as const, message: "Removed (its history was removed too)" }));
 
-  if (!today) return <p className="text-white/65">Loading…</p>;
+  if (!today) return <p className="text-ink-2">Loading…</p>;
 
   function submit(e: FormEvent) {
     e.preventDefault();
@@ -61,41 +61,41 @@ export function SelfCareView({ userId }: { userId: string }) {
       <div className="grid gap-4 md:grid-cols-3">
         <Card title="Add an item">
           <form onSubmit={submit} noValidate className="space-y-2">
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               Type
               <select className="input mt-1" value={category} onChange={(e) => setCategory(e.target.value as CareItem["category"])}>
                 {CARE_CATEGORIES.map((c) => <option key={c} value={c}>{CARE_LABELS[c]}</option>)}
               </select>
             </label>
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               What
               <input className="input mt-1" placeholder="e.g. Moisturiser" value={title} onChange={(e) => setTitle(e.target.value)} />
             </label>
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               How often
               <select className="input mt-1" value={every} onChange={(e) => setEvery(Number(e.target.value))}>
                 {CARE_INTERVALS.map((i) => <option key={i.days} value={i.days}>{i.label}</option>)}
               </select>
             </label>
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               Time of day
               <select className="input mt-1" value={tod} onChange={(e) => setTod(e.target.value as CareItem["time_of_day"])}>
                 {(["any", "am", "pm"] as const).map((t) => <option key={t} value={t}>{TIME_LABEL[t]}</option>)}
               </select>
             </label>
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               Notes (optional)
               <input className="input mt-1" value={notes} onChange={(e) => setNotes(e.target.value)} />
             </label>
             {err && <p className="text-xs text-red-300">{err}</p>}
             <button className="btn w-full" disabled={add.isPending}>Add</button>
-            <p className="text-xs text-white/55">Up to 40 items.</p>
+            <p className="text-xs text-ink-3">Up to 40 items.</p>
           </form>
         </Card>
 
         <div className="space-y-4 md:col-span-2">
           {all.length === 0 && !items.isLoading && (
-            <Card title="Your routine"><p className="text-sm text-white/60">Nothing yet. Add an item to start.</p></Card>
+            <Card title="Your routine"><p className="text-sm text-ink-3">Nothing yet. Add an item to start.</p></Card>
           )}
           {CARE_CATEGORIES.map((c) => {
             const list = all.filter((i) => i.category === c);
@@ -106,7 +106,7 @@ export function SelfCareView({ userId }: { userId: string }) {
                   {list.map((i) => {
                     const done = doneToday.data?.has(i.id) ?? false;
                     const st = careStatus(i, last.data?.get(i.id) ?? null, today);
-                    const chip = st.state === "done_today" ? { t: "Done today", c: "text-emerald-300" } : st.state === "never" ? { t: "Not done yet", c: "text-sky-300" } : st.state === "due" ? { t: "Due", c: "text-amber-300" } : { t: `In ${st.dueInDays} day${st.dueInDays === 1 ? "" : "s"}`, c: "text-white/60" };
+                    const chip = st.state === "done_today" ? { t: "Done today", c: "text-emerald-300" } : st.state === "never" ? { t: "Not done yet", c: "text-ink-2" } : st.state === "due" ? { t: "Due", c: "text-amber-300" } : { t: `In ${st.dueInDays} day${st.dueInDays === 1 ? "" : "s"}`, c: "text-ink-3" };
                     return (
                       <li key={i.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
                         <ParticleButton
@@ -127,11 +127,11 @@ export function SelfCareView({ userId }: { userId: string }) {
                           </span>
                         </ParticleButton>
                         <span className="min-w-0 flex-1">
-                          <span className={done ? "text-white/60 line-through" : ""}>{i.title}</span>
-                          <span className="block text-xs text-white/60">{CARE_INTERVALS.find((x) => x.days === i.every_days)?.label ?? `Every ${i.every_days} days`} · {TIME_LABEL[i.time_of_day]}{i.notes ? ` · ${i.notes}` : ""}</span>
+                          <span className={done ? "text-ink-3 line-through" : ""}>{i.title}</span>
+                          <span className="block text-xs text-ink-3">{CARE_INTERVALS.find((x) => x.days === i.every_days)?.label ?? `Every ${i.every_days} days`} · {TIME_LABEL[i.time_of_day]}{i.notes ? ` · ${i.notes}` : ""}</span>
                         </span>
                         <span className={`text-xs ${chip.c}`}>{chip.t}</span>
-                        <button className="text-xs text-white/60 hover:text-red-300" onClick={() => remove.mutate(i.id)}>Remove</button>
+                        <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => remove.mutate(i.id)}>Remove</button>
                       </li>
                     );
                   })}

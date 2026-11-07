@@ -58,8 +58,8 @@ export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "T
 
   const rings = [
     { label: "Calories", color: "rgb(var(--neon-400))", size: 190, current: kcal, target: kcalGoal, unit: "kcal" },
-    { label: "Protein", color: "#f472b6", size: 148, current: proteinG, target: proteinGoal, unit: "g" },
-    { label: "Water", color: "#38bdf8", size: 106, current: ml, target: waterGoal.data ?? 0, unit: "ml" },
+    { label: "Protein", color: "rgba(237,237,237,0.78)", size: 148, current: proteinG, target: proteinGoal, unit: "g" },
+    { label: "Water", color: "rgba(237,237,237,0.42)", size: 106, current: ml, target: waterGoal.data ?? 0, unit: "ml" },
   ];
 
   const hint = (i: number) => {
@@ -90,9 +90,9 @@ export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "T
   };
 
   return (
-    <Card title={title} action={<span className="text-xs text-white/60">Goals for the day</span>}>
+    <Card title={title} action={<span className="text-xs text-ink-3">Goals for the day</span>}>
       <ActivityRings footer={hint} rings={rings} />
-      <p className="mt-4 text-xs text-white/55">Protein goal is saved in this browser only. Calories and water goals come from your account.</p>
+      <p className="mt-4 text-xs text-ink-3">Protein goal is saved in this browser only. Calories and water goals come from your account.</p>
     </Card>
   );
 }

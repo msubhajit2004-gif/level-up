@@ -147,7 +147,7 @@ function Ring({
           onPointerLeave={() => onActive(false)}
           pointerEvents="stroke"
           r={radius}
-          stroke="#232325"
+          stroke="#222526"
           strokeWidth={STROKE}
         />
         <circle cx={center} cy={center} fill="none" pointerEvents="none" r={radius} ref={(n) => { nodes.current.base = n; }} stroke="var(--ring)" strokeDasharray={circumference} strokeDashoffset={circumference} strokeLinecap="round" strokeWidth={STROKE} />
@@ -195,15 +195,15 @@ export function ActivityRings({ rings, footer }: { rings: RingData[]; footer?: (
             onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
             onPointerLeave={() => setActive(null)}
           >
-            <span className="flex items-center gap-2 text-sm text-white/70">
+            <span className="flex items-center gap-2 text-sm text-ink-2">
               <span aria-hidden className="h-2 w-2 rounded-full" style={{ background: r.color }} />
               {r.label}
             </span>
             <span className="sr-only">{r.target > 0 ? `${fmt(r.current)} of ${fmt(r.target)} ${r.unit}` : `${fmt(r.current)} ${r.unit}, no goal set`}</span>
-            <span aria-hidden="true" className="num text-2xl font-semibold text-white">
+            <span aria-hidden="true" className="num text-2xl font-medium text-white">
               <span ref={(n) => { const slot = countRefs.current[i]; if (slot) slot.current = n; }}>{fmt(r.current)}</span>
-              {r.target > 0 && <span className="text-white/60">/{fmt(r.target)}</span>}
-              <span className="ml-1 text-sm font-normal text-white/60">{r.unit}</span>
+              {r.target > 0 && <span className="text-ink-3">/{fmt(r.target)}</span>}
+              <span className="ml-1 text-sm font-normal text-ink-3">{r.unit}</span>
             </span>
             {footer?.(i)}
           </li>

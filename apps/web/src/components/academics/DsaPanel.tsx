@@ -71,74 +71,74 @@ export function DsaPanel({ userId, today }: { userId: string; today: string }) {
           <p className="text-sm text-red-300">Could not load your summary.</p>
         ) : (
           <>
-            <p className="text-4xl font-semibold">{totals.solved.toLocaleString()} <span className="text-lg text-white/65">solved</span></p>
-            <p className="mt-1 text-xs text-white/65">
+            <p className="text-4xl font-medium">{totals.solved.toLocaleString()} <span className="text-lg text-ink-2">solved</span></p>
+            <p className="mt-1 text-xs text-ink-2">
               Easy {totals.byDifficulty.easy} · Medium {totals.byDifficulty.medium} · Hard {totals.byDifficulty.hard} · {totals.review} to review · {totals.attempted} attempted
             </p>
             {totals.solved > 0 && (
               <>
-                <h3 className="mb-1 mt-4 text-xs font-semibold  text-white/65">Least practised topics</h3>
-                <p className="text-sm text-white/80">{totals.topicsByCoverage.slice(0, 4).map((t) => `${label(t.topic)} (${t.solved})`).join(", ")}</p>
+                <h3 className="mb-1 mt-4 text-xs font-medium  text-ink-2">Least practised topics</h3>
+                <p className="text-sm text-ink">{totals.topicsByCoverage.slice(0, 4).map((t) => `${label(t.topic)} (${t.solved})`).join(", ")}</p>
               </>
             )}
-            {totals.solved === 0 && <p className="mt-3 text-sm text-white/60">Log your first problem to see progress.</p>}
+            {totals.solved === 0 && <p className="mt-3 text-sm text-ink-3">Log your first problem to see progress.</p>}
           </>
         )}
       </Card>
 
       <Card title="Log a problem">
         <form onSubmit={submit} noValidate className="grid grid-cols-2 gap-2">
-          <label className="col-span-2 block text-xs text-white/65">
+          <label className="col-span-2 block text-xs text-ink-2">
             Title
             <input className="input mt-1" value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} />
             {errs.title && <span className="text-red-300">{errs.title}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Platform
             <select className="input mt-1" value={f.platform} onChange={(e) => setF({ ...f, platform: e.target.value as DsaPlatform })}>
               {PLATFORMS.map((p) => <option key={p} value={p}>{label(p)}</option>)}
             </select>
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Topic
             <select className="input mt-1" value={f.topic} onChange={(e) => setF({ ...f, topic: e.target.value })}>
               {TOPICS.map((p) => <option key={p} value={p}>{label(p)}</option>)}
             </select>
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Difficulty
             <select className="input mt-1" value={f.difficulty} onChange={(e) => setF({ ...f, difficulty: e.target.value as DsaDifficulty })}>
               {(["easy", "medium", "hard"] as const).map((p) => <option key={p} value={p}>{label(p)}</option>)}
             </select>
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Status
             <select className="input mt-1" value={f.status} onChange={(e) => setF({ ...f, status: e.target.value as DsaStatus })}>
               {(["solved", "attempted", "review"] as const).map((p) => <option key={p} value={p}>{label(p)}</option>)}
             </select>
           </label>
-          <label className="col-span-2 block text-xs text-white/65">
+          <label className="col-span-2 block text-xs text-ink-2">
             Link (optional)
             <input className="input mt-1" value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} />
             {errs.url && <span className="text-red-300">{errs.url}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Minutes (optional)
             <input className="input mt-1" inputMode="numeric" value={f.minutes} onChange={(e) => setF({ ...f, minutes: e.target.value })} />
             {errs.minutes && <span className="text-red-300">{errs.minutes}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Date
             <input type="date" className="input mt-1" value={f.day || today} onChange={(e) => setF({ ...f, day: e.target.value })} />
             {errs.day && <span className="text-red-300">{errs.day}</span>}
           </label>
-          <label className="col-span-2 block text-xs text-white/65">
+          <label className="col-span-2 block text-xs text-ink-2">
             Notes (optional)
             <input className="input mt-1" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
             {errs.notes && <span className="text-red-300">{errs.notes}</span>}
           </label>
           <button className="btn col-span-2" disabled={add.isPending}>Log problem</button>
-          <p className="col-span-2 text-xs text-white/55">Self-reported, so it does not earn XP.</p>
+          <p className="col-span-2 text-xs text-ink-3">Self-reported, so it does not earn XP.</p>
         </form>
       </Card>
 
@@ -153,17 +153,17 @@ export function DsaPanel({ userId, today }: { userId: string; today: string }) {
             {TOPICS.map((p) => <option key={p} value={p}>{label(p)}</option>)}
           </select>
         </div>
-        {list.isLoading && <p className="text-sm text-white/65">Loading…</p>}
-        {list.data?.total === 0 && <p className="text-sm text-white/60">Nothing here yet.</p>}
+        {list.isLoading && <p className="text-sm text-ink-2">Loading…</p>}
+        {list.data?.total === 0 && <p className="text-sm text-ink-3">Nothing here yet.</p>}
         <ul className="space-y-1">
           {(list.data?.rows ?? []).map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
               {p.url ? <a className="min-w-0 flex-1 truncate text-neon-300 hover:underline" href={p.url} target="_blank" rel="noopener noreferrer">{p.title}</a> : <span className="min-w-0 flex-1 truncate">{p.title}</span>}
-              <span className="text-xs text-white/60">{label(p.topic)} · {label(p.difficulty)} · {label(p.platform)} · {p.day}</span>
+              <span className="text-xs text-ink-3">{label(p.topic)} · {label(p.difficulty)} · {label(p.platform)} · {p.day}</span>
               <select className="input !w-auto !py-1 text-xs" aria-label={`Status of ${p.title}`} value={p.status} onChange={(e) => setStatus.mutate({ id: p.id, status: e.target.value as DsaStatus })}>
                 {(["solved", "attempted", "review"] as const).map((s) => <option key={s} value={s}>{label(s)}</option>)}
               </select>
-              <button className="text-xs text-white/60 hover:text-red-300" onClick={() => remove.mutate(p.id)}>Delete</button>
+              <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => remove.mutate(p.id)}>Delete</button>
             </li>
           ))}
         </ul>

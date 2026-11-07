@@ -25,7 +25,7 @@ import { useToastStore } from "@/store/toast";
 
 function Delta({ cur, prev, hasPrev }: { cur: number; prev: number; hasPrev: boolean }) {
   const pct = hasPrev ? percentChange(cur, prev) : null;
-  if (pct == null) return <span className="text-xs text-white/55">{hasPrev ? "no baseline" : "needs 2 weeks"}</span>;
+  if (pct == null) return <span className="text-xs text-ink-3">{hasPrev ? "no baseline" : "needs 2 weeks"}</span>;
   return <span className={`text-xs ${pct >= 0 ? "text-emerald-300" : "text-amber-300"}`}>{pct >= 0 ? "+" : ""}{pct}% vs last week</span>;
 }
 
@@ -57,7 +57,7 @@ export function ProgressView({ userId }: { userId: string }) {
   const claim = useAction((key: string) => claimChallenge(supabase, key), (r) =>
     r.xp_awarded > 0 ? `Challenge claimed. +${r.xp_awarded} XP` : { kind: "info" as const, message: r.already_claimed ? "Already claimed this week" : "Claimed. No XP (daily challenge cap reached)" });
 
-  if (!today) return <p className="text-white/65">Loading…</p>;
+  if (!today) return <p className="text-ink-2">Loading…</p>;
   const days: DayActivity[] = activity.data ?? [];
   const streak = activityStreak(days, today);
   const w = weekOverWeek(days);
@@ -73,10 +73,10 @@ export function ProgressView({ userId }: { userId: string }) {
 
       <div className="grid gap-3 md:grid-cols-3">
         <Card title="Activity streak">
-          {activity.isLoading ? <p className="text-sm text-white/60">Loading…</p> : activity.error ? <p className="text-sm text-red-300">Could not load activity.</p> : (
+          {activity.isLoading ? <p className="text-sm text-ink-3">Loading…</p> : activity.error ? <p className="text-sm text-red-300">Could not load activity.</p> : (
             <>
-              <p className="num text-5xl font-semibold leading-none text-neon-300">{streak}</p>
-              <p className="mt-2 text-xs text-white/65">{streak === 1 ? "day" : "days"} in a row with something logged{days.length > 0 && streak >= days.length ? ` (the last ${days.length} days)` : ""}</p>
+              <p className="num text-5xl font-medium leading-none text-neon-300">{streak}</p>
+              <p className="mt-2 text-xs text-ink-2">{streak === 1 ? "day" : "days"} in a row with something logged{days.length > 0 && streak >= days.length ? ` (the last ${days.length} days)` : ""}</p>
             </>
           )}
         </Card>
@@ -89,17 +89,17 @@ export function ProgressView({ userId }: { userId: string }) {
               ["Focus min", w.current.focus_minutes, w.previous.focus_minutes],
             ] as const).map(([label, cur, prev]) => (
               <div key={label}>
-                <p className="num text-3xl font-semibold leading-tight">{cur.toLocaleString()}</p>
-                <p className="text-xs font-medium text-white/75">{label}</p>
+                <p className="num text-3xl font-medium leading-tight">{cur.toLocaleString()}</p>
+                <p className="text-xs font-medium text-ink-2">{label}</p>
                 <Delta cur={cur} prev={prev} hasPrev={w.hasPrevious} />
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-white/65">{w.current.active_days} of the last 7 days had something logged. The weekly challenges below count Monday to Sunday instead, so their numbers can differ.</p>
+          <p className="mt-3 text-xs text-ink-2">{w.current.active_days} of the last 7 days had something logged. The weekly challenges below count Monday to Sunday instead, so their numbers can differ.</p>
         </Card>
 
         <Card title="Weekly challenges" className="md:col-span-3">
-          <p className="mb-3 text-xs text-white/60">
+          <p className="mb-3 text-xs text-ink-3">
             Progress counts only activity that already earned XP, so it follows the same daily limits. Each challenge pays 30 XP once a week (at most 90 XP a week in total).
             Weeks run Monday to Sunday in your timezone.
           </p>
@@ -110,10 +110,10 @@ export function ProgressView({ userId }: { userId: string }) {
               const ready = done && !c.claimed;
               return (
                 <div key={c.key} className={`flex flex-col rounded-xl border p-4 ${ready ? "border-emerald-400/50 bg-emerald-400/[0.07]" : c.claimed ? "border-white/10 bg-black/10 opacity-80" : "border-white/10 bg-black/20"}`}>
-                  <h3 className="text-sm font-semibold">{c.title}</h3>
-                  <p className="mb-3 text-xs text-white/70">{c.description}</p>
+                  <h3 className="text-sm font-medium">{c.title}</h3>
+                  <p className="mb-3 text-xs text-ink-2">{c.description}</p>
                   <div className="mt-auto">
-                  <p className="num mb-1.5 flex items-baseline justify-between text-xs text-white/70"><span><strong className="text-lg font-semibold text-white">{Math.min(c.progress, c.target)}</strong> / {c.target}</span><span className="chip">+{c.xp} XP</span></p>
+                  <p className="num mb-1.5 flex items-baseline justify-between text-xs text-ink-2"><span><strong className="text-lg font-medium text-white">{Math.min(c.progress, c.target)}</strong> / {c.target}</span><span className="chip">+{c.xp} XP</span></p>
                   <ProgressBar tone={done ? "emerald" : "brand"} value={Math.min(1, c.progress / c.target)} label={`${c.title} progress`} />
                   <button className="btn mt-3 w-full" disabled={!done || c.claimed || claim.isPending} onClick={() => claim.mutate(c.key)}>
                     {c.claimed ? "Claimed" : done ? `Claim ${c.xp} XP` : "In progress"}
@@ -132,7 +132,7 @@ export function ProgressView({ userId }: { userId: string }) {
         <Card title="Trends" className="md:col-span-3">
           <div className="mb-3 flex gap-2" role="group" aria-label="Range">
             {([14, 30, 90] as const).map((r) => (
-              <button key={r} onClick={() => setRange(r)} aria-pressed={range === r} className={`min-h-10 rounded-lg border px-4 text-xs font-medium transition ${range === r ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}>{r} days</button>
+              <button key={r} onClick={() => setRange(r)} aria-pressed={range === r} className={`min-h-10 rounded-lg border px-4 text-xs font-medium transition ${range === r ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-ink-2 hover:bg-white/10"}`}>{r} days</button>
             ))}
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
@@ -153,15 +153,15 @@ export function ProgressView({ userId }: { userId: string }) {
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {[...(badges.data ?? [])].sort((a, b) => (a.unlocked_at && b.unlocked_at ? b.unlocked_at.localeCompare(a.unlocked_at) : a.unlocked_at ? -1 : b.unlocked_at ? 1 : b.value / b.threshold - a.value / a.threshold)).map((b) => (
               <li key={b.key} className={`rounded-xl border p-3 ${b.unlocked_at ? "border-neon-400/50 bg-neon-600/10" : "border-white/10 bg-black/20"}`}>
-                <p className="flex items-center justify-between text-sm font-semibold">
-                  <span className={b.unlocked_at ? "" : "text-white/70"}>{b.title}</span>
-                  <span aria-label={b.unlocked_at ? undefined : "Locked"} className={`text-[11px] font-normal ${b.unlocked_at ? "text-neon-300" : "text-white/60"}`}>{b.unlocked_at ? "Unlocked" : "Locked"}</span>
+                <p className="flex items-center justify-between text-sm font-medium">
+                  <span className={b.unlocked_at ? "" : "text-ink-2"}>{b.title}</span>
+                  <span aria-label={b.unlocked_at ? undefined : "Locked"} className={`text-[11px] font-normal ${b.unlocked_at ? "text-neon-300" : "text-ink-3"}`}>{b.unlocked_at ? "Unlocked" : "Locked"}</span>
                 </p>
-                <p className="text-xs text-white/65">{b.description}</p>
+                <p className="text-xs text-ink-2">{b.description}</p>
                 {b.unlocked_at ? (
-                  <p className="mt-1 text-[11px] text-white/60">{fmtStamp(b.unlocked_at)}</p>
+                  <p className="mt-1 text-[11px] text-ink-3">{fmtStamp(b.unlocked_at)}</p>
                 ) : (
-                  <div className="mt-2"><ProgressBar value={Math.min(1, b.value / b.threshold)} /><p className="mt-1 text-[11px] text-white/60">{Math.min(b.value, b.threshold).toLocaleString()} / {b.threshold.toLocaleString()}</p></div>
+                  <div className="mt-2"><ProgressBar value={Math.min(1, b.value / b.threshold)} /><p className="mt-1 text-[11px] text-ink-3">{Math.min(b.value, b.threshold).toLocaleString()} / {b.threshold.toLocaleString()}</p></div>
                 )}
               </li>
             ))}

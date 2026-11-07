@@ -25,7 +25,7 @@ export function TextEffectsEditor() {
 
   return (
     <div className="space-y-4">
-      <p id="fx-help" className="text-xs text-white/65">
+      <p id="fx-help" className="text-xs text-ink-2">
         Style one text element at a time. Whatever you change here applies to the element you pick and to nothing else. Elements you
         have not styled stay exactly as designed.
       </p>
@@ -49,7 +49,7 @@ export function TextEffectsEditor() {
             Neon glow
           </label>
           {s.glow && (
-            <div className="flex flex-wrap items-center gap-3 pl-6 text-xs text-white/75">
+            <div className="flex flex-wrap items-center gap-3 pl-6 text-xs text-ink-2">
               <label className="flex items-center gap-2">Colour
                 <input type="color" aria-label="Glow colour" value={s.glow.color} onChange={(e) => update({ glow: { ...s.glow!, color: e.target.value } })} />
               </label>
@@ -67,7 +67,7 @@ export function TextEffectsEditor() {
             Gradient
           </label>
           {s.gradient && (
-            <div className="flex flex-wrap items-center gap-3 pl-6 text-xs text-white/75">
+            <div className="flex flex-wrap items-center gap-3 pl-6 text-xs text-ink-2">
               <label className="flex items-center gap-2">From
                 <input type="color" aria-label="Gradient start colour" value={s.gradient.from} onChange={(e) => update({ gradient: { ...s.gradient!, from: e.target.value } })} />
               </label>

@@ -13,11 +13,11 @@ function Toasts() {
         <button
           key={t.id}
           onClick={() => dismiss(t.id)}
-          className={`glass animate-fade-up px-4 py-3 text-left text-sm ${
+          className={`glass-solid animate-fade-up px-4 py-3 text-left text-sm ${
             t.kind === "error"
               ? "border-red-500/40 text-red-200"
               : t.kind === "info"
-                ? "border-white/20 text-white/80"
+                ? "border-white/20 text-ink"
                 : "border-neon-500/40 text-white"
           }`}
         >

@@ -62,7 +62,7 @@ export function HabitsView({ userId }: { userId: string }) {
             <Card title="Today">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Ring value={done / habits.length} size={96} label="Habits done today">
-                  <span className="num text-2xl font-semibold">{done}/{habits.length}</span>
+                  <span className="num text-2xl font-medium">{done}/{habits.length}</span>
                 </Ring>
                 <div className="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:max-w-sm">
                   <MiniStat label="Best" value={`${best} days`} hint="longest streak" />
@@ -72,9 +72,9 @@ export function HabitsView({ userId }: { userId: string }) {
             </Card>
           )}
           <Card title="Your habits">
-            {isLoading && <p className="text-sm text-white/65">Loading…</p>}
+            {isLoading && <p className="text-sm text-ink-2">Loading…</p>}
             {error && <p className="text-sm text-red-300">Could not load habits: {(error as Error).message}</p>}
-            {data && habits.length === 0 && <p className="text-sm text-white/65">No active habits yet. Add one on the right.</p>}
+            {data && habits.length === 0 && <p className="text-sm text-ink-2">No active habits yet. Add one on the right.</p>}
             {data && habits.length > 0 && <HabitList habits={habits} onArchive={(id) => archive.mutate(id)} />}
           </Card>
         </div>
@@ -90,7 +90,7 @@ export function HabitsView({ userId }: { userId: string }) {
                 </button>
               </div>
               {formError && <p className="text-xs text-red-300">{formError}</p>}
-              <p className="text-xs text-white/60">Up to 20 active habits. Archive one to make room.</p>
+              <p className="text-xs text-ink-3">Up to 20 active habits. Archive one to make room.</p>
             </form>
           </Card>
         </div>

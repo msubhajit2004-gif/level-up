@@ -62,14 +62,14 @@ export function PlannerPanel({ userId, today }: { userId: string; today: string 
   const group = (label: string, list: StudyTask[], tone = "") =>
     list.length > 0 && (
       <div className="mb-4">
-        <h3 className={`mb-1 text-xs font-semibold  ${tone || "text-white/65"}`}>{label} ({list.length})</h3>
+        <h3 className={`mb-1 text-xs font-medium  ${tone || "text-ink-2"}`}>{label} ({list.length})</h3>
         <ul className="space-y-1">
           {list.map((t) => (
             <li key={t.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
               <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-400" aria-label={`Mark ${t.title} ${t.done_at ? "not done" : "done"}`} checked={!!t.done_at} onChange={() => toggle.mutate({ id: t.id, done: !t.done_at })} />
-              <span className={`min-w-0 flex-1 truncate ${t.done_at ? "text-white/60 line-through" : ""}`}>{t.title}</span>
-              <span className="text-xs text-white/60">{[nameOf(t.subject_id), t.due_date, t.est_minutes ? `${t.est_minutes} min` : null].filter(Boolean).join(" · ")}</span>
-              <button className="text-xs text-white/60 hover:text-red-300" onClick={() => remove.mutate(t.id)}>Delete</button>
+              <span className={`min-w-0 flex-1 truncate ${t.done_at ? "text-ink-3 line-through" : ""}`}>{t.title}</span>
+              <span className="text-xs text-ink-3">{[nameOf(t.subject_id), t.due_date, t.est_minutes ? `${t.est_minutes} min` : null].filter(Boolean).join(" · ")}</span>
+              <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => remove.mutate(t.id)}>Delete</button>
             </li>
           ))}
         </ul>
@@ -97,33 +97,33 @@ export function PlannerPanel({ userId, today }: { userId: string; today: string 
           {(subjects.data ?? []).map((s) => (
             <li key={s.id} className="flex justify-between text-sm">
               <span>{s.name}</span>
-              <button className="text-xs text-white/60 hover:text-red-300" onClick={() => removeSubject.mutate(s.id)}>Archive</button>
+              <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => removeSubject.mutate(s.id)}>Archive</button>
             </li>
           ))}
-          {subjects.data?.length === 0 && <li className="text-sm text-white/60">No subjects yet. Up to 30.</li>}
+          {subjects.data?.length === 0 && <li className="text-sm text-ink-3">No subjects yet. Up to 30.</li>}
         </ul>
       </Card>
 
       <Card title="New task" className="md:col-span-2">
         <form onSubmit={submitTask} noValidate className="grid gap-2 md:grid-cols-2">
-          <label className="block text-xs text-white/65 md:col-span-2">
+          <label className="block text-xs text-ink-2 md:col-span-2">
             Title
             <input className="input mt-1" value={title} onChange={(e) => setTitle(e.target.value)} />
             {errs.title && <span className="text-red-300">{errs.title}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Subject
             <select className="input mt-1" value={subject} onChange={(e) => setSubject(e.target.value)}>
               <option value="">None</option>
               {(subjects.data ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Due date
             <input type="date" className="input mt-1" value={due} onChange={(e) => setDue(e.target.value)} />
             {errs.due && <span className="text-red-300">{errs.due}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Estimate (minutes, optional)
             <input className="input mt-1" inputMode="numeric" value={est} onChange={(e) => setEst(e.target.value)} />
             {errs.est && <span className="text-red-300">{errs.est}</span>}
@@ -133,14 +133,14 @@ export function PlannerPanel({ userId, today }: { userId: string; today: string 
       </Card>
 
       <Card title="Planner" className="md:col-span-3">
-        {tasks.isLoading && <p className="text-sm text-white/65">Loading…</p>}
-        {tasks.data?.length === 0 && <p className="text-sm text-white/60">No tasks yet.</p>}
+        {tasks.isLoading && <p className="text-sm text-ink-2">Loading…</p>}
+        {tasks.data?.length === 0 && <p className="text-sm text-ink-3">No tasks yet.</p>}
         {group("Overdue", b.overdue, "text-red-300")}
         {group("Today", b.today, "text-neon-300")}
         {group("Upcoming", b.upcoming)}
         {group("No date", b.someday)}
         {group("Recently finished", b.done)}
-        <p className="text-xs text-white/55">Up to 300 open tasks. Planner tasks do not earn XP; completed focus sessions do.</p>
+        <p className="text-xs text-ink-3">Up to 300 open tasks. Planner tasks do not earn XP; completed focus sessions do.</p>
       </Card>
     </div>
   );

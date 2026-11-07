@@ -82,7 +82,7 @@ export function LevelSwitch({ className = "" }: { className?: string }) {
       aria-label={label}
       title={label}
       onClick={() => setOverride(m)}
-      className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${mode === m ? "bg-neon-400 text-on-neon" : "text-white/60 hover:bg-white/10 hover:text-white"}`}
+      className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${mode === m ? "bg-neon-400 text-on-neon" : "text-ink-3 hover:bg-white/10 hover:text-white"}`}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
         <path d={d} />
@@ -91,7 +91,7 @@ export function LevelSwitch({ className = "" }: { className?: string }) {
   );
   return (
     <div className={`flex items-center gap-1 ${className}`}>
-      <div role="group" aria-label="Level mode" className="flex rounded-lg border border-white/10 bg-[#0f0f10] p-0.5">
+      <div role="group" aria-label="Level mode" className="flex rounded-lg border border-white/10 bg-[#0b0c0d] p-0.5">
         {btn("up", "Show Level Up", "M12 19V5M5 12l7-7 7 7")}
         {btn("down", "Show Level Down", "M12 5v14M19 12l-7 7-7-7")}
       </div>

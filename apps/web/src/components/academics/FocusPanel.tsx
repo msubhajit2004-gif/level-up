@@ -90,11 +90,11 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
           <>
             <div className="flex justify-center py-2">
               <Ring value={focusProgress(a.started_at, a.planned_minutes, now)} size={220} stroke={12} label="Focus session progress">
-                <span className="num text-5xl font-semibold">{formatClock(remaining)}</span>
-                <span className="mt-1 text-xs text-white/65">{a.planned_minutes} minute session</span>
+                <span className="num text-5xl font-medium">{formatClock(remaining)}</span>
+                <span className="mt-1 text-xs text-ink-2">{a.planned_minutes} minute session</span>
               </Ring>
             </div>
-            <p className="mb-3 mt-2 text-center text-xs text-white/65">
+            <p className="mb-3 mt-2 text-center text-xs text-ink-2">
               {a.planned_minutes} minute session. You can finish once 95% of the time has passed on the server.
             </p>
             <div className="flex gap-2">
@@ -120,7 +120,7 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
           <form onSubmit={submit} noValidate className="space-y-3">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Presets">
               {FOCUS_PRESETS.map((m) => (
-                <button type="button" key={m} aria-pressed={planned === String(m)} onClick={() => setPlanned(String(m))} className={`min-h-11 rounded-xl border px-4 text-sm font-semibold transition ${planned === String(m) ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-white/75 hover:bg-white/10"}`}>
+                <button type="button" key={m} aria-pressed={planned === String(m)} onClick={() => setPlanned(String(m))} className={`min-h-11 rounded-xl border px-4 text-sm font-medium transition ${planned === String(m) ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/20 text-ink-2 hover:bg-white/10"}`}>
                   {m} min
                 </button>
               ))}
@@ -152,7 +152,7 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
             )}
           </form>
         )}
-        <p className="mt-4 text-xs text-white/65">
+        <p className="mt-4 text-xs text-ink-2">
           {xp ? `+${xp.amount} XP per completed session of ${FOCUS_MIN_XP_MINUTES}+ minutes, up to ${xp.daily_cap} XP per 24 hours. ` : ""}
           The server times every session, so editing the clock does not help. Starting and then waiting still earns XP whether or not you studied,
           so treat it as an honest-effort tool, not proof.
@@ -160,7 +160,7 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
       </Card>
 
       <Card title="Study time">
-        <p className="num text-4xl font-semibold leading-tight">{todayMin} <span className="text-lg font-medium text-white/65">min today</span></p>
+        <p className="num text-4xl font-medium leading-tight">{todayMin} <span className="text-lg font-medium text-ink-2">min today</span></p>
         <div className="mt-3 grid grid-cols-3 gap-2">
           <MiniStat label="Last 7 days" value={hm(weekMin)} />
           <MiniStat label="Daily average" value={hm(avgMin)} hint="on study days" />
@@ -171,7 +171,7 @@ export function FocusPanel({ userId, today }: { userId: string; today: string })
         </div>
         {minutes.data?.length === 0 && <Empty>No completed sessions yet.</Empty>}
         {minutes.error && <p className="text-sm text-red-300">Could not load study time.</p>}
-        <p className="mt-2 text-xs text-white/65">Completed sessions only.</p>
+        <p className="mt-2 text-xs text-ink-2">Completed sessions only.</p>
       </Card>
     </div>
   );

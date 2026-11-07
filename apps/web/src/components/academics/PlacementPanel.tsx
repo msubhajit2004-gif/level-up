@@ -77,7 +77,7 @@ export function PlacementPanel({ userId, today }: { userId: string; today: strin
         {all.length > 0 && (
           <div className="mb-3">
             <ProgressBar value={doneCount / all.length} />
-            <p className="mt-1 text-xs text-white/60">{doneCount} of {all.length} done</p>
+            <p className="mt-1 text-xs text-ink-3">{doneCount} of {all.length} done</p>
           </div>
         )}
         {suggestions.length > 0 && (
@@ -107,45 +107,45 @@ export function PlacementPanel({ userId, today }: { userId: string; today: strin
           if (list.length === 0) return null;
           return (
             <div key={c} className="mb-3">
-              <h3 className="mb-1 text-xs font-semibold  text-white/65">{label(c)}</h3>
+              <h3 className="mb-1 text-xs font-medium  text-ink-2">{label(c)}</h3>
               <ul className="space-y-1">
                 {list.map((t) => (
                   <li key={t.id} className="flex items-center gap-3 text-sm">
                     <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-400" aria-label={`Mark ${t.title} ${t.done_at ? "not done" : "done"}`} checked={!!t.done_at} onChange={() => toggle.mutate({ id: t.id, done: !t.done_at })} />
-                    <span className={`flex-1 ${t.done_at ? "text-white/60 line-through" : ""}`}>{t.title}</span>
-                    <button className="text-xs text-white/60 hover:text-red-300" onClick={() => removeTask.mutate(t.id)}>Remove</button>
+                    <span className={`flex-1 ${t.done_at ? "text-ink-3 line-through" : ""}`}>{t.title}</span>
+                    <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => removeTask.mutate(t.id)}>Remove</button>
                   </li>
                 ))}
               </ul>
             </div>
           );
         })}
-        {all.length === 0 && !tasks.isLoading && <p className="text-sm text-white/60">Nothing yet. Add the suggested checklist or write your own.</p>}
+        {all.length === 0 && !tasks.isLoading && <p className="text-sm text-ink-3">Nothing yet. Add the suggested checklist or write your own.</p>}
       </Card>
 
       <Card title="Applications">
         <form onSubmit={submitApp} noValidate className="grid grid-cols-2 gap-2">
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Company
             <input className="input mt-1" value={app.company} onChange={(e) => setApp({ ...app, company: e.target.value })} />
             {appErrs.company && <span className="text-red-300">{appErrs.company}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Role
             <input className="input mt-1" value={app.role} onChange={(e) => setApp({ ...app, role: e.target.value })} />
             {appErrs.role && <span className="text-red-300">{appErrs.role}</span>}
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Status
             <select className="input mt-1" value={app.status} onChange={(e) => setApp({ ...app, status: e.target.value as ApplicationStatus })}>
               {APPLICATION_STATUSES.map((s) => <option key={s} value={s}>{APPLICATION_LABELS[s]}</option>)}
             </select>
           </label>
-          <label className="block text-xs text-white/65">
+          <label className="block text-xs text-ink-2">
             Next step on
             <input type="date" className="input mt-1" value={app.next_step_on} onChange={(e) => setApp({ ...app, next_step_on: e.target.value })} />
           </label>
-          <label className="col-span-2 block text-xs text-white/65">
+          <label className="col-span-2 block text-xs text-ink-2">
             Notes (optional)
             <input className="input mt-1" value={app.notes} onChange={(e) => setApp({ ...app, notes: e.target.value })} />
             {appErrs.notes && <span className="text-red-300">{appErrs.notes}</span>}
@@ -162,18 +162,18 @@ export function PlacementPanel({ userId, today }: { userId: string; today: strin
                   <select className="input !w-auto !py-1 text-xs" aria-label={`Status of ${a.company}`} value={a.status} onChange={(e) => setStatus.mutate({ id: a.id, status: e.target.value as ApplicationStatus })}>
                     {APPLICATION_STATUSES.map((s) => <option key={s} value={s}>{APPLICATION_LABELS[s]}</option>)}
                   </select>
-                  <button className="text-xs text-white/60 hover:text-red-300" onClick={() => removeApp.mutate(a.id)}>Delete</button>
+                  <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => removeApp.mutate(a.id)}>Delete</button>
                 </div>
                 {a.next_step_on && (
-                  <p className={`text-xs ${d != null && d < 0 ? "text-red-300" : "text-white/65"}`}>
+                  <p className={`text-xs ${d != null && d < 0 ? "text-red-300" : "text-ink-2"}`}>
                     Next step {a.next_step_on}{d != null ? (d === 0 ? " (today)" : d > 0 ? ` (in ${d} days)` : ` (${-d} days ago)`) : ""}
                   </p>
                 )}
-                {a.notes && <p className="text-xs text-white/60">{a.notes}</p>}
+                {a.notes && <p className="text-xs text-ink-3">{a.notes}</p>}
               </li>
             );
           })}
-          {apps.data?.length === 0 && <li className="text-sm text-white/60">No applications yet.</li>}
+          {apps.data?.length === 0 && <li className="text-sm text-ink-3">No applications yet.</li>}
         </ul>
       </Card>
     </div>

@@ -70,7 +70,7 @@ export function GoalsView({ userId }: { userId: string }) {
       />
       <div className="grid gap-3 lg:grid-cols-3">
         <Card title={`Active (${active.length})`} className="lg:col-span-2">
-          {isLoading && <p className="text-sm text-white/65">Loading…</p>}
+          {isLoading && <p className="text-sm text-ink-2">Loading…</p>}
           {error && <p className="text-sm text-red-300">Could not load goals: {(error as Error).message}</p>}
           {goals && active.length === 0 && <Empty>No active goals.</Empty>}
           <ul className="space-y-2">
@@ -81,7 +81,7 @@ export function GoalsView({ userId }: { userId: string }) {
                   <div className="min-w-0 flex-1 basis-full sm:basis-auto">
                     <p className="text-sm font-medium">{g.title}</p>
                     {g.target_date && (
-                      <p className={`num text-xs ${due?.late ? "text-amber-300" : "text-white/65"}`}>
+                      <p className={`num text-xs ${due?.late ? "text-amber-300" : "text-ink-2"}`}>
                         Target {fmtDay(g.target_date, true)}
                         {due ? ` · ${due.text}` : ""}
                       </p>
@@ -125,7 +125,7 @@ export function GoalsView({ userId }: { userId: string }) {
               <button className="btn w-full" disabled={add.isPending}>
                 Add goal
               </button>
-              <p className="text-xs text-white/60">Up to 50 active goals.</p>
+              <p className="text-xs text-ink-3">Up to 50 active goals.</p>
             </form>
           </Card>
 
@@ -133,7 +133,7 @@ export function GoalsView({ userId }: { userId: string }) {
             <Card title={`Completed (${done.length})`}>
               <ul className="divide-y divide-white/10">
                 {done.map((g) => (
-                  <li key={g.id} className="flex items-center gap-3 py-1 text-sm text-white/70">
+                  <li key={g.id} className="flex items-center gap-3 py-1 text-sm text-ink-2">
                     <span aria-hidden className="text-emerald-300">✓</span>
                     <span className="min-w-0 flex-1 truncate line-through decoration-white/30">{g.title}</span>
                     <button className="btn-text" disabled={remove.isPending} onClick={() => remove.mutate(g.id)}>

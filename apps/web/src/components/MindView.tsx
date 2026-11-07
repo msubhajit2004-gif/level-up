@@ -65,7 +65,7 @@ export function MindView({ userId }: { userId: string }) {
   });
   const removeEntry = useAction((id: string) => deleteJournal(supabase, id), () => ({ kind: "info" as const, message: "Entry deleted" }));
 
-  if (!today) return <p className="text-white/65">Loading…</p>;
+  if (!today) return <p className="text-ink-2">Loading…</p>;
 
   // Validation is unchanged; a failed validation cancels the click (the inline message is the feedback).
   function runMood(e: ReactMouseEvent<HTMLButtonElement>) {
@@ -100,19 +100,19 @@ export function MindView({ userId }: { userId: string }) {
             <div className="flex gap-2" role="radiogroup" aria-label="Mood">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button type="button" key={n} role="radio" aria-checked={mood === n} onClick={() => setMood(n)} className={`flex-1 rounded-xl border px-1 py-2 text-xs ${mood === n ? "border-neon-400/60 bg-neon-400/10 text-neon-200" : "border-white/15"}`}>
-                  <span className="block text-lg font-semibold">{n}</span>
+                  <span className="block text-lg font-medium">{n}</span>
                   {MOOD_LABELS[n]}
                 </button>
               ))}
             </div>
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               Energy (optional)
               <select className="input mt-1" value={energy} onChange={(e) => setEnergy(Number(e.target.value))}>
                 <option value={0}>Not rated</option>
                 {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}
               </select>
             </label>
-            <label className="block text-xs text-white/65">
+            <label className="block text-xs text-ink-2">
               Note (optional)
               <input className="input mt-1" value={note} onChange={(e) => setNote(e.target.value)} />
             </label>
@@ -124,7 +124,7 @@ export function MindView({ userId }: { userId: string }) {
           {todays.length > 0 && (
             <ul className="mt-3 space-y-1">
               {todays.map((m) => (
-                <li key={m.id} className="flex items-center justify-between text-xs text-white/70">
+                <li key={m.id} className="flex items-center justify-between text-xs text-ink-2">
                   <span>Mood {m.mood} ({MOOD_LABELS[m.mood]}){m.energy ? `, energy ${m.energy}` : ""}{m.note ? `: ${m.note}` : ""}</span>
                   <button className="btn-text" onClick={() => removeMood.mutate(m.id)}>Delete</button>
                 </li>
@@ -135,7 +135,7 @@ export function MindView({ userId }: { userId: string }) {
 
         <Card title="Last 14 days">
           {(byDay.data ?? []).length === 0 ? (
-            <p className="text-sm text-white/60">No check-ins yet.</p>
+            <p className="text-sm text-ink-3">No check-ins yet.</p>
           ) : (
             <div className="flex h-32 items-end gap-1" aria-label="Average mood per day">
               {(byDay.data ?? []).map((d) => (
@@ -144,13 +144,13 @@ export function MindView({ userId }: { userId: string }) {
                   <div className="flex min-h-0 w-full flex-1 items-end">
                     <div className={`w-full rounded-t ${MOOD_TONE[Math.round(d.avg)]}`} style={{ height: `${(d.avg / 5) * 100}%` }} />
                   </div>
-                  <span className="text-[11px] text-white/60">{d.day.slice(8)}</span>
+                  <span className="text-[11px] text-ink-3">{d.day.slice(8)}</span>
                 </div>
               ))}
             </div>
           )}
           {byDay.error && <p className="text-sm text-red-300">Could not load your mood history.</p>}
-          <p className="mt-2 text-xs text-white/55">Bars show the daily average (1 to 5). This is a personal log, not a clinical tool. If you are struggling, consider talking to someone you trust or a professional.</p>
+          <p className="mt-2 text-xs text-ink-3">Bars show the daily average (1 to 5). This is a personal log, not a clinical tool. If you are struggling, consider talking to someone you trust or a professional.</p>
         </Card>
 
         <Card title="Journal" className="md:col-span-2">
@@ -162,10 +162,10 @@ export function MindView({ userId }: { userId: string }) {
               <ParticleButton type="submit" pendingLabel="Saving" successLabel="Entry saved" onClick={runEntry}>
                 Save entry
               </ParticleButton>
-              <span className="text-xs text-white/55">{body.length.toLocaleString()} / 10,000</span>
+              <span className="text-xs text-ink-3">{body.length.toLocaleString()} / 10,000</span>
             </div>
             {jErr && <p className="text-xs text-red-300">{jErr}</p>}
-            <p className="text-xs text-white/55">Private to your account and protected by row-level security. It is stored by Supabase but is not end-to-end encrypted.</p>
+            <p className="text-xs text-ink-3">Private to your account and protected by row-level security. It is stored by Supabase but is not end-to-end encrypted.</p>
           </form>
 
           <input className="input mt-4" placeholder="Search your entries" aria-label="Search journal" value={search} onChange={(e) => { setSearch(e.target.value); setLimit(10); }} />
@@ -190,7 +190,7 @@ export function MindView({ userId }: { userId: string }) {
                   </form>
                 ) : (
                   <>
-                    <p className="flex items-center justify-between text-xs text-white/60">
+                    <p className="flex items-center justify-between text-xs text-ink-3">
                       <span>{j.day}{j.title ? ` · ${j.title}` : ""}</span>
                       <span>
                         <button className="btn-text" onClick={() => { setEditId(j.id); setEditBody(j.body); setEditTitle(j.title ?? ""); }}>Edit</button>
@@ -202,7 +202,7 @@ export function MindView({ userId }: { userId: string }) {
                 )}
               </li>
             ))}
-            {journal.data?.total === 0 && <li className="text-sm text-white/60">{term ? "No entries match your search." : "No entries yet."}</li>}
+            {journal.data?.total === 0 && <li className="text-sm text-ink-3">{term ? "No entries match your search." : "No entries yet."}</li>}
           </ul>
           {journal.data && journal.data.rows.length < journal.data.total && (
             <button className="btn-ghost mt-3" onClick={() => setLimit((l) => l + 10)}>Load more ({journal.data.rows.length} of {journal.data.total})</button>

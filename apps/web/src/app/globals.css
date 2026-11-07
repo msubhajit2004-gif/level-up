@@ -5,18 +5,19 @@
 :root {
   color-scheme: dark;
   /* The accent as space-separated RGB channels so Tailwind opacity modifiers (bg-neon-400/10) keep working. */
-  --neon-100: 240 255 194;
-  --neon-200: 228 251 140;
-  --neon-300: 214 246 94;
-  --neon-400: 198 244 50;
-  --neon-500: 169 216 26;
-  --neon-600: 127 164 15;
-  --neon-700: 86 111 10;
-  --on-neon: 11 18 4;
-  --cg-1: #0e4429;
-  --cg-2: #006d32;
-  --cg-3: #26a641;
-  --cg-4: #39d353;
+  --neon-100: 255 240 204;
+  --neon-200: 255 222 140;
+  --neon-300: 255 201 82;
+  --neon-400: 255 176 32;
+  --neon-500: 224 141 0;
+  --neon-600: 168 104 0;
+  --neon-700: 112 70 0;
+  --on-neon: 26 15 0;
+  /* The contribution graph ramps from the accent itself, so one hue runs through the whole app (and Level Down turns it red). */
+  --cg-1: rgb(var(--neon-700));
+  --cg-2: rgb(var(--neon-600));
+  --cg-3: rgb(var(--neon-500));
+  --cg-4: rgb(var(--neon-400));
   --glass-edge: rgba(255, 255, 255, 0.34);
 }
 
@@ -30,10 +31,6 @@
   --neon-600: 176 37 37;
   --neon-700: 122 26 26;
   --on-neon: 26 5 5;
-  --cg-1: #4a1414;
-  --cg-2: #7f1d1d;
-  --cg-3: #b91c1c;
-  --cg-4: #ef4444;
 }
 
 html {
@@ -42,45 +39,65 @@ html {
 
 /* Graphite page background. Depth comes from surface steps and hairlines, not from colour washes. */
 body {
-  background: #141415;
-  color: #ededed;
+  background: #0f1011;
+  color: #e9e6dd;
   min-height: 100vh;
-  font-feature-settings: "cv11", "ss01";
-  overflow-x: hidden;
+    overflow-x: hidden;
 }
 
-/* Numbers line up in columns and don't jitter when they change. */
+/* Numbers line up in columns and don't jitter when they change. Figures from 28px up tighten slightly; small text never does. */
 .num {
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
+}
+
+/* Scoreboard numerals: Big Shoulders Display for the level, streaks and page titles. */
+.display {
+  font-family: var(--font-display), Impact, "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 0.9;
+}
+
+/* Meta that reads as a measurement (dates, counts, units): the mono partner, muted, normal tracking. */
+.meta {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+/*
+ * The signature: lit segments, like a gym scoreboard. A bar is cut into square cells; the fill lights them, the rest stay dark.
+ * Set --seg to change the cell width (default 5%). Used on progress bars and the XP bar, and nowhere else.
+ */
+.segments {
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(var(--seg, 5%) - 2px), transparent calc(var(--seg, 5%) - 2px), transparent var(--seg, 5%));
+  mask-image: repeating-linear-gradient(90deg, #000 0, #000 calc(var(--seg, 5%) - 2px), transparent calc(var(--seg, 5%) - 2px), transparent var(--seg, 5%));
 }
 
 @layer components {
-  /* A plain raised surface: graphite fill and a hairline. No blur, gradient, glow or coloured shadow. */
+  /* An open section: no box, just a hairline above it. Sections are separated by rules and space, not cards. */
   .glass {
     position: relative;
-    border-radius: 1rem;
-    border: 1px solid rgba(237, 237, 237, 0.08);
-    background: #19191b;
+    border-top: 1px solid rgba(233, 230, 221, 0.12);
+    background: transparent;
+    padding-top: 1rem;
   }
-  /* The one bright card per screen (profile hero): a flat lime fill with dark text. */
-  .glass-lime {
+  /* The few things that stay boxed: forms, sheets, toasts. */
+  .glass-solid {
     position: relative;
-    overflow: hidden;
-    border-radius: 1rem;
-    color: rgb(var(--on-neon));
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgb(var(--neon-400));
+    border-radius: 0.75rem;
+    border: 1px solid rgba(233, 230, 221, 0.1);
+    background: #17191a;
   }
   /* Form controls: 16px text on touch screens (prevents the iOS zoom-on-focus), 44px tall touch targets. */
   .input {
-    @apply min-h-11 w-full min-w-0 rounded-lg border border-white/10 bg-[#0f0f10] px-3.5 py-2.5 text-base text-[#ededed] outline-none transition-colors placeholder:text-white/45 focus:border-neon-400/70 focus:ring-2 focus:ring-neon-400/25 sm:min-h-10 sm:text-sm;
+    @apply min-h-11 w-full min-w-0 rounded-lg border border-white/10 bg-[#0b0c0d] px-3.5 py-2.5 text-base text-[#e9e6dd] outline-none transition-colors placeholder:text-white/45 focus:border-neon-400/70 focus:ring-2 focus:ring-neon-400/25 sm:min-h-10 sm:text-sm;
   }
   .btn {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-neon-400 px-4 py-2.5 text-sm font-semibold text-on-neon shadow-hi transition-colors hover:bg-neon-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
   }
   .btn-ghost {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-white/10 bg-[#232325] px-3.5 py-2 text-sm text-[#ededed] transition-colors hover:bg-[#2a2a2d] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-white/10 bg-[#222526] px-3.5 py-2 text-sm text-[#e9e6dd] transition-colors hover:bg-[#2a2d2e] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
   }
   /* Small inline text buttons (Delete, Undo, Remove, Archive): still a comfortable tap area. */
   .btn-text {
@@ -93,13 +110,13 @@ body {
     @apply block text-xs font-medium text-white/65;
   }
   .chip {
-    @apply inline-flex items-center rounded-md border border-white/10 bg-[#232325] px-2 py-0.5 text-xs text-[#a1a1a6];
+    @apply inline-flex items-center rounded-md border border-white/10 bg-[#222526] px-2 py-0.5 text-xs text-[#a9a699];
   }
   .chip-neon {
     @apply inline-flex items-center rounded-md border border-neon-400/25 bg-neon-400/10 px-2 py-0.5 text-xs font-medium text-neon-300;
   }
   .row {
-    @apply flex items-center gap-3 rounded-lg border border-white/[0.08] bg-[#0f0f10] px-3 py-2.5;
+    @apply flex items-center gap-3 border-b border-white/[0.1] px-1 py-2.5;
   }
   .tabular {
     font-variant-numeric: tabular-nums;

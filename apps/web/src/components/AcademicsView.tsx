@@ -18,7 +18,7 @@ const TABS = [
 export function AcademicsView({ userId }: { userId: string }) {
   const { data: today } = useToday(userId);
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("focus");
-  if (!today) return <p className="text-white/65">Loading…</p>;
+  if (!today) return <p className="text-ink-2">Loading…</p>;
   return (
     <>
       <PageTitle title="Academics" subtitle="Focus sessions earn XP." />
@@ -29,7 +29,7 @@ export function AcademicsView({ userId }: { userId: string }) {
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`min-h-11 rounded-xl px-2 text-sm font-medium transition ${tab === t.id ? "bg-neon-400/10 text-neon-200 shadow-[inset_0_-2px_0_0_rgb(var(--neon-400))]" : "text-white/70 hover:bg-white/10"}`}
+            className={`min-h-11 rounded-xl px-2 text-sm font-medium transition ${tab === t.id ? "bg-neon-400/10 text-neon-200 shadow-[inset_0_-2px_0_0_rgb(var(--neon-400))]" : "text-ink-2 hover:bg-white/10"}`}
           >
             {t.label}
           </button>

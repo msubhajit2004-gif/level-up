@@ -31,7 +31,7 @@ export function LineChart({
 }) {
   const gid = `lc${useId().replace(/:/g, "")}`;
   if (points.length < 2) {
-    return <p className="text-xs text-white/65">Log at least two entries to see a trend.</p>;
+    return <p className="text-xs text-ink-2">Log at least two entries to see a trend.</p>;
   }
   const values = points.map((p) => p.value);
   const lo = Math.min(...values, ...(target != null ? [target] : []));
@@ -53,7 +53,7 @@ export function LineChart({
     <figure className="min-w-0">
       <div className="flex gap-2" style={{ height }}>
         {!compact && (
-          <div className="num flex w-9 shrink-0 flex-col justify-between py-0.5 text-right text-[11px] text-white/60" aria-hidden="true">
+          <div className="num flex w-9 shrink-0 flex-col justify-between py-0.5 text-right text-[11px] text-ink-3" aria-hidden="true">
             <span>{fmt(hi)}</span>
             <span>{fmt(lo)}</span>
           </div>
@@ -66,7 +66,7 @@ export function LineChart({
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
               <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={color} stopOpacity="0.35" />
+                <stop offset="0%" stopColor={color} stopOpacity="0.16" />
                 <stop offset="100%" stopColor={color} stopOpacity="0" />
               </linearGradient>
             </defs>
@@ -74,7 +74,7 @@ export function LineChart({
               <line key={g} x1="0" x2="100" y1={g} y2={g} stroke="rgba(255,255,255,0.08)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
             ))}
             {target != null && (
-              <line x1="0" x2="100" y1={y(target)} y2={y(target)} stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+              <line x1="0" x2="100" y1={y(target)} y2={y(target)} stroke="rgba(237,237,237,0.45)" strokeWidth="1.25" strokeDasharray="3 4" vectorEffect="non-scaling-stroke" />
             )}
             <path d={area} fill={`url(#${gid})`} />
             <path d={line} fill="none" stroke={color} strokeWidth="2.25" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
@@ -86,20 +86,20 @@ export function LineChart({
               <span
                 key={p.label}
                 title={`${fmtDay(p.label, true)}: ${fmt(p.value)} ${unit}`}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${isLast ? "h-3 w-3 border-2 border-[#141415] bg-neon-300" : "h-2 w-2 bg-neon-300/80"}`}
+                className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full ${isLast ? "h-3 w-3 border-2 border-[#0f1011] bg-neon-300" : "h-2 w-2 bg-neon-300/80"}`}
                 style={{ left: `${x(i)}%`, top: `${y(p.value)}%` }}
               />
             );
           })}
           {target != null && targetLabel && (
-            <span className="absolute right-0 -translate-y-full rounded bg-emerald-500/15 px-1.5 text-[11px] font-medium text-emerald-300" style={{ top: `${y(target)}%` }}>
+            <span className="absolute right-0 -translate-y-full rounded bg-white/[0.08] px-1.5 meta text-ink-2" style={{ top: `${y(target)}%` }}>
               {targetLabel}
             </span>
           )}
         </div>
       </div>
       {!compact && (
-        <figcaption className={`mt-1.5 flex justify-between text-[11px] text-white/65 pl-11`}>
+        <figcaption className={`mt-1.5 flex justify-between text-[11px] text-ink-2 pl-11`}>
           <span>{fmtDay(first.label)}</span>
           <span>{fmtDay(last.label)}</span>
         </figcaption>
@@ -138,14 +138,14 @@ export function Ring({ value, size = 88, stroke = 9, color = "rgb(var(--neon-400
 export function MacroBar({ label, grams, color, share }: { label: string; grams: number; color: string; share?: number }) {
   return (
     <div className="min-w-0">
-      <div className="mb-1 flex items-baseline justify-between gap-2">
-        <span className="text-xs font-medium text-white/70">{label}</span>
-        <span className="num text-sm font-semibold">{grams.toLocaleString(undefined, { maximumFractionDigits: 1 })} g</span>
+      <div className="mb-1.5 flex items-baseline justify-between gap-2">
+        <span className="text-xs text-ink-2">{label}</span>
+        <span className="num text-sm font-medium">{grams.toLocaleString(undefined, { maximumFractionDigits: 1 })} g</span>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.round(Math.min(1, Math.max(0, share ?? 0)) * 100)}%` }} />
+      <div className="h-1.5 overflow-hidden rounded-sm bg-white/10">
+        <div className={`h-full ${color}`} style={{ width: `${Math.round(Math.min(1, Math.max(0, share ?? 0)) * 100)}%` }} />
       </div>
-      {share != null && <p className="mt-0.5 text-[11px] text-white/60">{Math.round(share * 100)}% of calories</p>}
+      {share != null && <p className="mt-0.5 text-[11px] text-ink-3">{Math.round(share * 100)}% of calories</p>}
     </div>
   );
 }
@@ -173,7 +173,7 @@ export function BarChart({
   const avg = logged ? Math.round(total / logged) : 0;
   return (
     <figure className="min-w-0">
-      <figcaption className="mb-1.5 text-[11px] font-semibold  text-white/65">{title}</figcaption>
+      <figcaption className="mb-2 text-xs font-medium text-ink-2">{title}</figcaption>
       <div className="relative">
         <div className="flex items-end gap-px" style={{ height }} role="img" aria-label={`${title}: ${total.toLocaleString()} ${unit} in total over ${points.length} days`}>
           {points.map((p) => (
@@ -185,17 +185,17 @@ export function BarChart({
             />
           ))}
         </div>
-        {goal != null && <div className="pointer-events-none absolute inset-x-0 border-t border-dashed border-emerald-400/70" style={{ bottom: `${(goal / max) * 100}%` }} />}
+        {goal != null && <div className="pointer-events-none absolute inset-x-0 border-t border-dashed border-white/40" style={{ bottom: `${(goal / max) * 100}%` }} />}
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-white/60">
+      <div className="mt-1 flex justify-between text-[11px] text-ink-3">
         <span>{points.length ? fmtDay(points[0].label) : ""}</span>
         <span>{points.length ? fmtDay(points[points.length - 1].label) : ""}</span>
       </div>
-      <p className="num mt-1 text-xs text-white/70">
+      <p className="num mt-1 text-xs text-ink-2">
         {total > 0 ? (
           <>
-            <strong className="font-semibold text-white">{total.toLocaleString()}</strong> {unit} in {points.length} days
-            <span className="text-white/60"> · avg {avg.toLocaleString()}/day logged</span>
+            <strong className="font-medium text-white">{total.toLocaleString()}</strong> {unit} in {points.length} days
+            <span className="text-ink-3"> · avg {avg.toLocaleString()}/day logged</span>
           </>
         ) : (
           "Nothing logged in this range"

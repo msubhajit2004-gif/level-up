@@ -19,13 +19,13 @@ export function NoGoonCard({ habits, manageLink = true }: { habits: HabitStatus[
   if (!h) return null;
   const { habit, doneToday, streak } = h;
   return (
-    <Card title="NO GOON challenge" action={manageLink ? <CardLink href="/habits">Habits</CardLink> : undefined} className="!border-amber-400/25">
+    <Card title="NO GOON challenge" action={manageLink ? <CardLink href="/habits">Habits</CardLink> : undefined}>
       <div className="flex items-end gap-3">
-        <FxText as="p" fx="habits.noGoonCounter" label="NO GOON streak counter" className="num text-5xl font-semibold leading-none text-amber-300">{streak}</FxText>
-        <p className="pb-0.5 text-sm font-medium text-white/80">day streak</p>
+        <FxText as="p" fx="habits.noGoonCounter" label="NO GOON streak counter" className="num text-5xl font-medium leading-none tracking-[-0.03em]">{streak}</FxText>
+        <p className="pb-0.5 text-sm font-medium text-ink">day streak</p>
       </div>
-      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-white/65">
-        <span className={`chip whitespace-nowrap ${doneToday ? "!border-emerald-400/40 !bg-emerald-400/10 !text-emerald-200" : ""}`}>{doneToday ? "Checked in today" : "Not checked in today"}</span>
+      <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-2">
+        <span className={`chip whitespace-nowrap ${doneToday ? "!border-white/20 !text-ink" : ""}`}>{doneToday ? "Checked in today" : "Not checked in today"}</span>
         <span>Permanent challenge</span>
       </p>
       <ParticleButton

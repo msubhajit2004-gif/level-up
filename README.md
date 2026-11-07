@@ -69,7 +69,7 @@
   npm run start -w @levelup/web     # http://localhost:3000
   ```
 
-  > The production build downloads the **Inter** font from Google Fonts once (via `next/font`) and self-hosts it, so the first build needs internet access. The running site makes no external font request.
+  > The production build downloads the **Hanken Grotesk** and **Big Shoulders** fonts from Google Fonts once (via `next/font`) and self-hosts it, so the first build needs internet access. The running site makes no external font request.
 
   ### What demo mode is (and is not)
 
@@ -84,7 +84,7 @@
 
   | Layer | Technology |
   |---|---|
-  | Web | Next.js 16 (App Router, Turbopack), React 19.3, Tailwind CSS 3, `next/font` (Inter), GSAP (the headline text effect) |
+  | Web | Next.js 16 (App Router, Turbopack), React 19.3, Tailwind CSS 3, `next/font` (Hanken Grotesk, Big Shoulders), GSAP (the headline text effect) |
   | Android | Expo (React Native 0.88), NativeWind, Health Connect for steps |
   | Shared core | TypeScript package `@levelup/shared`: level maths, validation, data-access functions, types |
   | Data | Supabase: Postgres with row-level security, Auth, private Storage bucket |
@@ -97,7 +97,7 @@
 
   ```
   apps/web                 Next.js app (App Router, @supabase/ssr, proxy.ts route guard)
-    src/app                  routes (one folder per page), globals.css (theme + glass), layout.tsx (font)
+    src/app                  routes (one folder per page), globals.css (theme), layout.tsx (fonts)
     src/components           page views, shared UI (ui.tsx, charts.tsx), ContributionGraph, AppShell (navigation),
     src/lib                  hooks, activity.ts (contribution data), format.ts (dates and numbers), Supabase clients
     src/demo                 the in-browser demo backend: query engine, RPC ports, seed data, USDA + Indian foods
@@ -111,12 +111,12 @@
 
   ## Design system
 
-  A premium dark interface that blends the original LEVEL UP **purple** with a **neon lime** accent, on **glass** surfaces.
+  A gym-scoreboard look on a dark floor-black ramp with one lamp-amber accent. The richness is in the content: the LIFE LEVEL numerals, the lit XP segments and the contribution graph.
 
-  - **Colour:** `neon` (lime `#c6f432`) is the primary accent for buttons, progress, selected and done states; `brand` (purple) stays for decoration and secondary charts. Tokens live in `apps/web/tailwind.config.ts`.
-  - **Glass:** the `.glass` class (`globals.css`) is a translucent gradient fill with strong blur and saturation, a bright inner top edge, and a thin gradient border. `.glass-lime` is the single bright card per screen (the profile hero). The page background is lit by lime and purple light so the glass has something to refract.
-  - **Type:** one sans-serif everywhere (Inter), tabular numerals for figures, a clear scale from page title to captions. Muted text was raised for readability on the dark background (targeting WCAG AA contrast).
-  - **Components:** `Card` (a labelled `<section>`), `ProgressBar` (glossy capsule), `Ring`, `LineChart` (fills its container, optional goal line), `BarChart`, `Stat` / `MiniStat`.
+  - **Colour:** `neon` (lamp amber `#ffb020`; red in Level Down) is the only accent: primary actions, lit segments, the level numerals and the contribution graph (which ramps from `--neon-700` to `--neon-400`). Surfaces come from floor-black (`#0b0c0d`, `#0f1011`, `#17191a`, `#222526`) and three chalk text roles (`ink`, `ink-2`, `ink-3`). Tokens live in `apps/web/tailwind.config.ts` and `globals.css`.
+  - **Surfaces:** `.glass` is an open section: a hairline above it, no box. Lists are ruled rows (`.row`). `.glass-solid` keeps the raised surface for forms, sheets and toasts. **Signature:** progress fills are square lit segments (`.segments`), like a scoreboard, and nothing else uses it.
+  - **Type:** Big Shoulders (`.display`) for the level, streak numerals and page titles; Hanken Grotesk for everything else, weights 400 and 500, tabular numerals for figures.
+  - **Components:** `Card` (a labelled `<section>`), `ProgressBar` (lit-segment bar), `Ring`, `LineChart` (fills its container, optional goal line), `BarChart`, `Stat` / `MiniStat`.
   - **Accessibility and touch:** 44 px form controls on touch screens, 16 px input text (no iOS zoom), visible focus rings, skip link, reduced-motion support, roles and labels on custom controls.
 - **Dates and numbers** go through one formatter (`src/lib/format.ts`), so a day always reads like `Nov 4, 2026`.
 
@@ -339,7 +339,7 @@
     app). npm's suggested "fix" is downgrading Expo to v53, which is wrong; they clear when Expo updates those packages. Everything
     else (vitest/vite/esbuild, Next's bundled postcss) was fixed by upgrading to vitest 5.1 and Next 16.4.4.
   - LIFE LEVEL: XP needed for level n = 100 x (n-1)^2. BODY LEVEL will use separate tables and never read `xp_events`.
-  - **Fonts:** the web app uses Inter through `next/font/google`. The font is downloaded at **build time** and self-hosted, so `npm run build:web` (and the first `npm run web`) needs internet access once; the running site makes no external font request.
+  - **Fonts:** the web app uses Hanken Grotesk and Big Shoulders through `next/font/google`. The font is downloaded at **build time** and self-hosted, so `npm run build:web` (and the first `npm run web`) needs internet access once; the running site makes no external font request.
   - **Demo mode vs Supabase** is decided at build time from `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Changing the variables means rebuilding (or restarting `npm run web`).
 
   ## Feature notes by phase

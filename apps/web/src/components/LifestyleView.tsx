@@ -88,7 +88,7 @@ export function LifestyleView({ userId }: { userId: string }) {
   const removeStep = useAction((id: string) => deleteRoutineStep(supabase, id), () => undefined);
   const check = useAction((v: { stepId: string; checked: boolean }) => setStepChecked(supabase, userId, v.stepId, today!, v.checked), () => undefined);
 
-  if (!today) return <p className="text-white/65">Loading…</p>;
+  if (!today) return <p className="text-ink-2">Loading…</p>;
 
   function runSleep(e: ReactMouseEvent<HTMLButtonElement>) {
     const b = bed ? new Date(bed) : null;
@@ -137,17 +137,17 @@ export function LifestyleView({ userId }: { userId: string }) {
                     const enough = h >= 7;
                     return (
                       <div key={n.id} className="flex h-full min-w-0 flex-1 flex-col items-center gap-1" title={`${fmtDay(n.day, true)}: ${formatDuration(n.duration_min)}`}>
-                        <span className="num text-[11px] text-white/70">{h.toFixed(1)}</span>
+                        <span className="num text-[11px] text-ink-2">{h.toFixed(1)}</span>
                         <div className="flex min-h-0 w-full flex-1 items-end">
-                          <div className={`w-full rounded-t-md ${enough ? "bg-indigo-400/80" : "bg-indigo-400/40"}`} style={{ height: `${Math.min(100, (h / 10) * 100)}%` }} />
+                          <div className={`w-full rounded-t-sm ${enough ? "bg-neon-400" : "bg-white/25"}`} style={{ height: `${Math.min(100, (h / 10) * 100)}%` }} />
                         </div>
-                        <span className="text-[11px] text-white/65">{wd(n.day)}</span>
+                        <span className="text-[11px] text-ink-2">{wd(n.day)}</span>
                       </div>
                     );
                   })}
                 </div>
               </div>
-              <p className="mt-1 text-[11px] text-white/65">Bars are hours slept (scale to 10 h); brighter bars are 7 h or more.</p>
+              <p className="mt-1 text-[11px] text-ink-2">Bars are hours slept (scale to 10 h); brighter bars are 7 h or more.</p>
             </>
           ) : (
             <div className="mb-3"><Empty>No sleep logged yet.</Empty></div>
@@ -172,11 +172,11 @@ export function LifestyleView({ userId }: { userId: string }) {
               Save sleep
             </ParticleButton>
             {sleepErr && <p className="text-xs text-red-300 sm:col-span-2">{sleepErr}</p>}
-            <p className="text-xs text-white/60 sm:col-span-2">The night is filed under the day you woke up. One entry per day; saving again replaces it.</p>
+            <p className="text-xs text-ink-3 sm:col-span-2">The night is filed under the day you woke up. One entry per day; saving again replaces it.</p>
           </form>
           <ul className="mt-3 divide-y divide-white/10">
             {nights.slice(0, 7).map((n) => (
-              <li key={n.id} className="num flex items-center justify-between text-sm text-white/80">
+              <li key={n.id} className="num flex items-center justify-between text-sm text-ink">
                 <span>{fmtDay(n.day)}: {formatDuration(n.duration_min)}{n.quality ? ` · quality ${n.quality}` : ""}</span>
                 <button className="btn-text" onClick={() => removeSleep.mutate(n.id)}>Delete</button>
               </li>
@@ -187,17 +187,17 @@ export function LifestyleView({ userId }: { userId: string }) {
         <Card title="Water">
           <div className="flex items-center gap-4">
             {goal ? (
-              <Ring value={waterProgress(total, goal)} size={96} stroke={10} color="#38bdf8" label="Share of water goal">
-                <span className="num text-xl font-semibold">{Math.round(waterProgress(total, goal) * 100)}%</span>
-                <span className="text-[11px] text-white/65">of goal</span>
+              <Ring value={waterProgress(total, goal)} size={96} stroke={10} color="rgb(var(--neon-400))" label="Share of water goal">
+                <span className="num text-xl font-medium">{Math.round(waterProgress(total, goal) * 100)}%</span>
+                <span className="text-[11px] text-ink-2">of goal</span>
               </Ring>
             ) : null}
             <div className="min-w-0">
-              <p className="num text-4xl font-semibold leading-tight">{total.toLocaleString()} <span className="text-lg font-medium text-white/65">ml</span></p>
+              <p className="num text-4xl font-medium leading-tight">{total.toLocaleString()} <span className="text-lg font-medium text-ink-2">ml</span></p>
               {goal ? (
-                <p className="num text-sm text-white/75">goal {goal.toLocaleString()} · {total >= goal ? "reached" : `${(goal - total).toLocaleString()} ml to go`}</p>
+                <p className="num text-sm text-ink-2">goal {goal.toLocaleString()} · {total >= goal ? "reached" : `${(goal - total).toLocaleString()} ml to go`}</p>
               ) : (
-                <p className="mt-1 text-xs text-white/65">Set a daily goal below to track progress.</p>
+                <p className="mt-1 text-xs text-ink-2">Set a daily goal below to track progress.</p>
               )}
             </div>
           </div>
@@ -246,7 +246,7 @@ export function LifestyleView({ userId }: { userId: string }) {
             <button className="btn-ghost whitespace-nowrap">Set goal</button>
           </form>
           {waterErr && <p className="mt-1 text-xs text-red-300">{waterErr}</p>}
-          <p className="mt-5 text-[11px] font-semibold  text-white/65">
+          <p className="mt-5 text-[11px] font-medium  text-ink-2">
             Last 7 days{goal ? ` · goal met ${(waterWeek.data ?? []).filter((d) => d.ml >= goal).length} of ${(waterWeek.data ?? []).length}` : ""}
           </p>
           <div className="relative mt-2" role="img" aria-label="Water over the last 7 days">
@@ -254,9 +254,9 @@ export function LifestyleView({ userId }: { userId: string }) {
               {(waterWeek.data ?? []).map((d) => (
                 <div key={d.day} className="flex h-full min-w-0 flex-1 flex-col items-center gap-1" title={`${fmtDay(d.day, true)}: ${d.ml} ml`}>
                   <div className="flex min-h-0 w-full flex-1 items-end">
-                    <div className={`w-full rounded-t-md ${goal && d.ml >= goal ? "bg-sky-400/85" : "bg-sky-400/45"}`} style={{ height: `${(d.ml / maxWeek) * 100}%`, minHeight: 3 }} />
+                    <div className={`w-full rounded-t-sm ${goal && d.ml >= goal ? "bg-neon-400" : "bg-white/25"}`} style={{ height: `${(d.ml / maxWeek) * 100}%`, minHeight: 3 }} />
                   </div>
-                  <span className={`text-[11px] ${d.day === today ? "font-semibold text-white" : "text-white/65"}`}>{d.day === today ? "Today" : wd(d.day)}</span>
+                  <span className={`text-[11px] ${d.day === today ? "font-medium text-white" : "text-ink-2"}`}>{d.day === today ? "Today" : wd(d.day)}</span>
                 </div>
               ))}
             </div>
@@ -264,7 +264,7 @@ export function LifestyleView({ userId }: { userId: string }) {
           </div>
           <ul className="mt-3 divide-y divide-white/10">
             {(waterToday.data ?? []).slice(0, 5).map((w) => (
-              <li key={w.id} className="num flex items-center justify-between text-sm text-white/80">
+              <li key={w.id} className="num flex items-center justify-between text-sm text-ink">
                 <span>{w.ml} ml</span>
                 <button className="btn-text" onClick={() => undoDrink.mutate(w.id)}>Undo</button>
               </li>
@@ -292,22 +292,22 @@ export function LifestyleView({ userId }: { userId: string }) {
             <button className="btn">New routine</button>
           </form>
           {rErr && <p className="mb-2 text-xs text-red-300">{rErr}</p>}
-          {routines.data?.routines.length === 0 && <p className="text-sm text-white/65">No routines yet. Up to 10, with up to 20 steps each.</p>}
+          {routines.data?.routines.length === 0 && <p className="text-sm text-ink-2">No routines yet. Up to 10, with up to 20 steps each.</p>}
           <div className="grid gap-3 md:grid-cols-2">
             {(routines.data?.routines ?? []).map((r) => {
               const done = r.steps.filter((s) => routines.data!.checked.has(s.id)).length;
               return (
                 <div key={r.id} className="rounded-xl border border-white/10 bg-black/20 p-3">
                   <div className="mb-2 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold">{r.name} <span className="text-xs font-normal text-white/60">· {r.period}</span></h3>
+                    <h3 className="text-sm font-medium">{r.name} <span className="text-xs font-normal text-ink-3">· {r.period}</span></h3>
                     <button className="btn-text" onClick={() => removeRoutine.mutate(r.id)}>Delete</button>
                   </div>
-                  {r.steps.length > 0 && <div className="mb-2"><ProgressBar value={done / r.steps.length} /><p className="mt-1 text-[11px] text-white/60">{done} of {r.steps.length} today</p></div>}
+                  {r.steps.length > 0 && <div className="mb-2"><ProgressBar value={done / r.steps.length} /><p className="mt-1 text-[11px] text-ink-3">{done} of {r.steps.length} today</p></div>}
                   <ul className="space-y-1">
                     {r.steps.map((s) => (
                       <li key={s.id} className="flex min-h-11 items-center gap-3 text-sm">
                         <input type="checkbox" className="h-5 w-5 shrink-0 cursor-pointer accent-neon-500" aria-label={s.title} checked={routines.data!.checked.has(s.id)} onChange={(e) => check.mutate({ stepId: s.id, checked: e.target.checked })} />
-                        <span className={`min-w-0 flex-1 ${routines.data!.checked.has(s.id) ? "text-white/65 line-through decoration-white/30" : ""}`}>{s.title}</span>
+                        <span className={`min-w-0 flex-1 ${routines.data!.checked.has(s.id) ? "text-ink-2 line-through decoration-white/30" : ""}`}>{s.title}</span>
                         <button className="btn-text" onClick={() => removeStep.mutate(s.id)}>Remove</button>
                       </li>
                     ))}

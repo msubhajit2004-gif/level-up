@@ -13,7 +13,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5 py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-      <dt className="text-xs font-medium text-white/65">{label}</dt>
+      <dt className="text-xs font-medium text-ink-2">{label}</dt>
       <dd className="min-w-0 break-words text-sm font-medium sm:text-right">{value}</dd>
     </div>
   );
@@ -98,11 +98,11 @@ export function SettingsView({ userId }: { userId: string }) {
             </div>
           </form>
           {nameErr && <p className="mt-1 text-xs text-red-300">{nameErr}</p>}
-          <p className="mt-3 text-xs text-white/65">Your timezone follows your device and sets when your day starts. It can change once every 24 hours.</p>
+          <p className="mt-3 text-xs text-ink-2">Your timezone follows your device and sets when your day starts. It can change once every 24 hours.</p>
         </Card>
 
         <Card title="Your data">
-          <p className="mb-4 text-sm text-white/75">Download your habits, goals, logs, journal, XP and badges as one JSON file. Photo files are not included.</p>
+          <p className="mb-4 text-sm text-ink-2">Download your habits, goals, logs, journal, XP and badges as one JSON file. Photo files are not included.</p>
           <button className="btn w-full sm:w-auto" disabled={busy !== null} onClick={download}>{busy === "export" ? "Preparing…" : "Download my data"}</button>
         </Card>
 
@@ -113,7 +113,7 @@ export function SettingsView({ userId }: { userId: string }) {
         {!isSupabaseConfigured && (
           <Card title="Demo data" className="lg:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="min-w-0 text-sm text-white/75">
+              <p className="min-w-0 text-sm text-ink-2">
                 Demo mode: sample data stored only in this browser. There is no sign-in, so if this site is put on the public internet, anyone can open it, and data kept in a browser is not private. Keep it on your own computer or network, or add sign-in first.
               </p>
               <button type="button" onClick={resetDemo} className="btn-ghost shrink-0">Reset demo data</button>
@@ -123,13 +123,13 @@ export function SettingsView({ userId }: { userId: string }) {
 
         {isSupabaseConfigured && (
           <Card title="Delete account" className="!border-red-500/30 lg:col-span-2">
-            <p className="mb-3 max-w-2xl text-sm text-white/75">This permanently deletes your account, data and photos. It cannot be undone. Download your data first if you want a copy.</p>
+            <p className="mb-3 max-w-2xl text-sm text-ink-2">This permanently deletes your account, data and photos. It cannot be undone. Download your data first if you want a copy.</p>
             <label className="label max-w-sm">
               Type <strong className="text-white">{DELETE_CONFIRMATION}</strong> to confirm
               <input className="input mt-1" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="off" />
             </label>
             <button
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-red-500/50 px-4 py-2.5 text-sm font-semibold text-red-200 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-red-500/50 px-4 py-2.5 text-sm font-medium text-red-200 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
               disabled={confirm !== DELETE_CONFIRMATION || busy !== null}
               onClick={remove}
             >

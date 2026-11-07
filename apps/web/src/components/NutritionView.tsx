@@ -44,9 +44,9 @@ const n1 = (n: number) => Number(n).toLocaleString(undefined, { maximumFractionD
 function MacroChips({ kcal, p, c, f }: { kcal: number; p: number; c: number; f: number }) {
   return (
     <span className="num flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px]">
-      <span className="font-semibold text-white">{n1(kcal)} kcal</span>
+      <span className="font-medium text-white">{n1(kcal)} kcal</span>
       <span className="text-neon-300">P {n1(p)}</span>
-      <span className="text-sky-300">C {n1(c)}</span>
+      <span className="text-ink-2">C {n1(c)}</span>
       <span className="text-amber-300">F {n1(f)}</span>
     </span>
   );
@@ -116,7 +116,7 @@ export function NutritionView({ userId }: { userId: string }) {
   );
   const delPhoto = useAction((p: { id: string; storage_path: string }) => deleteMealPhoto(supabase, p), () => ({ kind: "info" as const, message: "Photo deleted" }));
 
-  if (!today || !day) return <p className="text-white/65">Loading…</p>;
+  if (!today || !day) return <p className="text-ink-2">Loading…</p>;
 
   const rows = meals.data ?? [];
   const totals = sumNutrition(rows);
@@ -172,7 +172,7 @@ export function NutritionView({ userId }: { userId: string }) {
       <PageTitle title="Nutrition" subtitle="Meals, calories and macros (Indian Nutrient Databank, INDB)." />
 
       {foodCount.data === 0 && (
-        <p className="mb-4 rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-sm text-yellow-200" role="alert">
+        <p className="mb-4 rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-sm text-amber-300" role="alert">
           The INDB food database has not been imported yet, so foods cannot be logged. Run <code>supabase/seed/foods-indian/001_indian_foods.sql</code> once in the
           Supabase SQL editor (see the README).
         </p>
@@ -219,25 +219,25 @@ export function NutritionView({ userId }: { userId: string }) {
                   type="button"
                   aria-pressed={category === c.name}
                   onClick={() => setCategory(category === c.name ? null : c.name)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-white/75 hover:border-neon-400"}`}
+                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-ink-2 hover:border-neon-400"}`}
                 >
-                  {c.name} <span className="text-white/50">{c.count}</span>
+                  {c.name} <span className="text-ink-3">{c.count}</span>
                 </button>
               ))}
             </div>
           )}
-          {debounced.trim().length < 2 && !category && !picked && <p className="mt-2 text-xs text-white/65">Type at least 2 letters or pick a category. Foods come from the Indian Nutrient Databank (INDB). Results show nutrition per 100 g; you choose the amount next.</p>}
+          {debounced.trim().length < 2 && !category && !picked && <p className="mt-2 text-xs text-ink-2">Type at least 2 letters or pick a category. Foods come from the Indian Nutrient Databank (INDB). Results show nutrition per 100 g; you choose the amount next.</p>}
           {(debounced.trim().length >= 2 || category) && !picked && (
             <>
-              {search.data && search.data.length > 0 && <p className="mt-2 text-xs text-white/65">{search.data.length} results, best matches first</p>}
+              {search.data && search.data.length > 0 && <p className="mt-2 text-xs text-ink-2">{search.data.length} results, best matches first</p>}
               <ul className="mt-2 max-h-72 space-y-1.5 overflow-y-auto pr-1" aria-label="Search results">
-                {search.isLoading && <li className="text-xs text-white/65">Searching…</li>}
-                {search.data?.length === 0 && <li className="text-xs text-white/65" role="status">Food not available in INDB</li>}
+                {search.isLoading && <li className="text-xs text-ink-2">Searching…</li>}
+                {search.data?.length === 0 && <li className="text-xs text-ink-2" role="status">Food not available in INDB</li>}
                 {search.data?.map((f) => (
                   <li key={f.fdc_id}>
                     <button type="button" onClick={() => { setPicked(f); setServingsText(null); }} className="w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-left transition hover:border-neon-400 hover:bg-white/5">
                       <span className="line-clamp-2 text-sm font-medium">{f.description}</span>
-                      <span className="block text-[11px]  text-white/50">INDB · {f.category ?? "Other"}</span>
+                      <span className="block text-[11px]  text-ink-3">INDB · {f.category ?? "Other"}</span>
                       <MacroChips kcal={f.kcal_100g} p={f.protein_100g} c={f.carbs_100g} f={f.fat_100g} />
                     </button>
                   </li>
@@ -249,10 +249,10 @@ export function NutritionView({ userId }: { userId: string }) {
             <form onSubmit={(e) => e.preventDefault()} noValidate className="mt-3 space-y-3">
               <div className="rounded-xl border border-neon-500/30 bg-neon-500/[0.07] p-3">
                 <p className="text-sm font-medium">{picked.description}</p>
-                <p className="mt-1 text-xs text-white/65">per 100 g</p>
+                <p className="mt-1 text-xs text-ink-2">per 100 g</p>
                 <MacroChips kcal={picked.kcal_100g} p={picked.protein_100g} c={picked.carbs_100g} f={picked.fat_100g} />
                 {details.data && (
-                  <p className="num mt-1.5 text-xs text-white/60">
+                  <p className="num mt-1.5 text-xs text-ink-3">
                     {[
                       picked.fiber_100g != null && `Fibre ${n1(picked.fiber_100g)} g`,
                       details.data.extras.freeSugarG != null && `Free sugar ${n1(details.data.extras.freeSugarG)} g`,
@@ -266,13 +266,13 @@ export function NutritionView({ userId }: { userId: string }) {
               </div>
               {details.data?.serving && (
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Portion size">
-                  <span className="text-xs text-white/65">Portion ({details.data.serving.unit} ≈ {details.data.serving.grams} g):</span>
+                  <span className="text-xs text-ink-2">Portion ({details.data.serving.unit} ≈ {details.data.serving.grams} g):</span>
                   {[0.5, 1, 2].map((q) => (
                     <button key={q} type="button" className="btn-ghost !px-2.5 !py-1.5 text-xs" onClick={() => { setGrams(String(Math.round(details.data!.serving!.grams * q * 10) / 10)); setServingsText(null); setAddErr(null); }}>
                       {q === 0.5 ? "½" : q} × {details.data!.serving!.unit}
                     </button>
                   ))}
-                  <label className="flex items-center gap-1.5 text-xs text-white/65">
+                  <label className="flex items-center gap-1.5 text-xs text-ink-2">
                     or enter
                     <input
                       className="input !w-20 !px-2 !py-1.5 text-xs"
@@ -304,9 +304,9 @@ export function NutritionView({ userId }: { userId: string }) {
                   </select>
                 </label>
               </div>
-              {amountNote && <p className={`text-xs ${amountNote.isError ? "text-red-300" : "text-white/65"}`} role={amountNote.isError ? "alert" : "status"}>{amountNote.text}</p>}
+              {amountNote && <p className={`text-xs ${amountNote.isError ? "text-red-300" : "text-ink-2"}`} role={amountNote.isError ? "alert" : "status"}>{amountNote.text}</p>}
               {preview && (
-                <p className="num rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-white/80">
+                <p className="num rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-ink">
                   Preview: <strong className="text-white">{n1(preview.kcal)} kcal</strong> · P {n1(preview.protein_g)} g · C {n1(preview.carbs_g)} g · F {n1(preview.fat_g)} g
                 </p>
               )}
@@ -323,7 +323,7 @@ export function NutritionView({ userId }: { userId: string }) {
 
 
         <Card title="Meals" className="lg:col-span-2">
-          {meals.isLoading && <p className="text-sm text-white/65">Loading…</p>}
+          {meals.isLoading && <p className="text-sm text-ink-2">Loading…</p>}
           <div className="grid gap-3 md:grid-cols-2">
             {MEAL_TYPES.map((m) => {
               const list = rows.filter((r) => r.meal_type === m);
@@ -331,21 +331,21 @@ export function NutritionView({ userId }: { userId: string }) {
               return (
                 <section key={m} aria-label={MEAL_LABELS[m]} className="min-w-0 rounded-xl border border-white/10 bg-white/[0.02] p-3">
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-semibold  text-white/75">{MEAL_LABELS[m]}</h3>
+                    <h3 className="text-xs font-medium  text-ink-2">{MEAL_LABELS[m]}</h3>
                     <div className="flex items-center gap-2">
-                      <span className="num text-xs text-white/75">{list.length ? `${n1(sub.kcal)} kcal` : ""}</span>
+                      <span className="num text-xs text-ink-2">{list.length ? `${n1(sub.kcal)} kcal` : ""}</span>
                       <button type="button" className="btn-text !min-h-9 !text-neon-300 hover:!text-neon-200" onClick={() => addTo(m)} aria-label={`Add food to ${MEAL_LABELS[m]}`}>
                         + Add
                       </button>
                     </div>
                   </div>
                   {list.length > 0 && (
-                    <p className="num mb-2 text-[11px] text-white/65">
+                    <p className="num mb-2 text-[11px] text-ink-2">
                       P {n1(sub.protein_g)} g · C {n1(sub.carbs_g)} g · F {n1(sub.fat_g)} g
                     </p>
                   )}
                   {list.length === 0 ? (
-                    <p className="py-2 text-xs text-white/60">Nothing logged.</p>
+                    <p className="py-2 text-xs text-ink-3">Nothing logged.</p>
                   ) : (
                     <ul className="space-y-1.5">
                       {list.map((r) => (
@@ -367,7 +367,7 @@ export function NutritionView({ userId }: { userId: string }) {
                           ) : (
                             <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                               <button
-                                className="btn-text !min-h-8 !px-1 !text-white/85 underline decoration-dotted underline-offset-4 hover:!text-white"
+                                className="btn-text !min-h-8 !px-1 !text-ink underline decoration-dotted underline-offset-4 hover:!text-white"
                                 title="Edit amount"
                                 onClick={() => {
                                   setEditId(r.id);
@@ -376,8 +376,8 @@ export function NutritionView({ userId }: { userId: string }) {
                               >
                                 {n1(r.grams)} g
                               </button>
-                              <span className="num text-xs font-semibold">{n1(r.kcal)} kcal</span>
-                              <span className="num text-[11px] text-white/65">P {n1(r.protein_g)} · C {n1(r.carbs_g)} · F {n1(r.fat_g)}</span>
+                              <span className="num text-xs font-medium">{n1(r.kcal)} kcal</span>
+                              <span className="num text-[11px] text-ink-2">P {n1(r.protein_g)} · C {n1(r.carbs_g)} · F {n1(r.fat_g)}</span>
                               <button className="btn-text ml-auto" onClick={() => del.mutate(r.id)}>Delete</button>
                             </div>
                           )}
@@ -389,11 +389,11 @@ export function NutritionView({ userId }: { userId: string }) {
               );
             })}
           </div>
-          {rows.length === 0 && !meals.isLoading && <p className="mt-3 text-sm text-white/65">Nothing logged for this day yet.</p>}
+          {rows.length === 0 && !meals.isLoading && <p className="mt-3 text-sm text-ink-2">Nothing logged for this day yet.</p>}
         </Card>
 
         <Card title="Meal photos" className="lg:col-span-2">
-          <p className="mb-3 text-xs text-white/65">Photos are stored privately for you. They are not analyzed. JPEG, PNG, WebP or HEIC.</p>
+          <p className="mb-3 text-xs text-ink-2">Photos are stored privately for you. They are not analyzed. JPEG, PNG, WebP or HEIC.</p>
           <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_14rem]">
             <label className="label">
               Photo
@@ -401,7 +401,7 @@ export function NutritionView({ userId }: { userId: string }) {
                 key={fileKey}
                 type="file"
                 accept="image/jpeg,image/png,image/webp,image/heic"
-                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neon-400 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-on-neon hover:file:bg-neon-300"
+                className="input mt-1 cursor-pointer !p-1.5 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-neon-400 file:px-3 file:py-2 file:text-sm file:font-medium file:text-on-neon hover:file:bg-neon-300"
                 disabled={upload.isPending}
                 onChange={(e) => {
                   const file = e.target.files?.[0];
@@ -421,7 +421,7 @@ export function NutritionView({ userId }: { userId: string }) {
               </select>
             </label>
           </div>
-          {upload.isPending && <p className="mt-2 text-xs text-white/65">Uploading…</p>}
+          {upload.isPending && <p className="mt-2 text-xs text-ink-2">Uploading…</p>}
           {photoErr && <p className="mt-1 text-xs text-red-300">{photoErr}</p>}
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
             {(photos.data ?? []).map((p) => (
@@ -430,9 +430,9 @@ export function NutritionView({ userId }: { userId: string }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={p.url} alt={p.caption ?? "Meal photo"} className="aspect-[4/3] w-full object-cover" loading="lazy" />
                 ) : (
-                  <div className="flex aspect-[4/3] items-center justify-center text-xs text-white/65">Unavailable</div>
+                  <div className="flex aspect-[4/3] items-center justify-center text-xs text-ink-2">Unavailable</div>
                 )}
-                <figcaption className="flex items-center justify-between gap-2 px-2 py-0.5 text-xs text-white/75">
+                <figcaption className="flex items-center justify-between gap-2 px-2 py-0.5 text-xs text-ink-2">
                   <span className="min-w-0 truncate">{p.meal_type ? MEAL_LABELS[p.meal_type] : "Photo"}{p.caption ? ` · ${p.caption}` : ""}</span>
                   <button className="btn-text shrink-0" onClick={() => delPhoto.mutate(p)}>Delete</button>
                 </figcaption>
