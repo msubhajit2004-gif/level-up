@@ -82,7 +82,7 @@ export function LevelSwitch({ className = "" }: { className?: string }) {
       aria-label={label}
       title={label}
       onClick={() => setOverride(m)}
-      className={`flex h-8 w-8 items-center justify-center rounded-md transition-colors ${mode === m ? "bg-neon-400 text-on-neon" : "text-ink-3 hover:bg-white/10 hover:text-white"}`}
+      className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${mode === m ? "bg-neon-400 text-on-neon" : "text-ink-3 hover:bg-white/10 hover:text-white"}`}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
         <path d={d} />

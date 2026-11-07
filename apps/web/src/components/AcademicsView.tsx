@@ -22,14 +22,14 @@ export function AcademicsView({ userId }: { userId: string }) {
   return (
     <>
       <PageTitle title="Academics" subtitle="Focus sessions earn XP." />
-      <div className="mb-4 grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-white/[0.03] p-1 sm:inline-grid sm:grid-cols-[repeat(4,7rem)]" role="tablist" aria-label="Academics sections">
+      <div className="mb-4 grid grid-cols-4 border-b border-white/10 sm:inline-grid sm:grid-cols-[repeat(4,7rem)]" role="tablist" aria-label="Academics sections">
         {TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`min-h-11 rounded-xl px-2 text-sm font-medium transition ${tab === t.id ? "bg-neon-400/10 text-neon-200 shadow-[inset_0_-2px_0_0_rgb(var(--neon-400))]" : "text-ink-2 hover:bg-white/10"}`}
+            className={`-mb-px min-h-11 border-b-2 px-2 text-sm font-medium transition-colors ${tab === t.id ? "border-neon-400 text-ink" : "border-transparent text-ink-2 hover:text-ink"}`}
           >
             {t.label}
           </button>

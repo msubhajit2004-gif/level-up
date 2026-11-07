@@ -79,9 +79,9 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
       title="Contribution graph"
       action={
         <div className="flex items-center gap-1" role="group" aria-label="Year">
-          <button type="button" className="btn-ghost !min-h-9 !px-3" aria-label="Previous year" disabled={year <= firstYear} onClick={() => setYear((y) => y - 1)}>‹</button>
+          <button type="button" className="btn-ghost !min-h-10 !min-w-10 !px-3" aria-label="Previous year" disabled={year <= firstYear} onClick={() => setYear((y) => y - 1)}>‹</button>
           <span className="num min-w-12 text-center text-sm font-medium" aria-live="polite">{year}</span>
-          <button type="button" className="btn-ghost !min-h-9 !px-3" aria-label="Next year" disabled={year >= currentYear} onClick={() => setYear((y) => y + 1)}>›</button>
+          <button type="button" className="btn-ghost !min-h-10 !min-w-10 !px-3" aria-label="Next year" disabled={year >= currentYear} onClick={() => setYear((y) => y + 1)}>›</button>
         </div>
       }
     >

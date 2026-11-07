@@ -94,7 +94,7 @@ body {
     @apply min-h-11 w-full min-w-0 rounded-lg border border-white/10 bg-[#0b0c0d] px-3.5 py-2.5 text-base text-[#e9e6dd] outline-none transition-colors placeholder:text-white/45 focus:border-neon-400/70 focus:ring-2 focus:ring-neon-400/25 sm:min-h-10 sm:text-sm;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-neon-400 px-4 py-2.5 text-sm font-semibold text-on-neon shadow-hi transition-colors hover:bg-neon-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-neon-400 px-4 py-2.5 text-sm font-medium text-on-neon shadow-hi transition-colors hover:bg-neon-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
   }
   .btn-ghost {
     @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-white/10 bg-[#222526] px-3.5 py-2 text-sm text-[#e9e6dd] transition-colors hover:bg-[#2a2d2e] disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
