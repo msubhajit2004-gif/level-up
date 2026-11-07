@@ -75,7 +75,7 @@ export function ProgressView({ userId }: { userId: string }) {
         <Card title="Activity streak">
           {activity.isLoading ? <p className="text-sm text-ink-3">Loading…</p> : activity.error ? <p className="text-sm text-red-300">Could not load activity.</p> : (
             <>
-              <p className="num text-5xl font-medium leading-none text-neon-300">{streak}</p>
+              <p className="display num text-7xl text-neon-400">{streak}</p>
               <p className="mt-2 text-xs text-ink-2">{streak === 1 ? "day" : "days"} in a row with something logged{days.length > 0 && streak >= days.length ? ` (the last ${days.length} days)` : ""}</p>
             </>
           )}
@@ -89,7 +89,7 @@ export function ProgressView({ userId }: { userId: string }) {
               ["Focus min", w.current.focus_minutes, w.previous.focus_minutes],
             ] as const).map(([label, cur, prev]) => (
               <div key={label}>
-                <p className="num text-3xl font-medium leading-tight">{cur.toLocaleString()}</p>
+                <p className="display num text-5xl">{cur.toLocaleString()}</p>
                 <p className="text-xs font-medium text-ink-2">{label}</p>
                 <Delta cur={cur} prev={prev} hasPrev={w.hasPrevious} />
               </div>
@@ -109,7 +109,7 @@ export function ProgressView({ userId }: { userId: string }) {
               const done = c.progress >= c.target;
               const ready = done && !c.claimed;
               return (
-                <div key={c.key} className={`flex flex-col rounded-xl border p-4 ${ready ? "border-emerald-400/50 bg-emerald-400/[0.07]" : c.claimed ? "border-white/10 bg-black/10 opacity-80" : "border-white/10 bg-black/20"}`}>
+                <div key={c.key} className={`flex flex-col rounded-xl border p-4 ${ready ? "border-neon-400/50 bg-neon-400/[0.06]" : c.claimed ? "border-white/10 bg-black/10 opacity-80" : "border-white/10 bg-black/20"}`}>
                   <h3 className="text-sm font-medium">{c.title}</h3>
                   <p className="mb-3 text-xs text-ink-2">{c.description}</p>
                   <div className="mt-auto">
