@@ -45,7 +45,7 @@ function Icon({ name, className = "h-5 w-5" }: { name: string; className?: strin
 function Logo({ className = "text-xl" }: { className?: string }) {
   const { mode } = useLevelMode();
   return (
-    <Link href="/dashboard" className={`${className} font-medium tracking-tight`}>
+    <Link href="/dashboard" className={`${className} display`}>
       LEVEL <span className="text-neon-400">{mode === "down" ? "DOWN" : "UP"}</span>
     </Link>
   );
@@ -220,7 +220,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
                 href={n.href}
                 aria-current={active(n.href) ? "page" : undefined}
                 className={`flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
-                  active(n.href) ? "bg-neon-400 text-on-neon" : "text-ink-2 hover:text-white"
+                  active(n.href) ? "bg-[#222526] text-neon-400" : "text-ink-2 hover:text-white"
                 }`}
               >
                 <Icon name={n.icon} className="h-[18px] w-[18px]" />
@@ -235,7 +235,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
               aria-haspopup="dialog"
               aria-expanded={moreOpen}
               className={`flex min-h-12 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-[11px] font-medium transition-colors ${
-                onMoreRoute ? "bg-neon-400 text-on-neon" : "text-ink-2 hover:text-white"
+                onMoreRoute ? "bg-[#222526] text-neon-400" : "text-ink-2 hover:text-white"
               }`}
             >
               <Icon name="more" className="h-[18px] w-[18px]" />

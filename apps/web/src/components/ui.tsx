@@ -6,7 +6,7 @@ import { fxSlug } from "@/lib/textFx";
 /** The one card used on every page. Kept as <section> + <h2> so it is a labelled landmark region for screen readers. */
 export function Card({ title, children, className = "", action }: { title: string; children: ReactNode; className?: string; action?: ReactNode }) {
   return (
-    <section className={`glass animate-fade-up min-w-0 p-4 sm:p-5 ${className}`}>
+    <section className={`glass animate-fade-up min-w-0 pb-1 pt-4 sm:pt-5 ${className}`}>
       <div className="mb-3 flex min-h-6 items-center justify-between gap-3">
         <FxText as="h2" fx={`card.${fxSlug(title)}`} label={`Card heading: ${title}`} perPage className="text-xs font-medium text-ink-2">
           {title}
@@ -21,7 +21,7 @@ export function Card({ title, children, className = "", action }: { title: strin
 /** A "Manage / Open" style link shown in a card's header. */
 export function CardLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="link -m-1 p-1 text-xs font-medium">
+    <Link href={href} className="link -my-2 inline-flex min-h-9 items-center px-1 text-xs font-medium">
       {children}
     </Link>
   );

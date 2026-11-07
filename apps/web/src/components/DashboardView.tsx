@@ -139,9 +139,9 @@ export function DashboardView({ userId }: { userId: string }) {
         </Link>
       </header>
 
-      <div className="grid gap-3 lg:grid-cols-3">
+      <div className="grid gap-x-8 gap-y-6 lg:grid-cols-3">
         {/* The moment: a scoreboard strip. The level is the biggest thing on the screen; XP is a row of lit segments. */}
-        <section className="animate-fade-up border-y border-white/[0.12] py-5 sm:py-6 lg:col-span-2" aria-label="Profile and life level">
+        <section className="animate-fade-up border-t border-white/[0.12] pb-2 pt-5 sm:pt-6 lg:col-span-2" aria-label="Profile and life level">
           <div className="flex items-end justify-between gap-4">
             <div className="min-w-0">
               <FxText as="h2" fx="dashboard.lifeLevel" label="Life level label" className="text-xs font-medium text-ink-2">Life level</FxText>
@@ -200,11 +200,11 @@ export function DashboardView({ userId }: { userId: string }) {
         </Card>
       </div>
 
-      <div className="mt-3">
+      <div className="mt-6">
         <ContributionGraph userId={userId} today={data.today} />
       </div>
 
-      <div className={`mt-3 grid gap-3 sm:grid-cols-2 ${hasNoGoon ? "lg:grid-cols-3" : ""}`}>
+      <div className={`mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 ${hasNoGoon ? "lg:grid-cols-3" : ""}`}>
         <Card title="Body level" action={<CardLink href="/body-vision">Body Vision</CardLink>}>
           {body ? (
             <>
@@ -253,7 +253,7 @@ export function DashboardView({ userId }: { userId: string }) {
         </Card>
       </div>
 
-      <div className="mt-3 grid gap-3 lg:grid-cols-3">
+      <div className="mt-6 grid gap-x-8 gap-y-6 lg:grid-cols-3">
         <Card title="Today's habits" className="lg:col-span-2" action={<CardLink href="/habits">Manage</CardLink>}>
           {data.habits.length === 0 ? (
             <p className="text-sm text-ink-2">
@@ -311,7 +311,7 @@ export function DashboardView({ userId }: { userId: string }) {
         </Card>
       </div>
 
-      <div className="mt-3 grid gap-3 md:grid-cols-2">
+      <div className="mt-6 grid gap-x-8 gap-y-6 md:grid-cols-2">
         <div className="md:col-span-2">
           <TodayRings userId={userId} today={data.today} kcal={n.kcal} kcalGoal={kcalGoal} proteinG={n.protein_g} />
         </div>
@@ -360,7 +360,7 @@ export function DashboardView({ userId }: { userId: string }) {
                   )}
                 </p>
               </div>
-              <div className="mt-3">
+              <div className="mt-6">
                 <LineChart points={weightPoints} unit="kg" height={92} target={goalKg} targetLabel={goalKg != null ? `Goal ${fmtNum(goalKg, 1)}` : undefined} />
               </div>
             </>
@@ -372,12 +372,12 @@ export function DashboardView({ userId }: { userId: string }) {
         </Card>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <TodayStrip userId={userId} />
       </div>
 
       {/* Weekly steps as capsule bars, like the reference's weekly chart: the fill is the share of the goal reached. */}
-      <Card title="Last 7 days of steps" className="mt-3" action={<span className="meta text-ink-2">{weekTotal.toLocaleString()} total · goal hit {goalDays}/7 days</span>}>
+      <Card title="Last 7 days of steps" className="mt-6" action={<span className="meta text-ink-2">{weekTotal.toLocaleString()} total · goal hit {goalDays}/7 days</span>}>
         <div className="flex items-end justify-between gap-2 sm:gap-4">
           {data.weekSteps.map((d) => {
             const isToday = d.day === data.today;
