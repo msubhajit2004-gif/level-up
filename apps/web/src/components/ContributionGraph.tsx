@@ -135,7 +135,7 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
                         onFocus={() => setHover(cell.day)}
                         onBlur={() => setHover(null)}
                         onClick={() => setSelected(isSel ? null : cell.day)}
-                        className={`cg-${contribLevel(n)} aspect-square w-full rounded-[3px] transition-shadow hover:ring-2 hover:ring-white/70 ${
+                        className={`cg-${contribLevel(n)} relative aspect-square w-full rounded-[3px] before:absolute before:-inset-2 before:content-[''] transition-shadow hover:ring-2 hover:ring-white/70 ${
                           isSel ? "ring-2 ring-white" : cell.day === today ? "outline outline-1 outline-offset-1 outline-white/80" : ""
                         } ${isLoading ? "animate-pulse" : ""}`}
                       />

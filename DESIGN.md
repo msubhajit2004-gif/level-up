@@ -19,7 +19,7 @@ Gym-scoreboard look: floor-black surfaces, chalk text, one lamp-amber accent. So
 
 ## Constraints
 - `Card` derives its FxText key from its title; do not rename titles.
-- Graph cells (10px) are visual only, not tappable.
+- Graph cells draw at about 10px, but each button extends 8px on every side through `before:-inset-2`, giving a hit area of about 25px. Don't remove that pseudo-element.
 
 ## Interaction
 - Tap target: at least 36px (`min-h-9`); extend the hit area, not the visible size.
