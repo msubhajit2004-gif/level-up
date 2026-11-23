@@ -45,7 +45,7 @@ function Icon({ name, className = "h-5 w-5" }: { name: string; className?: strin
 function Logo({ className = "text-xl" }: { className?: string }) {
   const { mode } = useLevelMode();
   return (
-    <Link href="/dashboard" className={`${className} display`}>
+    <Link href="/dashboard" className={`${className} display inline-flex min-h-9 items-center gap-[0.25em]`}>
       LEVEL <span className="text-neon-400">{mode === "down" ? "DOWN" : "UP"}</span>
     </Link>
   );

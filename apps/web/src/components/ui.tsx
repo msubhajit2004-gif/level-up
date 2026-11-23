@@ -86,6 +86,12 @@ export function MiniStat({ label, value, hint }: { label: string; value: ReactNo
   );
 }
 
-export function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-center text-sm text-ink-2">{children}</p>;
+/** Empty state: one plain sentence and, when the page has one, a single primary action. */
+export function Empty({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="rounded-lg border border-dashed border-white/10 px-3 py-4 text-center">
+      <p className="text-sm text-ink-2">{children}</p>
+      {action && <div className="mt-3 flex justify-center">{action}</div>}
+    </div>
+  );
 }

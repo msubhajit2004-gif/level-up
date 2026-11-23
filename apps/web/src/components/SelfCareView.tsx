@@ -119,7 +119,7 @@ export function SelfCareView({ userId }: { userId: string }) {
                           successLabel={null}
                           errorLabel={null}
                           announce={{ pending: "Saving", success: done ? "Undone" : "Marked done today", error: "Could not save, try again" }}
-                          className="h-6 w-6 shrink-0"
+                          className="-mx-1.5 flex h-9 w-9 shrink-0 items-center justify-center"
                           onClick={() => toggle.mutateAsync({ id: i.id, done: !done })}
                         >
                           <span className={`flex h-5 w-5 items-center justify-center rounded border text-xs ${done ? "border-neon-400 bg-neon-400 text-on-neon" : "border-white/40"}`}>
@@ -131,7 +131,7 @@ export function SelfCareView({ userId }: { userId: string }) {
                           <span className="block text-xs text-ink-3">{CARE_INTERVALS.find((x) => x.days === i.every_days)?.label ?? `Every ${i.every_days} days`} · {TIME_LABEL[i.time_of_day]}{i.notes ? ` · ${i.notes}` : ""}</span>
                         </span>
                         <span className={`text-xs ${chip.c}`}>{chip.t}</span>
-                        <button className="text-xs text-ink-3 hover:text-red-300" onClick={() => remove.mutate(i.id)}>Remove</button>
+                        <button className="inline-flex min-h-9 items-center px-1 text-xs text-ink-3 hover:text-red-300" onClick={() => remove.mutate(i.id)}>Remove</button>
                       </li>
                     );
                   })}

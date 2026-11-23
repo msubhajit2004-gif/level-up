@@ -219,7 +219,7 @@ export function NutritionView({ userId }: { userId: string }) {
                   type="button"
                   aria-pressed={category === c.name}
                   onClick={() => setCategory(category === c.name ? null : c.name)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-ink-2 hover:border-neon-400"}`}
+                  className={`inline-flex min-h-9 items-center rounded-lg border px-3 text-xs font-medium transition ${category === c.name ? "border-neon-400 bg-neon-500/20 text-white" : "border-white/10 bg-black/20 text-ink-2 hover:border-neon-400"}`}
                 >
                   {c.name} <span className="text-ink-3">{c.count}</span>
                 </button>
