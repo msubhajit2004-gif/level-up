@@ -367,7 +367,7 @@ export function NutritionView({ userId }: { userId: string }) {
                           ) : (
                             <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                               <button
-                                className="btn-text !min-h-8 !px-1 !text-ink underline decoration-dotted underline-offset-4 hover:!text-white"
+                                className="btn-text !min-h-9 !min-w-9 !px-1 !text-ink underline decoration-dotted underline-offset-4 hover:!text-white"
                                 title="Edit amount"
                                 onClick={() => {
                                   setEditId(r.id);

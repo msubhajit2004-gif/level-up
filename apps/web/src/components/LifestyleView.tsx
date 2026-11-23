@@ -306,9 +306,9 @@ export function LifestyleView({ userId }: { userId: string }) {
                   <ul className="space-y-1">
                     {r.steps.map((s) => (
                       <li key={s.id} className="flex min-h-11 items-center gap-3 text-sm">
-                        <span className="-mx-2 flex h-9 w-9 shrink-0 items-center justify-center">
+                        <label className="-mx-2 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center">
                           <input type="checkbox" className="h-5 w-5 cursor-pointer accent-neon-500" aria-label={s.title} checked={routines.data!.checked.has(s.id)} onChange={(e) => check.mutate({ stepId: s.id, checked: e.target.checked })} />
-                        </span>
+                        </label>
                         <span className={`min-w-0 flex-1 ${routines.data!.checked.has(s.id) ? "text-ink-2 line-through decoration-white/30" : ""}`}>{s.title}</span>
                         <button className="btn-text" onClick={() => removeStep.mutate(s.id)}>Remove</button>
                       </li>

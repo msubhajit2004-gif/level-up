@@ -23,7 +23,8 @@ Gym-scoreboard look: floor-black surfaces, chalk text, one lamp-amber accent. So
 
 ## Interaction
 - Tap target: at least 36px (`min-h-9`); extend the hit area, not the visible size.
-- Hover: text moves `ink-2` to `ink`; rows and ghost buttons step up one surface; no motion. Primary button goes `neon-400` to `neon-300`.
+- Hover: sidebar links go from `ink-2` to white on a `white/[0.07]` surface; ghost buttons step to `#2a2d2e`; text buttons get a `white/5` surface; destructive text buttons go to `red-300`. Primary button goes `neon-400` to `neon-300`. No motion.
+- Tap targets: a checkbox's visible box can stay 20px if its `<label>` wrapper is 36px.
 - Focus: amber ring, never removed.
 - Reduced motion: animations and transitions collapse to ~0.
 
