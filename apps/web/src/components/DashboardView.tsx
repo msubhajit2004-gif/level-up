@@ -200,6 +200,47 @@ export function DashboardView({ userId }: { userId: string }) {
         </Card>
       </div>
 
+      {/* The four things you check every day stay up top; everything else is one tap away. */}
+      <div className="mt-6 grid gap-x-8 gap-y-6 lg:grid-cols-3">
+        <Card title="Today's habits" className="lg:col-span-2" action={<CardLink href="/habits">Manage</CardLink>}>
+          {data.habits.length === 0 ? (
+            <p className="text-sm text-ink-2">
+              No habits yet. <Link href="/habits" className="link">Add your first habit</Link>.
+            </p>
+          ) : (
+            <>
+              <HabitList habits={data.habits} columns />
+            </>
+          )}
+        </Card>
+
+        <Card title="Today's steps">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="num display text-5xl">{data.todaySteps?.toLocaleString() ?? "—"}</p>
+            <p className="meta text-ink-2">
+              {data.todaySteps == null ? "Nothing logged today" : `${Math.round(prog * 100)}% of`} {stepGoal.toLocaleString()} goal
+            </p>
+          </div>
+          <div className="mt-2">
+            <ProgressBar value={prog} label="Progress to daily step goal" />
+          </div>
+          {data.todayStepsSource === "health_connect" ? (
+            <p className="mt-3 text-xs text-ink-2">Synced from Health Connect on your phone.</p>
+          ) : (
+            <NumberForm label="Log steps" placeholder="Steps today" min={0} max={200000} busy={stepsMut.isPending} onSubmit={(v) => stepsMut.mutate({ n: v, day: data.today })} />
+          )}
+          <details className="mt-3 text-sm">
+            <summary className="link cursor-pointer py-1 text-xs">Change daily step goal</summary>
+            <NumberForm label="Set goal" placeholder="Daily step goal" min={1000} max={100000} busy={goalMut.isPending} onSubmit={(v) => goalMut.mutate(v)} />
+          </details>
+        </Card>
+      </div>
+
+      <details className="group mt-6 border-t border-white/[0.12]">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm text-ink-2 hover:text-ink [&::-webkit-details-marker]:hidden">
+          <span>More today</span>
+          <span aria-hidden="true" className="text-ink-3 transition-transform group-open:rotate-180">⌄</span>
+        </summary>
       <div className="mt-6">
         <ContributionGraph userId={userId} today={data.today} />
       </div>
@@ -230,42 +271,9 @@ export function DashboardView({ userId }: { userId: string }) {
         </Card>
 
         <NoGoonCard habits={data.habits} />
-
-        <Card title="Today's steps" className={hasNoGoon ? "sm:col-span-2 lg:col-span-1" : ""}>
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="num display text-5xl">{data.todaySteps?.toLocaleString() ?? "—"}</p>
-            <p className="meta text-ink-2">
-              {data.todaySteps == null ? "Nothing logged today" : `${Math.round(prog * 100)}% of`} {stepGoal.toLocaleString()} goal
-            </p>
-          </div>
-          <div className="mt-2">
-            <ProgressBar value={prog} label="Progress to daily step goal" />
-          </div>
-          {data.todayStepsSource === "health_connect" ? (
-            <p className="mt-3 text-xs text-ink-2">Synced from Health Connect on your phone.</p>
-          ) : (
-            <NumberForm label="Log steps" placeholder="Steps today" min={0} max={200000} busy={stepsMut.isPending} onSubmit={(v) => stepsMut.mutate({ n: v, day: data.today })} />
-          )}
-          <details className="mt-3 text-sm">
-            <summary className="link cursor-pointer py-1 text-xs">Change daily step goal</summary>
-            <NumberForm label="Set goal" placeholder="Daily step goal" min={1000} max={100000} busy={goalMut.isPending} onSubmit={(v) => goalMut.mutate(v)} />
-          </details>
-        </Card>
       </div>
 
       <div className="mt-6 grid gap-x-8 gap-y-6 lg:grid-cols-3">
-        <Card title="Today's habits" className="lg:col-span-2" action={<CardLink href="/habits">Manage</CardLink>}>
-          {data.habits.length === 0 ? (
-            <p className="text-sm text-ink-2">
-              No habits yet. <Link href="/habits" className="link">Add your first habit</Link>.
-            </p>
-          ) : (
-            <>
-              <HabitList habits={data.habits} columns />
-            </>
-          )}
-        </Card>
-
         <Card title="Goals" action={<CardLink href="/goals">Manage</CardLink>}>
           <div className="flex gap-6">
             <div>
@@ -388,7 +396,7 @@ export function DashboardView({ userId }: { userId: string }) {
                 <span className={`meta ${isToday ? "text-ink" : "text-ink-2"}`}>
                   {d.steps ? `${(d.steps / 1000).toFixed(1)}k` : "–"}
                 </span>
-                <div className="relative h-24 w-full max-w-10 overflow-hidden bg-[#2a2d2e] sm:h-28">
+                <div className={`relative h-24 w-full max-w-10 overflow-hidden bg-[#2a2d2e] sm:h-28 ${isToday ? "outline outline-1 outline-offset-2 outline-white/70" : ""}`}>
                   <div
                     className={`absolute inset-x-0 bottom-0 transition-[height] duration-300 ease-out ${hit ? "bg-neon-400" : "bg-white/25"}`}
                     style={{ height: `${d.steps ? Math.max(pct, 8) : 0}%` }}
@@ -405,6 +413,7 @@ export function DashboardView({ userId }: { userId: string }) {
         </p>
         {data.weekSteps.every((d) => d.steps === 0) && <Empty>No steps logged this week.</Empty>}
       </Card>
+      </details>
     </>
   );
 }

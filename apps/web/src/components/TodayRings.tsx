@@ -92,7 +92,7 @@ export function TodayRings({ userId, today, kcal, kcalGoal, proteinG, title = "T
   return (
     <Card title={title} action={<span className="text-xs text-ink-3">Goals for the day</span>}>
       <ActivityRings footer={hint} rings={rings} />
-      <p className="mt-4 text-xs text-ink-3">Protein goal is saved in this browser only. Calories and water goals come from your account.</p>
+      <p className="mt-4 text-xs text-ink-3">Protein goal is saved on this device only.</p>
     </Card>
   );
 }

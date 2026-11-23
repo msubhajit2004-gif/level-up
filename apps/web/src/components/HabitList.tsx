@@ -14,6 +14,10 @@ export function StreakChip({ streak }: { streak: number }) {
   );
 }
 
+const MILESTONES = [7, 14, 21, 30, 50, 100];
+/** On the dashboard a streak shows only when it is at risk (3+ days, not done today) or sits on a milestone. */
+const showStreak = (streak: number, doneToday: boolean) => (!doneToday && streak >= 3) || MILESTONES.includes(streak);
+
 /** Today's habits with a completion toggle. Shared by the dashboard and the habits page. */
 export function HabitList({ habits, onArchive, columns = false }: { habits: HabitStatus[]; onArchive?: (id: string) => void; columns?: boolean }) {
   const toggle = useHabitToggle();
@@ -44,7 +48,7 @@ export function HabitList({ habits, onArchive, columns = false }: { habits: Habi
           </ParticleButton>
           <span className={`min-w-0 flex-1 line-clamp-2 break-words text-sm ${doneToday ? "text-ink-2 line-through decoration-white/30" : "font-medium"}`}>{habit.title}</span>
           <div className="flex shrink-0 items-center gap-3 max-sm:basis-full max-sm:pl-12">
-            <StreakChip streak={streak} />
+            {(!columns || showStreak(streak, doneToday)) && <StreakChip streak={streak} />}
             {onArchive && (
               <button type="button" onClick={() => onArchive(habit.id)} className="btn-text">
                 Archive

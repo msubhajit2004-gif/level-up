@@ -163,7 +163,7 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
               {dayFacts(shownDay).length > 0 && <p className="num mt-0.5 text-xs text-ink-2">{dayFacts(shownDay).join(" · ")}</p>}
             </>
           ) : (
-            <span className="text-ink-2">{isLoading ? "Loading your activity…" : "Hover, tap or use the arrow keys to see what you did on any day."}</span>
+            <span className="text-ink-2">{isLoading ? "Loading your activity…" : "Tap or hover a day for details."}</span>
           )}
         </div>
         <div className="meta flex items-center gap-1.5 text-ink-3" aria-hidden="true">
@@ -174,7 +174,7 @@ export function ContributionGraph({ userId, today }: { userId: string; today: st
           More
         </div>
       </div>
-      <p className="mt-3 text-xs text-ink-3">One contribution for each tracked area you logged in a day: habits, workouts, focus, meals, water, sleep or mood. Only what you actually recorded is counted.</p>
+      <p className="mt-3 text-xs text-ink-3">Each area you log in a day counts once: habits, workouts, focus, meals, water, sleep or mood.</p>
     </Card>
   );
 }
