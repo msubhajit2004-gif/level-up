@@ -106,7 +106,7 @@ export function SelfCareView({ userId }: { userId: string }) {
                   {list.map((i) => {
                     const done = doneToday.data?.has(i.id) ?? false;
                     const st = careStatus(i, last.data?.get(i.id) ?? null, today);
-                    const chip = st.state === "done_today" ? { t: "Done today", c: "text-emerald-300" } : st.state === "never" ? { t: "Not done yet", c: "text-ink-2" } : st.state === "due" ? { t: "Due", c: "text-amber-300" } : { t: `In ${st.dueInDays} day${st.dueInDays === 1 ? "" : "s"}`, c: "text-ink-3" };
+                    const chip = st.state === "done_today" ? { t: "Done today", c: "text-neon-400" } : st.state === "never" ? { t: "Not done yet", c: "text-ink-2" } : st.state === "due" ? { t: "Due", c: "text-amber-300" } : { t: `In ${st.dueInDays} day${st.dueInDays === 1 ? "" : "s"}`, c: "text-ink-3" };
                     return (
                       <li key={i.id} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-3 py-2 text-sm">
                         <ParticleButton

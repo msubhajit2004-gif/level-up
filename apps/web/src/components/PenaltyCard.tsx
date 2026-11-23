@@ -13,10 +13,8 @@ export function PenaltyCard({ userId }: { userId: string }) {
   if (isError) {
     return (
       <Card title="Penalty points">
-        <p className="text-sm text-ink-2">The streak engine is not running, so penalties are not tracked right now.</p>
-        <p className="mt-1 text-xs text-ink-3">
-          Start it with <code className="rounded bg-white/10 px-1">npm run streak</code>. Your habits, goals and XP are not affected.
-        </p>
+        <p className="text-sm text-ink-2">Penalty points are paused right now and will update when they're back.</p>
+        <p className="mt-1 text-xs text-ink-3">Your habits, goals and XP are not affected.</p>
       </Card>
     );
   }
