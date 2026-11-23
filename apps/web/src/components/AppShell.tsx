@@ -166,7 +166,7 @@ export function AppShell({ userId, children }: { userId: string; children: React
               key={n.href}
               href={n.href}
               aria-current={active(n.href) ? "page" : undefined}
-              className={`relative flex items-center gap-2.5 rounded-lg border px-3 py-1.5 text-sm transition-colors ${
+              className={`relative flex min-h-9 items-center gap-2.5 rounded-lg border px-3 py-1.5 text-sm transition-colors ${
                 active(n.href)
                   ? "border-white/10 bg-[#222526] text-white shadow-hi before:absolute before:inset-y-2 before:-left-px before:w-0.5 before:rounded-full before:bg-neon-400"
                   : "border-transparent text-ink-2 hover:bg-white/[0.07] hover:text-white"
