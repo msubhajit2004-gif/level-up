@@ -22,3 +22,4 @@ export * from "./body-api";
 export * from "./academics-api";
 export * from "./lifestyle-api";
 export * from "./gamification-api";
+export * from "./streak-engine";

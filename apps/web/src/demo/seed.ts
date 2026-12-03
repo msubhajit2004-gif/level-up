@@ -7,6 +7,69 @@ import { refreshAchievements } from "./rpc";
 import { awardXp } from "./xp";
 import { at, localDay, mondayOf, mulberry32, uuid, type Row } from "./util";
 
+export async function seedFreshUser(userId: string, displayName: string, now: Date = new Date()): Promise<UserDb> {
+  const tz = deviceTimeZone() || "UTC";
+  const db = emptyDb();
+  const env: Env = { userId, db, now: () => now };
+  const T = localDay(now, tz);
+  const add = (table: string, row: Row) => (rows(env, table).push(row), row);
+
+  // 1. Profile: Fresh user with Level 1, 0 XP
+  add("profiles", {
+    id: userId,
+    display_name: displayName,
+    daily_step_goal: 8000,
+    daily_calorie_goal: 2200,
+    daily_water_goal_ml: 2500,
+    height_cm: 178,
+    sex: "male",
+    birth_year: Number(T.slice(0, 4)) - 25,
+    activity_level: "moderate",
+    timezone: tz,
+    health_synced_at: null,
+    created_at: now.toISOString(),
+    updated_at: now.toISOString(),
+  });
+
+  // 2. Starter habits with 0 completions - uncompleted and ready to do
+  const STARTER_HABITS = [
+    "Morning workout",
+    "Read 20 pages",
+    "Drink 2.5 L of water",
+    "Meditate 10 minutes",
+    "Deep study block",
+    "Journal before bed",
+  ];
+  STARTER_HABITS.forEach((title) => {
+    add("habits", {
+      id: uuid(),
+      user_id: userId,
+      title,
+      created_at: now.toISOString(),
+      archived_at: null,
+    });
+  });
+
+  // 3. Starter goals (open and uncompleted)
+  const STARTER_GOALS: [string, number | null][] = [
+    ["Run a 5K", 30],
+    ["Read 12 books this year", 120],
+    ["Complete first 30-day streak", 30],
+  ];
+  STARTER_GOALS.forEach(([title, inDays]) => {
+    add("goals", {
+      id: uuid(),
+      user_id: userId,
+      title,
+      target_date: inDays == null ? null : addDays(T, inDays),
+      completed_at: null,
+      created_at: now.toISOString(),
+    });
+  });
+
+  return db;
+}
+
 /**
  * Sample data for the preview. Everything is relative to "today" in the browser's timezone and generated from a fixed seed, so
  * it looks the same every time and always ends today. XP, streaks, milestones and badges are produced by the SAME rules the

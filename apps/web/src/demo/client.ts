@@ -2,8 +2,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { DemoQuery } from "./engine";
 import { callRpc } from "./rpc";
 import { createDemoStorage } from "./storage";
-import { seedUser } from "./seed";
-import { type DemoUser, getDb, getSessionUserId, loadUsers, newUserId, putDb, saveUsers, setSession, flush } from "./db";
+import { seedUser, seedFreshUser } from "./seed";
+import { type DemoUser, getDb, getSessionUserId, loadUsers, newUserId, putDb, saveUsers, setSession, flush, resetAllDemoData } from "./db";
 import type { Env } from "./env";
 import { rows } from "./env";
 
@@ -34,6 +34,40 @@ async function createAccount(email: string, password: string, displayName: strin
 /** Creates the sample account on first use so "Use the sample account" always works. */
 export async function ensureSampleAccount(): Promise<DemoUser> {
   return loadUsers().find((u) => u.email === DEMO_EMAIL) ?? (await createAccount(DEMO_EMAIL, DEMO_PASSWORD, "Alex"));
+}
+
+/** Resets demo data to a clean slate: 0 XP, Level 1, uncompleted habits, 0 steps. */
+export async function resetToFreshAccount(displayName: string = "You"): Promise<void> {
+  resetAllDemoData();
+  const user: DemoUser = {
+    id: newUserId(),
+    email: DEMO_EMAIL,
+    password: DEMO_PASSWORD,
+    display_name: displayName.trim() || "You",
+    created_at: new Date().toISOString(),
+  };
+  putDb(user.id, await seedFreshUser(user.id, user.display_name));
+  saveUsers([user]);
+  setSession(user.id);
+  flush();
+  emit("SIGNED_IN", user);
+}
+
+/** Resets demo data to the rich Level 9 showcase profile (Alex). */
+export async function resetToShowcaseAccount(): Promise<void> {
+  resetAllDemoData();
+  const user: DemoUser = {
+    id: newUserId(),
+    email: DEMO_EMAIL,
+    password: DEMO_PASSWORD,
+    display_name: "Alex",
+    created_at: new Date().toISOString(),
+  };
+  putDb(user.id, await seedUser(user.id, user.display_name));
+  saveUsers([user]);
+  setSession(user.id);
+  flush();
+  emit("SIGNED_IN", user);
 }
 
 const listeners = new Set<(event: string, session: unknown) => void>();

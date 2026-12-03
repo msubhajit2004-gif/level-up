@@ -18,6 +18,8 @@ import { useDashboard, useGoalComplete, useRefreshAll, useSupabase, useWeightLog
 import { useToastStore } from "@/store/toast";
 import ParticleButton from "@/components/ParticleButton";
 import { useHold } from "@/lib/useHold";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { resetToFreshAccount } from "@/demo/client";
 import type { Goal } from "@levelup/shared";
 
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -122,8 +124,37 @@ export function DashboardView({ userId }: { userId: string }) {
   const unlocked = (badges.data ?? []).filter((b) => b.unlocked_at).length;
   const badgeTotal = (badges.data ?? []).length;
 
+  async function handleStartFresh() {
+    if (!window.confirm("Start fresh with 0 XP? This clears all sample progress so you can start from Level 1.")) return;
+    await resetToFreshAccount("You");
+    window.location.reload();
+  }
+
   return (
     <>
+      {!isSupabaseConfigured && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-200">
+          <span>
+            {name === "Alex"
+              ? "Previewing sample data (Alex, Level 9). Want to start tracking your own progress from zero?"
+              : "Demo Mode (local data in this browser)."}
+          </span>
+          <div className="flex items-center gap-2">
+            {name === "Alex" && (
+              <button
+                type="button"
+                onClick={handleStartFresh}
+                className="rounded-lg bg-neon-400 px-3 py-1 font-semibold text-black transition hover:bg-neon-300"
+              >
+                Start fresh (0 XP)
+              </button>
+            )}
+            <Link href="/settings" className="underline hover:text-white">
+              Settings & data
+            </Link>
+          </div>
+        </div>
+      )}
       {/* Headline, in the spirit of the reference: one highlighted word. */}
       <header className="mb-5 flex items-start justify-between gap-4">
         <div className="min-w-0">

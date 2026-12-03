@@ -6,6 +6,7 @@ import { DELETE_CONFIRMATION, deleteMyAccount, exportMyData, updateDisplayName, 
 import { TextEffectsEditor } from "@/components/TextEffectsEditor";
 import { Card, PageTitle } from "@/components/ui";
 import { resetAllDemoData } from "@/demo/db";
+import { resetToFreshAccount, resetToShowcaseAccount } from "@/demo/client";
 import { useAction, useDashboard, useSupabase } from "@/lib/hooks";
 import { useToastStore } from "@/store/toast";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -80,6 +81,18 @@ export function SettingsView({ userId }: { userId: string }) {
     window.location.assign("/dashboard"); // a full reload restarts the sample account cleanly
   }
 
+  async function resetFresh() {
+    if (!window.confirm("Start fresh with 0 XP? This clears all sample progress so you can start from Level 1.")) return;
+    await resetToFreshAccount(name || "You");
+    window.location.assign("/dashboard");
+  }
+
+  async function restoreShowcase() {
+    if (!window.confirm("Restore sample showcase? This loads the pre-filled Level 9 (Alex) preview.")) return;
+    await resetToShowcaseAccount();
+    window.location.assign("/dashboard");
+  }
+
   const profile = dash.data?.profile;
   return (
     <>
@@ -111,12 +124,22 @@ export function SettingsView({ userId }: { userId: string }) {
         </Card>
 
         {!isSupabaseConfigured && (
-          <Card title="Demo data" className="lg:col-span-2">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+          <Card title="Demo data & progress" className="lg:col-span-2">
+            <div className="flex flex-col gap-4">
               <p className="min-w-0 text-sm text-ink-2">
-                Demo mode: sample data stored only in this browser. There is no sign-in, so if this site is put on the public internet, anyone can open it, and data kept in a browser is not private. Keep it on your own computer or network, or add sign-in first.
+                You are currently in <strong>Demo Mode</strong>. Data is kept locally in this browser. You can start with a clean slate (0 XP, no completed habits) or reload the Level 9 showcase profile.
               </p>
-              <button type="button" onClick={resetDemo} className="btn-ghost shrink-0">Reset demo data</button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button type="button" onClick={resetFresh} className="btn shrink-0 !bg-neon-400 !text-black hover:!bg-neon-300">
+                  Start fresh (0 XP)
+                </button>
+                <button type="button" onClick={restoreShowcase} className="btn-ghost shrink-0">
+                  Load Level 9 showcase (Alex)
+                </button>
+                <button type="button" onClick={resetDemo} className="btn-ghost shrink-0 text-ink-2">
+                  Reset demo data
+                </button>
+              </div>
             </div>
           </Card>
         )}

@@ -7,7 +7,7 @@ import "./globals.css";
 
 // Hanken Grotesk carries the interface; Big Shoulders Display is the scoreboard face for the level, streaks and page titles.
 const sans = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const display = Big_Shoulders({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const display = Big_Shoulders({ subsets: ["latin"], variable: "--font-display", display: "swap", adjustFontFallback: false });
 
 export const metadata: Metadata = {
   title: { default: "LEVEL UP", template: "%s | LEVEL UP" },

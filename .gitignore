@@ -12,3 +12,6 @@ apps/mobile/android
 apps/mobile/ios
 
 target
+*.stackdump
+.vercel
+
